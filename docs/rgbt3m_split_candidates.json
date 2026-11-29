@@ -1,0 +1,205 @@
+{
+  "A｜严格视频独立·综合测试": {
+    "aggregate": {
+      "train": {
+        "pairs": 6416,
+        "fire": 6642,
+        "person": 2981,
+        "fire_real": 4631,
+        "fire_exp": 2011,
+        "person_real": 1053,
+        "person_exp": 1928
+      },
+      "gap": {
+        "pairs": 0,
+        "fire": 0,
+        "person": 0,
+        "fire_real": 0,
+        "fire_exp": 0,
+        "person_real": 0,
+        "person_exp": 0
+      },
+      "val": {
+        "pairs": 3094,
+        "fire": 3112,
+        "person": 1521,
+        "fire_real": 2352,
+        "fire_exp": 760,
+        "person_real": 1,
+        "person_exp": 1520
+      },
+      "test": {
+        "pairs": 1710,
+        "fire": 1561,
+        "person": 1386,
+        "fire_real": 759,
+        "fire_exp": 802,
+        "person_real": 549,
+        "person_exp": 837
+      }
+    },
+    "video_status": {
+      "video1": {
+        "train": 1623
+      },
+      "video2": {
+        "test": 908
+      },
+      "video3": {
+        "train": 2752
+      },
+      "video4": {
+        "val": 2334
+      },
+      "video5": {
+        "train": 1654
+      },
+      "video8": {
+        "train": 387
+      },
+      "video9": {
+        "val": 760
+      },
+      "video10": {
+        "test": 802
+      }
+    },
+    "note": "推荐主方案：测试含真实火情+野外实验；video3完整用于训练。"
+  },
+  "B｜时间隔离·用户当前候选": {
+    "aggregate": {
+      "train": {
+        "pairs": 8118,
+        "fire": 8585,
+        "person": 3675,
+        "fire_real": 6201,
+        "fire_exp": 2384,
+        "person_real": 546,
+        "person_exp": 3129
+      },
+      "gap": {
+        "pairs": 300,
+        "fire": 419,
+        "person": 168,
+        "fire_real": 419,
+        "fire_exp": 0,
+        "person_real": 168,
+        "person_exp": 0
+      },
+      "val": {
+        "pairs": 1092,
+        "fire": 750,
+        "person": 659,
+        "fire_real": 363,
+        "fire_exp": 387,
+        "person_real": 340,
+        "person_exp": 319
+      },
+      "test": {
+        "pairs": 1710,
+        "fire": 1561,
+        "person": 1386,
+        "fire_real": 759,
+        "fire_exp": 802,
+        "person_real": 549,
+        "person_exp": 837
+      }
+    },
+    "video_status": {
+      "video1": {
+        "train": 1623
+      },
+      "video2": {
+        "test": 908
+      },
+      "video3": {
+        "train": 1747,
+        "gap": 300,
+        "val": 705
+      },
+      "video4": {
+        "train": 2334
+      },
+      "video5": {
+        "train": 1654
+      },
+      "video8": {
+        "val": 387
+      },
+      "video9": {
+        "train": 760
+      },
+      "video10": {
+        "test": 802
+      }
+    },
+    "note": "video3按帧号切分：训练40–1842，隔离1843–2142，验证2143–3516。"
+  },
+  "C｜严格视频独立·训练真实火情优先": {
+    "aggregate": {
+      "train": {
+        "pairs": 6937,
+        "fire": 7014,
+        "person": 3211,
+        "fire_real": 5390,
+        "fire_exp": 1624,
+        "person_real": 1602,
+        "person_exp": 1609
+      },
+      "gap": {
+        "pairs": 0,
+        "fire": 0,
+        "person": 0,
+        "fire_real": 0,
+        "fire_exp": 0,
+        "person_real": 0,
+        "person_exp": 0
+      },
+      "val": {
+        "pairs": 3094,
+        "fire": 3112,
+        "person": 1521,
+        "fire_real": 2352,
+        "fire_exp": 760,
+        "person_real": 1,
+        "person_exp": 1520
+      },
+      "test": {
+        "pairs": 1189,
+        "fire": 1189,
+        "person": 1156,
+        "fire_real": 0,
+        "fire_exp": 1189,
+        "person_real": 0,
+        "person_exp": 1156
+      }
+    },
+    "video_status": {
+      "video1": {
+        "train": 1623
+      },
+      "video2": {
+        "train": 908
+      },
+      "video3": {
+        "train": 2752
+      },
+      "video4": {
+        "val": 2334
+      },
+      "video5": {
+        "train": 1654
+      },
+      "video8": {
+        "test": 387
+      },
+      "video9": {
+        "val": 760
+      },
+      "video10": {
+        "test": 802
+      }
+    },
+    "note": "训练真实火情person最多；但测试几乎全为野外实验。"
+  }
+}
