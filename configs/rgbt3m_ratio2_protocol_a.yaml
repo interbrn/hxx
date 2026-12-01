@@ -1,5 +1,6 @@
 # 正式 2:1 跨分辨率实验配置：RGB 保持原分辨率，IR 宽高各缩小一半。
 name: RGBT-3M
+protocol: rgbt3m_a
 path: /path/to/RGBT-3M
 train: splits/rgbt3m_protocol_a/train.txt
 val: splits/rgbt3m_protocol_a/val.txt

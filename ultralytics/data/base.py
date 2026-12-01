@@ -324,6 +324,13 @@ class BaseDataset(Dataset):
         """
         raise NotImplementedError
 
+    def close_mosaic(self, hyp):
+        """Disable mixing augmentations and rebuild the dataset transforms."""
+        hyp.mosaic = 0.0
+        hyp.copy_paste = 0.0
+        hyp.mixup = 0.0
+        self.transforms = self.build_transforms(hyp)
+
     def get_labels(self):
         """
         Users can customize their own format here.

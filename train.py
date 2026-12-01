@@ -158,7 +158,9 @@ def main():
                         help="梯度累积使用的名义 batch；小样本调试时应设为实际 batch")
     parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--device", default=None)
-    parser.add_argument("--cls", type=float, default=0.1)
+    parser.add_argument("--cls", type=float, default=None)
+    parser.add_argument("--coco-weights", type=Path, default=None,
+                        help="协议 A 的本地 YOLOv8n COCO 权重，默认使用官方 yolov8n.pt")
     parser.add_argument("--name", default=None)
     parser.add_argument("--project", default=None,
                         help="训练结果保存的根目录；默认使用项目根目录下的 runs/detect")
@@ -187,16 +189,58 @@ def main():
                         help="独立测试集划分文件；未指定时读取数据 YAML 的 test 字段")
     parser.add_argument("--dry-run", action="store_true",
                         help="只打印 profile/experiment 解析结果，不启动训练")
-    args = apply_profile(parser.parse_args())
+    args = parser.parse_args()
+    requested_augmentation = args.augmentation
+    args = apply_profile(args)
     if args.profile == "custom" and (args.data is None or args.model is None):
         raise ValueError("custom 模式必须提供 --data 和 --model")
+    data_root = resolve_project_path(args.data_root)
+    data_config = resolve_project_path(args.data)
+    model_config = resolve_project_path(args.model)
+    data = yaml_load(str(data_config))
+    protocol_a = args.profile == "server_full" and data.get("protocol") == "rgbt3m_a"
+    if args.coco_weights is not None and not protocol_a:
+        parser.error("--coco-weights 仅适用于 server_full 的 RGBT-3M 协议 A 配置")
+    if args.cls is None:
+        args.cls = 0.5 if protocol_a else 0.1
+    if protocol_a and requested_augmentation is None:
+        args.augmentation = "protocol-a"
+
+    augmentation = dict(mosaic=0.0, mixup=0.0, copy_paste=0.0, degrees=0.0,
+                        translate=0.0, scale=0.0, shear=0.0, perspective=0.0,
+                        flipud=0.0, fliplr=0.5, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4)
+    if args.augmentation == "none":
+        augmentation.update(fliplr=0.0, hsv_h=0.0, hsv_s=0.0, hsv_v=0.0)
+    elif args.augmentation in {"nonmosaic", "protocol-a"}:
+        augmentation.update(hsv_h=0.005, hsv_s=0.2, hsv_v=0.2, degrees=8.0,
+                            translate=0.05, scale=0.15, shear=2.0,
+                            perspective=0.0003, flipud=0.1)
+    if args.augmentation == "protocol-a":
+        augmentation["mosaic"] = 1.0
+
+    trainer = None
+    pretrained = False
+    if protocol_a:
+        from ultralytics.models.yolo.detect.train import ProtocolADetectionTrainer
+
+        trainer = ProtocolADetectionTrainer
+        pretrained = str(resolve_project_path(args.coco_weights)) if args.coco_weights else "yolov8n.pt"
+    save_period = 10 if protocol_a else 1
+    recipe = {
+        "pretrained": pretrained,
+        "cls": args.cls,
+        "mosaic": augmentation["mosaic"],
+        "close_mosaic": 10,
+        "save_period": save_period,
+        "selection_metric": trainer.selection_metric if trainer else "fitness",
+    }
     if args.dry_run:
         print(json.dumps({
             "profile": args.profile,
             "experiment": args.experiment,
-            "data": str(resolve_project_path(args.data)),
-            "model": str(resolve_project_path(args.model)),
-            "data_root": str(resolve_project_path(args.data_root)),
+            "data": str(data_config),
+            "model": str(model_config),
+            "data_root": str(data_root),
             "name": args.name,
             "epochs": args.epochs,
             "batch": args.batch,
@@ -208,6 +252,7 @@ def main():
             "cos_lr": args.cos_lr,
             "no_aux": args.no_aux,
             "test_after_train": args.test_after_train,
+            **recipe,
         }, ensure_ascii=False, indent=2))
         return
     # CPU 没有异步显存拷贝，关闭 pin_memory 可避免无效的 pinned-memory 警告；
@@ -215,10 +260,6 @@ def main():
     from ultralytics.data import build as data_build
     data_build.PIN_MEMORY = str(args.device).lower() not in {"cpu", "-1"}
     cv2.setNumThreads(0)
-    data_root = resolve_project_path(args.data_root)
-    data_config = resolve_project_path(args.data)
-    model_config = resolve_project_path(args.model)
-    data = yaml_load(str(data_config))
     data["path"] = str(data_root)
     resolve_split_paths(data, data_root)
     # 训练/验证/测试扫描缓存放在当前 D 盘项目目录，不修改原始数据集目录。
@@ -239,26 +280,17 @@ def main():
             trainer, use_aux=not args.no_aux, aux_weight=args.aux_weight
         ),
     )
-    augmentation = dict(mosaic=0.0, mixup=0.0, copy_paste=0.0, degrees=0.0,
-                        translate=0.0, scale=0.0, shear=0.0, perspective=0.0,
-                        flipud=0.0, fliplr=0.5, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4)
-    if args.augmentation == "none":
-        augmentation.update(fliplr=0.0, hsv_h=0.0, hsv_s=0.0, hsv_v=0.0)
-    elif args.augmentation == "nonmosaic":
-        augmentation.update(hsv_h=0.005, hsv_s=0.2, hsv_v=0.2, degrees=8.0,
-                            translate=0.05, scale=0.15, shear=2.0,
-                            perspective=0.0003, flipud=0.1)
     project_dir = resolve_project_path(args.project) if args.project else (PROJECT_ROOT / "runs" / "detect")
-    model.train(data=data, resume=bool(args.resume), epochs=args.epochs, batch=args.batch,
+    model.train(trainer=trainer, data=data, resume=bool(args.resume), epochs=args.epochs, batch=args.batch,
                 imgsz=args.imgsz, device=args.device, workers=args.workers,
                 seed=args.seed, deterministic=args.deterministic, optimizer=args.optimizer, lr0=args.lr0,
                 lrf=args.lrf, momentum=0.937, weight_decay=args.weight_decay,
                 warmup_epochs=args.warmup_epochs, warmup_momentum=args.warmup_momentum,
                 warmup_bias_lr=args.warmup_bias_lr,
                 nbs=args.nbs,
-                cls=args.cls, dfl=1.5,
-                cos_lr=args.cos_lr, pretrained=False, amp=not args.no_amp, val_period=1,
-                patience=0, save_best=True, save_period=1,
+                box=7.5, cls=args.cls, dfl=1.5,
+                cos_lr=args.cos_lr, pretrained=pretrained, amp=not args.no_amp, val_period=1,
+                close_mosaic=recipe["close_mosaic"], patience=0, save_best=True, save_period=save_period,
                 project=str(project_dir), name=args.name, **augmentation)
 
     save_dir = Path(getattr(model.trainer, "save_dir", project_dir / args.name))
@@ -271,9 +303,10 @@ def main():
         "resolved_data": data,
         "training": {
             key: value for key, value in vars(args).items()
-            if key not in {"data", "model", "data_root", "project", "resume"}
+            if key not in {"data", "model", "data_root", "project", "resume", "coco_weights"}
         },
     }
+    manifest["training"].update(recipe)
     (save_dir / "experiment_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
     )

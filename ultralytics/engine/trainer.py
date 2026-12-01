@@ -91,6 +91,9 @@ class BaseTrainer:
         csv (Path): Path to results CSV file.
     """
 
+    selection_metric = None
+    save_validation_snapshots = True
+
     def __init__(self, cfg=DEFAULT_CFG, overrides=None, _callbacks=None):
         """
         Initializes the BaseTrainer class.
@@ -454,7 +457,7 @@ class BaseTrainer:
 
                 # Save model
                 if self.args.save or final_epoch:
-                    self.save_model(save_val_snapshot=did_validate)
+                    self.save_model(save_val_snapshot=did_validate and self.save_validation_snapshots)
                     self.run_callbacks("on_model_save")
 
             # Scheduler
@@ -620,10 +623,14 @@ class BaseTrainer:
         """
         Runs validation on test set using self.validator.
 
-        The returned dict is expected to contain "fitness" key.
+        The selected score defaults to the validator's fitness.
         """
         metrics = self.validator(self)
-        fitness = metrics.pop("fitness", -self.loss.detach().cpu().numpy())  # use loss as fitness measure if not found
+        fitness = metrics.pop("fitness", None)
+        if self.selection_metric is not None:
+            fitness = metrics[self.selection_metric]
+        elif fitness is None:
+            fitness = -self.loss.detach().cpu().numpy()
         if self.args.save_best and (not self.best_fitness or self.best_fitness < fitness):
             self.best_fitness = fitness
         return metrics, fitness

@@ -1,8 +1,11 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
+import json
 import math
 import random
 from copy import copy
+from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 import torch.nn as nn
@@ -10,7 +13,7 @@ import torch.nn as nn
 from ultralytics.data import build_dataloader, build_yolo_dataset
 from ultralytics.engine.trainer import BaseTrainer
 from ultralytics.models import yolo
-from ultralytics.nn.tasks import DetectionModel, DualStreamDetectionModel, yaml_model_load
+from ultralytics.nn.tasks import DetectionModel, DualStreamDetectionModel, attempt_load_one_weight, yaml_model_load
 from ultralytics.utils import LOGGER, RANK
 from ultralytics.utils.plotting import plot_images, plot_labels, plot_results
 from ultralytics.utils.torch_utils import de_parallel, torch_distributed_zero_first
@@ -223,3 +226,49 @@ class DetectionTrainer(BaseTrainer):
         # 4 for mosaic augmentation
         max_num_obj = max(len(label["cls"]) for label in train_dataset.labels) * 4
         return super().auto_batch(max_num_obj)
+
+
+class ProtocolADetectionTrainer(DetectionTrainer):
+    """Train Protocol A dual-stream detectors with COCO backbone initialization."""
+
+    selection_metric = "metrics/mAP50-95(B)"
+    save_validation_snapshots = False
+
+    def get_model(self, cfg=None, weights=None, verbose=True):
+        if self.resume:
+            if not isinstance(self.args.pretrained, (str, Path)):
+                raise ValueError("Start a new Protocol A run when the checkpoint has no COCO initialization")
+            return super().get_model(cfg, weights, verbose)
+
+        model = super().get_model(cfg, verbose=verbose)
+        if not isinstance(model, DualStreamDetectionModel):
+            raise ValueError("Protocol A requires a dual-stream detection model")
+        if weights is None:
+            weights, _ = attempt_load_one_weight(self.args.pretrained)
+        if not isinstance(weights, DetectionModel) or weights.yaml.get("nc") != 80:
+            raise ValueError("Protocol A requires YOLOv8n COCO detection weights")
+
+        backbone_layers = len(model.backbone_rgb)
+        coco_backbone = weights.model[:backbone_layers].state_dict()
+        coco_sppf = weights.model[backbone_layers].state_dict()
+        transferred = {}
+        for name, module, state in (
+            ("rgb", model.backbone_rgb, coco_backbone),
+            ("ir", model.backbone_ir, coco_backbone),
+            ("shared_sppf", model.head[0], coco_sppf),
+        ):
+            module.load_state_dict(state, strict=True)
+            transferred[name] = sum(tensor.numel() for tensor in state.values())
+
+        if RANK in {-1, 0}:
+            source = Path(weights.pt_path).resolve()
+            initialization = {
+                "source": str(source),
+                "sha256": sha256(source.read_bytes()).hexdigest(),
+                "transferred_tensors_elements": transferred,
+            }
+            (self.save_dir / "coco_initialization.json").write_text(
+                json.dumps(initialization, indent=2) + "\n", encoding="utf-8"
+            )
+            LOGGER.info(f"Protocol A COCO initialization: {transferred}")
+        return model

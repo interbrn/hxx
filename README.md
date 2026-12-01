@@ -105,6 +105,18 @@ python tools/run_experiments.py \
 
 `server_full` 使用完整视频分组、100 epoch、AdamW、`nbs=64`、余弦学习率和 nonmosaic 增强。显存不足时可以降低 `--batch`，但应记录实际 batch 和梯度累积参数。`--experiments all` 会额外运行 `ratio1_gated` 和 `hierafire`，扩展实验应单独记录。
 
+### RGBT-3M 协议 A 正式训练
+
+用协议 A 数据配置运行 `server_full` 时，训练对 RGB 和红外骨干及共享 SPPF 迁移 YOLOv8n COCO 权重，采用 `cls=0.5` 和 `mosaic=1.0`，最后 10 轮关闭 Mosaic。每 10 轮保存一次定期检查点，按内部验证 mAP50–95 选出 `best.pt`，再在官方测试集评估。
+
+```bash
+python train.py --profile server_full --experiment ratio2_concat \
+  --data configs/rgbt3m_ratio2_protocol_a.yaml --data-root /data/RGBT-3M \
+  --name protocol_a_ratio2_concat_coco --dry-run
+```
+
+确认配置后删除 `--dry-run` 开始训练。Adapter 组用 `--experiment ratio2_adapter` 和独立的运行名。默认使用官方 `yolov8n.pt`，也可用 `--coco-weights /path/to/yolov8n_coco.pt` 指定本地原始 COCO 权重。每次初始化将源文件摘要和迁移规模写入运行目录的 `coco_initialization.json`。
+
 ## 结果保护和断点续训
 
 批量入口默认保护已有实验目录：
