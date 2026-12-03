@@ -11,4 +11,11 @@ def test_core_experiment_registry_matches_task_matrix():
         "ratio2_adapter",
         "ratio2_gated",
     )
-    assert OPTIONAL_EXPERIMENTS == ("ratio1_gated", "hierafire", "ratio2_cross_layer_concat")
+    assert OPTIONAL_EXPERIMENTS == (
+        "ratio1_gated",
+        "hierafire",
+        "ratio2_cross_layer_concat",
+        "ratio2_cross_layer_concat_blur",
+        "ratio2_p3_mul",
+        "ratio2_p3_centered_mul",
+    )

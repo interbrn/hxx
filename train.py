@@ -132,6 +132,7 @@ def apply_profile(args):
         split_key = "local_data" if args.profile == "local_cpu" else "full_data"
         defaults["data"] = experiment[split_key]
         defaults["model"] = experiment["model"]
+        defaults["test_after_train"] = experiment.get("test_after_train", defaults["test_after_train"])
         tag = experiment["tag"]
 
     for key, value in defaults.items():
@@ -185,7 +186,8 @@ def main():
                         help="RGB/IR auxiliary loss weight when auxiliary heads are enabled")
     parser.add_argument("--test-after-train", action=argparse.BooleanOptionalAction, default=None,
                         help="训练结束后使用验证集最佳模型在独立 test 集上测试")
-    parser.add_argument("--shared-init-sha256", help="A/B 短跑共享初始权重的校验值")
+    parser.add_argument("--shared-init-sha256", help="对照组共享初始权重的校验值")
+    parser.add_argument("--shared-init-weights", type=Path, help="对照组共用的初始权重文件")
     parser.add_argument("--test-split", default=None,
                         help="独立测试集划分文件；未指定时读取数据 YAML 的 test 字段")
     parser.add_argument("--dry-run", action="store_true",
@@ -200,6 +202,8 @@ def main():
     model_config = resolve_project_path(args.model)
     data = yaml_load(str(data_config))
     protocol_a = args.profile == "server_full" and data.get("protocol") == "rgbt3m_a"
+    if args.shared_init_weights and (not protocol_a or args.resume or not args.shared_init_sha256):
+        parser.error("--shared-init-weights 需要协议 A、新运行和 --shared-init-sha256")
     if args.coco_weights is not None and not protocol_a:
         parser.error("--coco-weights 仅适用于 server_full 的 RGBT-3M 协议 A 配置")
     if args.cls is None:
@@ -285,8 +289,10 @@ def main():
     if args.shared_init_sha256:
         from functools import partial
 
-        from tools.ratio2_ab_diagnostics import verify_training_initialization
+        from tools.ratio2_ab_diagnostics import Ratio2ComparisonTrainer, verify_training_initialization
 
+        if args.shared_init_weights:
+            trainer = partial(Ratio2ComparisonTrainer, initialization=resolve_project_path(args.shared_init_weights))
         model.add_callback(
             "on_pretrain_routine_end",
             partial(verify_training_initialization, expected=args.shared_init_sha256),

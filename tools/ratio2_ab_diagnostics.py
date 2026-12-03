@@ -9,7 +9,9 @@ import cv2
 import torch
 from PIL import Image, ImageDraw
 
+from tools.ratio2_ab_small_fire import SmallFireAP, coco_tools
 from tools.test_checkpoint import YOLO, resolve_project_path, resolve_split_paths, yaml_load
+from ultralytics.models.yolo.detect.train import ProtocolADetectionTrainer
 from ultralytics.models.yolo.detect.val import DetectionValidator
 from ultralytics.utils.metrics import box_iou
 
@@ -36,9 +38,33 @@ def shared_init_digest(model):
     return digest.hexdigest()
 
 
+class Ratio2ComparisonTrainer(ProtocolADetectionTrainer):
+    """Load an identical set of weights before building the optimizer or EMA."""
+
+    def __init__(self, *args, initialization, **kwargs):
+        self.initialization = initialization
+        super().__init__(*args, **kwargs)
+
+    def get_model(self, cfg=None, weights=None, verbose=True):
+        model = super().get_model(cfg=cfg, weights=weights, verbose=verbose)
+        initial = torch.load(self.initialization, map_location="cpu", weights_only=True)
+        state = dict(initial["shared"])
+        if PROJECTION_KEY in model.state_dict():
+            state[PROJECTION_KEY] = initial["projection"]
+        model.load_state_dict(state, strict=True)
+        return model
+
+
 def verify_training_initialization(trainer, expected):
     actual = shared_init_digest(trainer.model)
-    write_json(trainer.save_dir / "shared_initialization.json", {"expected": expected, "actual": actual})
+    projection = trainer.model.state_dict().get(PROJECTION_KEY)
+    projection_digest = (
+        hashlib.sha256(projection.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+        if projection is not None else None
+    )
+    write_json(trainer.save_dir / "shared_initialization.json", {
+        "expected": expected, "actual": actual, "projection_sha256": projection_digest,
+    })
     if actual != expected:
         raise RuntimeError(f"共享初始权重校验失败：{actual} != {expected}，训练尚未开始。")
     print(f"共享初始权重 SHA256 {actual}", flush=True)
@@ -57,18 +83,34 @@ def load_data(config, data_root):
     return data
 
 
-def draw_pairs(data, examples, output):
+def draw_feature_grid(draw, center):
+    """Overlay the nominal stride-8 grid on the shared 640×480 canvas."""
+    x, y = center
+    column, row = int(x // 8), int(y // 8)
+    left, right = max(0, column - 3) * 8, min(80, column + 4) * 8
+    top, bottom = max(0, row - 3) * 8, min(60, row + 4) * 8
+    for gx in range(left, right + 1, 8):
+        draw.line((gx, top, gx, bottom), fill="cyan")
+    for gy in range(top, bottom + 1, 8):
+        draw.line((left, gy, right, gy), fill="cyan")
+    draw.line((x - 3, y, x + 3, y), fill="yellow", width=2)
+    draw.line((x, y - 3, x, y + 3), fill="yellow", width=2)
+
+
+def draw_pairs(data, examples, output, columns=1):
     if not examples:
         return
     root = Path(data["path"])
-    sheet = Image.new("RGB", (1280, 509 * len(examples)), "white")
+    rows = (len(examples) + columns - 1) // columns
+    sheet = Image.new("RGB", (1280 * columns, 509 * rows), "white")
     header = ImageDraw.Draw(sheet)
     for i, row in enumerate(examples):
         rgb_file = Path(row["rgb"]).resolve()
         relative = rgb_file.relative_to((root / data.get("rgb_dir", "RGB")).resolve())
         ir_file = root / data.get("thermal_dir", "IR") / relative
-        top = 509 * i
-        header.text((8, top + 8), f"{relative} | RGB left / IR right | {row['title']}", fill="black")
+        column_left = 1280 * (i % columns)
+        top = 509 * (i // columns)
+        header.text((column_left + 8, top + 8), f"{relative} | RGB left / IR right | {row['title']}", fill="black")
         for image_path, left in ((rgb_file, 0), (ir_file, RGB_SIZE[0])):
             image = cv2.imread(str(image_path))
             if image is None:
@@ -80,10 +122,12 @@ def draw_pairs(data, examples, output):
                 image = cv2.resize(image, RGB_SIZE, interpolation=cv2.INTER_LINEAR)
             panel = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
             draw = ImageDraw.Draw(panel)
+            if "grid_center" in row:
+                draw_feature_grid(draw, row["grid_center"])
             for color, boxes in row["boxes"].items():
                 for box in boxes:
                     draw.rectangle(box[:4], outline=color, width=2)
-            sheet.paste(panel, (left, top + 24))
+            sheet.paste(panel, (column_left + left, top + 24))
     sheet.save(output)
 
 
@@ -110,8 +154,10 @@ def inspect_real_pairs(data, output):
                 box = [(cx-w/2)*640, (cy-h/2)*480, (cx+w/2)*640, (cy+h/2)*480]
                 examples.append({
                     "rgb": str(rgb_root / frame.with_suffix(image_ext)),
-                    "title": f"fire label, area {area:.0f} px^2",
+                    "title": f"fire area {area:.0f} px^2 | nominal cell ({int(cx*80)}, {int(cy*60)})",
                     "area": area,
+                    "grid_center": (cx * 640, cy * 480),
+                    "edge_distance": min(cx * 640, (1-cx) * 640, cy * 480, (1-cy) * 480),
                     "boxes": {"lime": [box]},
                 })
                 break
@@ -120,7 +166,18 @@ def inspect_real_pairs(data, output):
         raise ValueError("内部验证清单里没有可用于查看的火焰标注。")
     count = min(6, len(pool))
     selected = [pool[round(i * (len(pool) - 1) / max(1, count - 1))] for i in range(count)]
-    draw_pairs(data, selected, output)
+    edge_cases = sorted(pool, key=lambda item: item["edge_distance"])
+    edge_selected = []
+    videos = set()
+    for item in edge_cases:
+        video = Path(item["rgb"]).stem.partition("_frame_")[0]
+        if video not in videos:
+            edge_selected.append(item)
+            videos.add(video)
+        if len(edge_selected) == 3:
+            break
+    selected = edge_selected + [item for item in selected if item not in edge_selected]
+    draw_pairs(data, selected[:6], output)
 
 
 def unmatched_fire_boxes(predictions, truth):
@@ -148,23 +205,25 @@ class FireDiagnosticsValidator(DetectionValidator):
         super().init_metrics(model)
         self.small_count = 0
         self.errors = []
+        self.small_fire_ap = SmallFireAP(SMALL_AREA)
 
     def update_metrics(self, preds, batch):
         super().update_metrics(preds, batch)
         for i, pred in enumerate(preds):
             prepared = self._prepare_batch(i, batch)
             truth = prepared["bbox"][prepared["cls"] == 0].cpu()
-            fire = pred[(pred[:, 5] == 0) & (pred[:, 4] >= FIRE_CONF)]
-            predictions = self._prepare_pred(fire, prepared).cpu()
-            count, misses, false_positives = unmatched_fire_boxes(predictions, truth)
+            fire = self._prepare_pred(pred[pred[:, 5] == 0], prepared).cpu()
+            self.small_fire_ap.add(truth, fire)
+            retained = fire[fire[:, 4] >= FIRE_CONF]
+            count, misses, false_positives = unmatched_fire_boxes(retained, truth)
             self.small_count += count
-            if misses or false_positives:
-                self.errors.append({
-                    "rgb": batch["im_file"][i],
-                    "fire_labels": truth.tolist(),
-                    "small_fire_misses": misses,
-                    "fire_false_positive_candidates": false_positives,
-                })
+            self.errors.append({
+                "rgb": batch["im_file"][i],
+                "fire_labels": truth.tolist(),
+                "fire_predictions_at_threshold": retained[:, :5].tolist(),
+                "small_fire_misses": misses,
+                "fire_false_positive_candidates": false_positives,
+            })
 
 
 def write_validation_results(validator):
@@ -187,6 +246,8 @@ def write_validation_results(validator):
         "small_fire_missed": misses,
         "small_fire_recall": 1 - misses / validator.small_count if validator.small_count else None,
         "fire_false_positive_candidates": false_positives,
+        "inference_ms_per_image": float(validator.speed["inference"]),
+        **validator.small_fire_ap.metrics(),
     }
     output = validator.save_dir
     write_json(output / "internal_val_metrics.json", result)
@@ -208,6 +269,46 @@ def write_validation_results(validator):
     print(json.dumps(result, ensure_ascii=False), flush=True)
 
 
+def write_same_frame_comparison(data, results, output):
+    """For frames with unequal error counts, show all runs on the same RGB/IR pair."""
+    by_group = {}
+    all_frames = {}
+    for group, validation in results.items():
+        path = Path(validation) / "fire_errors.jsonl"
+        by_frame = {}
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            by_frame[row["rgb"]] = row
+            all_frames[row["rgb"]] = row["fire_labels"]
+        by_group[group] = by_frame
+
+    def counts(row):
+        return len(row.get("small_fire_misses", [])), len(row.get("fire_false_positive_candidates", []))
+
+    def disagreement(frame):
+        metrics = [counts(rows.get(frame, {})) for rows in by_group.values()]
+        return sum(max(values) - min(values) for values in zip(*metrics))
+
+    frames = [frame for frame in all_frames if any(any(counts(rows.get(frame, {}))) for rows in by_group.values())]
+    frames.sort(key=lambda frame: (-disagreement(frame), frame))
+    examples = []
+    for frame in frames[:4]:
+        for group, rows in by_group.items():
+            row = rows.get(frame, {})
+            misses, false_positives = counts(row)
+            examples.append({
+                "rgb": frame,
+                "title": f"{group} | small misses {misses} | fire FP candidates {false_positives}",
+                "boxes": {
+                    "cyan": row.get("fire_predictions_at_threshold", []),
+                    "lime": all_frames[frame],
+                    "red": row.get("small_fire_misses", []),
+                    "orange": row.get("fire_false_positive_candidates", []),
+                },
+            })
+    draw_pairs(data, examples, output, columns=len(by_group))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", required=True, type=Path)
@@ -215,7 +316,9 @@ def main():
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--project", required=True, type=Path)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--coco-eval-deps", type=Path)
     args = parser.parse_args()
+    coco_tools(args.coco_eval_deps)
     data = load_data(args.data, args.data_root.resolve())
     model = YOLO(str(args.weights))
     model.add_callback("on_val_end", write_validation_results)

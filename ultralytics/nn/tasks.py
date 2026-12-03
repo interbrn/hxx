@@ -82,6 +82,7 @@ from ultralytics.nn.modules import (
     DirectConcatFusion,
 )
 from ultralytics.nn.modules.cross_layer_concat import CrossLayerConcatFusion
+from ultralytics.nn.modules.p3_multiply import P3MultiplyFusion
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
 from ultralytics.utils.checks import check_requirements, check_suffix, check_yaml
 from ultralytics.utils.loss import (
@@ -529,6 +530,8 @@ class DualStreamDetectionModel(DetectionModel):
         self.fusion_type = str(self.yaml.get("fusion_type", "hierafire")).lower()
         if self.fusion_type == "cross_layer_concat" and self.resolution_ratio != 2:
             raise ValueError("cross_layer_concat requires resolution_ratio: 2")
+        if self.fusion_type == "p3_multiply" and self.resolution_ratio != 2:
+            raise ValueError("p3_multiply requires resolution_ratio: 2")
         self.use_adapter = bool(self.yaml.get("use_adapter", False))
         self.use_gate = bool(self.yaml.get("use_gate", False))
         self.use_spatial_gate = bool(self.yaml.get("use_spatial_gate", False))
@@ -560,11 +563,17 @@ class DualStreamDetectionModel(DetectionModel):
             stage: self._get_layer_out_channels(self.backbone_rgb[layer_idx])
             for stage, layer_idx in self.FUSION_LAYER_INDICES.items()
         }
-        if self.fusion_type in {"concat", "cross_layer_concat"}:
+        if self.fusion_type in {"concat", "cross_layer_concat", "p3_multiply"}:
             self.fusion_convs = nn.ModuleDict()
             for stage, stage_channels in channels.items():
                 if stage == "p3" and self.fusion_type == "cross_layer_concat":
-                    self.fusion_convs[stage] = CrossLayerConcatFusion(stage_channels, channels["p2"])
+                    self.fusion_convs[stage] = CrossLayerConcatFusion(
+                        stage_channels, channels["p2"], blur_ir=self.yaml.get("blur_ir_p2", False)
+                    )
+                elif stage == "p3" and self.fusion_type == "p3_multiply":
+                    self.fusion_convs[stage] = P3MultiplyFusion(
+                        stage_channels, mean_center=self.yaml.get("mean_center_p3", False)
+                    )
                 else:
                     self.fusion_convs[stage] = DirectConcatFusion(stage_channels)
         elif self.fusion_type in {"simple", "adapter", "gated"}:
@@ -720,7 +729,7 @@ class DualStreamDetectionModel(DetectionModel):
             fusion = self.fusion_convs[stage_name]
             r = feats_rgb[stage_name]
             i = feats_ir[getattr(fusion, "ir_stage", stage_name)]
-            if i.shape[-2:] != r.shape[-2:]:
+            if not getattr(fusion, "uses_native_ir", False) and i.shape[-2:] != r.shape[-2:]:
                 i = F.interpolate(i, size=r.shape[-2:], mode="bilinear", align_corners=False)
             fused[stage_name] = fusion(r, i)
 
