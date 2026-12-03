@@ -228,6 +228,27 @@ class DetectionTrainer(BaseTrainer):
         return super().auto_batch(max_num_obj)
 
 
+def initialize_protocol_a_backbones(model, weights):
+    """Load the official YOLOv8n COCO backbone into both streams and the shared SPPF."""
+    if not isinstance(model, DualStreamDetectionModel):
+        raise ValueError("Protocol A requires a dual-stream detection model")
+    if not isinstance(weights, DetectionModel) or weights.yaml.get("nc") != 80:
+        raise ValueError("Protocol A requires YOLOv8n COCO detection weights")
+
+    backbone_layers = len(model.backbone_rgb)
+    coco_backbone = weights.model[:backbone_layers].state_dict()
+    coco_sppf = weights.model[backbone_layers].state_dict()
+    transferred = {}
+    for name, module, state in (
+        ("rgb", model.backbone_rgb, coco_backbone),
+        ("ir", model.backbone_ir, coco_backbone),
+        ("shared_sppf", model.head[0], coco_sppf),
+    ):
+        module.load_state_dict(state, strict=True)
+        transferred[name] = sum(tensor.numel() for tensor in state.values())
+    return transferred
+
+
 class ProtocolADetectionTrainer(DetectionTrainer):
     """Train Protocol A dual-stream detectors with COCO backbone initialization."""
 
@@ -241,24 +262,9 @@ class ProtocolADetectionTrainer(DetectionTrainer):
             return super().get_model(cfg, weights, verbose)
 
         model = super().get_model(cfg, verbose=verbose)
-        if not isinstance(model, DualStreamDetectionModel):
-            raise ValueError("Protocol A requires a dual-stream detection model")
         if weights is None:
             weights, _ = attempt_load_one_weight(self.args.pretrained)
-        if not isinstance(weights, DetectionModel) or weights.yaml.get("nc") != 80:
-            raise ValueError("Protocol A requires YOLOv8n COCO detection weights")
-
-        backbone_layers = len(model.backbone_rgb)
-        coco_backbone = weights.model[:backbone_layers].state_dict()
-        coco_sppf = weights.model[backbone_layers].state_dict()
-        transferred = {}
-        for name, module, state in (
-            ("rgb", model.backbone_rgb, coco_backbone),
-            ("ir", model.backbone_ir, coco_backbone),
-            ("shared_sppf", model.head[0], coco_sppf),
-        ):
-            module.load_state_dict(state, strict=True)
-            transferred[name] = sum(tensor.numel() for tensor in state.values())
+        transferred = initialize_protocol_a_backbones(model, weights)
 
         if RANK in {-1, 0}:
             source = Path(weights.pt_path).resolve()

@@ -183,8 +183,9 @@ def main():
     parser.add_argument("--no-aux", action="store_true", default=None)
     parser.add_argument("--aux-weight", type=float, default=0.25,
                         help="RGB/IR auxiliary loss weight when auxiliary heads are enabled")
-    parser.add_argument("--test-after-train", action="store_true", default=None,
+    parser.add_argument("--test-after-train", action=argparse.BooleanOptionalAction, default=None,
                         help="训练结束后使用验证集最佳模型在独立 test 集上测试")
+    parser.add_argument("--shared-init-sha256", help="A/B 短跑共享初始权重的校验值")
     parser.add_argument("--test-split", default=None,
                         help="独立测试集划分文件；未指定时读取数据 YAML 的 test 字段")
     parser.add_argument("--dry-run", action="store_true",
@@ -281,6 +282,15 @@ def main():
         ),
     )
     project_dir = resolve_project_path(args.project) if args.project else (PROJECT_ROOT / "runs" / "detect")
+    if args.shared_init_sha256:
+        from functools import partial
+
+        from tools.ratio2_ab_diagnostics import verify_training_initialization
+
+        model.add_callback(
+            "on_pretrain_routine_end",
+            partial(verify_training_initialization, expected=args.shared_init_sha256),
+        )
     model.train(trainer=trainer, data=data, resume=bool(args.resume), epochs=args.epochs, batch=args.batch,
                 imgsz=args.imgsz, device=args.device, workers=args.workers,
                 seed=args.seed, deterministic=args.deterministic, optimizer=args.optimizer, lr0=args.lr0,
