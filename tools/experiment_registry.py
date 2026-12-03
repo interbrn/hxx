@@ -13,6 +13,7 @@ CORE_EXPERIMENTS = (
 OPTIONAL_EXPERIMENTS = (
     "ratio1_gated",
     "hierafire",
+    "ratio2_cross_layer_concat",
 )
 
 ALL_EXPERIMENTS = CORE_EXPERIMENTS + OPTIONAL_EXPERIMENTS
@@ -52,6 +53,13 @@ EXPERIMENT_REGISTRY = {
         "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
         "full_data": "configs/rgbt3m_ratio2_grouped.yaml",
         "model": "configs/yolov8n_dual_concat_ratio2.yaml",
+    },
+    "ratio2_cross_layer_concat": {
+        "tag": "ratio2_cross_layer_concat",
+        "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+        "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+        "full_data": "configs/rgbt3m_ratio2_grouped.yaml",
+        "model": "configs/yolov8n_dual_cross_layer_concat_ratio2.yaml",
     },
     "ratio2_simple": {
         "tag": "ratio2_simple",

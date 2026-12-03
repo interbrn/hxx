@@ -81,6 +81,7 @@ from ultralytics.nn.modules import (
     CrossResolutionFusion,
     DirectConcatFusion,
 )
+from ultralytics.nn.modules.cross_layer_concat import CrossLayerConcatFusion
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
 from ultralytics.utils.checks import check_requirements, check_suffix, check_yaml
 from ultralytics.utils.loss import (
@@ -526,6 +527,8 @@ class DualStreamDetectionModel(DetectionModel):
         if self.resolution_ratio not in {1, 2}:
             raise ValueError("resolution_ratio must be 1 or 2")
         self.fusion_type = str(self.yaml.get("fusion_type", "hierafire")).lower()
+        if self.fusion_type == "cross_layer_concat" and self.resolution_ratio != 2:
+            raise ValueError("cross_layer_concat requires resolution_ratio: 2")
         self.use_adapter = bool(self.yaml.get("use_adapter", False))
         self.use_gate = bool(self.yaml.get("use_gate", False))
         self.use_spatial_gate = bool(self.yaml.get("use_spatial_gate", False))
@@ -557,20 +560,23 @@ class DualStreamDetectionModel(DetectionModel):
             stage: self._get_layer_out_channels(self.backbone_rgb[layer_idx])
             for stage, layer_idx in self.FUSION_LAYER_INDICES.items()
         }
-        if self.fusion_type in {"concat", "simple", "adapter", "gated"}:
+        if self.fusion_type in {"concat", "cross_layer_concat"}:
+            self.fusion_convs = nn.ModuleDict()
+            for stage, stage_channels in channels.items():
+                if stage == "p3" and self.fusion_type == "cross_layer_concat":
+                    self.fusion_convs[stage] = CrossLayerConcatFusion(stage_channels, channels["p2"])
+                else:
+                    self.fusion_convs[stage] = DirectConcatFusion(stage_channels)
+        elif self.fusion_type in {"simple", "adapter", "gated"}:
             self.fusion_convs = nn.ModuleDict(
                 {
-                    stage: (
-                        DirectConcatFusion(channels[stage])
-                        if self.fusion_type == "concat"
-                        else CrossResolutionFusion(
-                            channels[stage],
-                            use_adapter=self.use_adapter or self.fusion_type == "adapter",
-                            use_gate=self.use_gate or self.fusion_type == "gated",
-                            spatial_gate=self.use_spatial_gate,
-                        )
+                    stage: CrossResolutionFusion(
+                        stage_channels,
+                        use_adapter=self.use_adapter or self.fusion_type == "adapter",
+                        use_gate=self.use_gate or self.fusion_type == "gated",
+                        spatial_gate=self.use_spatial_gate,
                     )
-                    for stage in channels
+                    for stage, stage_channels in channels.items()
                 }
             )
         else:
@@ -711,10 +717,12 @@ class DualStreamDetectionModel(DetectionModel):
 
         fused = {}
         for stage_name in self.FUSION_LAYER_INDICES:
-            r, i = feats_rgb[stage_name], feats_ir[stage_name]
+            fusion = self.fusion_convs[stage_name]
+            r = feats_rgb[stage_name]
+            i = feats_ir[getattr(fusion, "ir_stage", stage_name)]
             if i.shape[-2:] != r.shape[-2:]:
                 i = F.interpolate(i, size=r.shape[-2:], mode="bilinear", align_corners=False)
-            fused[stage_name] = self.fusion_convs[stage_name](r, i)
+            fused[stage_name] = fusion(r, i)
 
         y = [None] * (max(self.FUSION_LAYER_INDICES.values()) + 1)
         for stage_name, layer_idx in self.FUSION_LAYER_INDICES.items():
