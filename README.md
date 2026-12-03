@@ -1,166 +1,129 @@
-# RGBT-3M 可见光—红外跨分辨率特征融合
+# RGBT-3M 可见光与热红外跨分辨率目标检测
 
-本项目用于毕业设计“面向火情目标检测的可见光—红外跨分辨率特征融合方法研究”。项目基于 YOLOv8n 构建 RGB/IR 双流目标检测器，在 RGBT-3M 数据集上检测 `fire` 和 `person`，研究 1∶1 与 2∶1 跨分辨率条件下的特征融合方法。
+本毕业设计基于 YOLOv8n 构建可见光（RGB）与热红外（IR）双流检测器，在 RGBT-3M 上检测火焰（`fire=0`）和人员（`person=1`）。研究重点是在红外分辨率较低时，比较不同的特征取层与融合方式对小火焰定位、漏检和误报的影响。
 
-## 研究约束
+标准 RGB 输入为 **640×480（宽×高）**。1∶1 实验使用同尺寸 IR，2∶1 实验使用 **320×240** IR。命令行 `--imgsz` 和数据 YAML 的尺寸字段按**高、宽**填写。标签和预测框均以 RGB 为坐标参考。
 
-| 项目 | 约定 |
-|---|---|
-| 数据集 | RGBT-3M |
-| 类别 | `fire`、`person` |
-| RGB | 480×640，保持原始分辨率 |
-| 1∶1 IR | 480×640 |
-| 2∶1 IR | 240×320，宽和高分别缩小一半 |
-| 任务 | 目标检测，不进行图像融合或超分辨率重建 |
-| 评价指标 | Precision、Recall、mAP50、mAP50-95 |
-| 正式训练 | 完整视频分组、100 epoch、独立 test |
+## 实验和数据划分
 
-## 运行模式
+| 划分 | 用途 | 配置 |
+| --- | --- | --- |
+| 协议 A | 6,574 对训练、1,200 对内部验证、80 对隔离。用内部验证选权重，固定方案后在 3,366 对官方测试样本上评分。 | [协议 A 数据配置](configs/rgbt3m_ratio2_protocol_a.yaml) · [划分明细](splits/rgbt3m_protocol_a/README.md) |
+| 整视频分组 | 以整视频留出评估跨视频表现。具体实验以当次 YAML 和清单为准。 | [2∶1 整视频分组配置](configs/rgbt3m_ratio2_grouped.yaml) |
+| CPU micro | 使用小样本检查读取、训练和输出。结果用于流程验证。 | [配置说明](configs/README.md) |
 
-| profile | 数据 | 设备 | 默认 epoch | 用途 |
-|---|---|---|---:|---|
-| `local_cpu` | micro 视频分组 | CPU | 2 | 本地流程验证 |
-| `server_full` | 完整视频分组 | CUDA | 100 | 正式实验 |
+协议 A 的训练集和内部验证集包含同源视频，验证按连续时段划出。报告结果时注明划分、轮数、权重和评价器。两条实验线共用直接拼接基线，但回答不同的问题。
 
-本地可通过 `--epochs 5` 进行较长 smoke 验证，但任何 micro 或短 epoch 结果都不能作为论文最终结论。
+| 实验线 | 组别 | `--experiment` | P3 融合 |
+| --- | --- | --- | --- |
+| 跨层拼接 | A | `ratio2_concat` | 同层 IR P3 双线性上采样后与 RGB P3 拼接 |
+| 跨层拼接 | B | `ratio2_cross_layer_concat` | 原生 IR P2 经 1×1 卷积后与 RGB P3 拼接 |
+| 跨层拼接 | C | `ratio2_cross_layer_concat_blur` | 在 B 的 IR P2 投影前加 3×3 平均模糊 |
+| 同层 2×2 融合 | D - Baseline Concat | `ratio2_concat` | 与 A 使用相同模型配置 |
+| 同层 2×2 融合 | E - P3 2x2 Multiply | `ratio2_p3_mul` | 一个原生 IR P3 格子分别与对应的四个 RGB P3 位置相乘 |
+| 同层 2×2 融合 | F - P3 2x2 Mean-Centered Multiply | `ratio2_p3_centered_mul` | 在 E 的交互支路中，RGB 四个位置先逐通道减去组内均值 |
 
-## 数据集准备
+输入为标准 2∶1 尺寸时，RGB P3 为 80×60、IR P3 为 40×30。E/F 把两路 P3 各投影到 8 个通道，交互结果与原 RGB、上采样后的原 IR 拼接，再投影回原输出通道数。**F 对 E**检验去均值的作用，两组应使用相同初始化和训练配方。A 的结果可在数据、权重和训练配方一致时作为 D。
 
-数据集不随仓库发布。数据集根目录应包含 `RGB/`、`IR/` 和 `labels_fire_person/`。RGB、IR 和标签使用相同的相对文件名。正式实验使用按视频分组的 `train_grouped.txt`、`val_grouped.txt` 和 `test_grouped.txt`，防止相邻视频帧泄漏。配置文件不保存个人电脑路径，运行时通过 `--data-root` 指定数据集根目录。
+## 安装与准备
 
-## 环境安装
+在仓库根目录运行命令。在虚拟环境中先安装与设备匹配的 PyTorch 和 torchvision，再安装项目依赖。代码使用仓库自带的 `ultralytics/`。
 
-建议使用 Python 3.9 或更高版本。先按照 PyTorch 官方安装说明安装与设备匹配的 PyTorch 和 torchvision，再安装项目依赖：
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements-cpu.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+# 小火焰诊断及跨层对照额外依赖 COCOeval
+python -m pip install pycocotools
 ```
 
-服务器环境应先按照 CUDA 版本安装匹配的 PyTorch 和 torchvision，再执行 `python -m pip install -r requirements.txt`。项目直接使用仓库内的 `ultralytics/`，不需要额外安装同名外部包。
+Windows PowerShell 可用 `.\.venv\Scripts\Activate.ps1` 激活环境，并用 `python -m pip install -r requirements-cpu.txt` 安装 CPU 依赖。
 
-## 运行前检查
+数据集单独准备。`--data-root` 指向包含以下目录的数据根。成对的 RGB、IR 图像和 YOLO 标签使用相同相对路径及文件名主干。
 
-```powershell
-python tools/validate_project.py `
-  --data-root D:\path\to\RGBT-3M `
-  --profile local_cpu `
-  --experiments core
+```text
+RGBT-3M/
+├── RGB/
+├── IR/
+└── labels_fire_person/
 ```
 
-该命令不启动训练，检查数据目录、类别、划分文件、代表性样本、RGB/IR 尺寸和模型配置。
+以下 Bash 示例的 `DATA_ROOT` 和 `COCO_WEIGHTS` 需要替换为实际路径。COCO 权重使用训练前的 YOLOv8n COCO 权重。
 
-## 本地 CPU 流程
+## 运行示例
 
-```powershell
-python tools/run_experiments.py `
-  --profile local_cpu `
-  --data-root D:\path\to\RGBT-3M `
-  --experiments core `
-  --epochs 5 `
-  --run-tag local_cpu_5epoch `
-  --dry-run
-```
-
-确认命令后删除 `--dry-run` 启动训练。核心矩阵包含 RGB 单模态、IR 单模态、1∶1 直接拼接、2∶1 直接拼接、2∶1 等权融合、2∶1 特征适配和 2∶1 门控融合。
-
-单独运行一个实验：
-
-```powershell
-python train.py `
-  --profile local_cpu `
-  --experiment ratio2_gated `
-  --data-root D:\path\to\RGBT-3M `
-  --epochs 5
-```
-
-## 服务器完整数据流程
+### 本地 CPU 检查
 
 ```bash
-python tools/validate_project.py \
-  --data-root /data/RGBT-3M \
-  --profile server_full \
-  --experiments core
-
-python tools/run_experiments.py \
-  --profile server_full \
-  --data-root /data/RGBT-3M \
-  --experiments core \
-  --device 0 \
-  --dry-run
+DATA_ROOT=/path/to/RGBT-3M
+python tools/validate_project.py --profile local_cpu --experiments core --data-root "$DATA_ROOT"
+python train.py --profile local_cpu --experiment ratio2_concat \
+  --data-root "$DATA_ROOT" --dry-run
 ```
 
-确认无误后启动正式实验：
+`--dry-run` 打印配置。核对后去掉该参数可运行 CPU micro 训练。完整核心矩阵通过 `python tools/run_experiments.py --profile local_cpu --experiments core --data-root "$DATA_ROOT"` 启动。
+
+### 协议 A 跨层拼接
 
 ```bash
-python tools/run_experiments.py \
-  --profile server_full \
-  --data-root /data/RGBT-3M \
-  --experiments core \
-  --device 0 \
-  --run-tag server_full_100epoch
+DATA_ROOT=/path/to/RGBT-3M
+COCO_WEIGHTS=/path/to/yolov8n.pt
+
+python -m tools.run_ratio2_ab --mode both \
+  --data-root "$DATA_ROOT" --coco-weights "$COCO_WEIGHTS" \
+  --epochs 100 --batch 16 --seed 0
 ```
 
-`server_full` 使用完整视频分组、100 epoch、AdamW、`nbs=64`、余弦学习率和 nonmosaic 增强。显存不足时可以降低 `--batch`，但应记录实际 batch 和梯度累积参数。`--experiments all` 会额外运行 `ratio1_gated` 和 `hierafire`，扩展实验应单独记录。
+`both` 需要两张空闲 GPU，启动器按物理 GPU 的 UUID 分配。只有一张空卡时可分别使用 `--mode A` 或 `--mode B`。运行 C 时用 `--mode C --reference-run "$B_RUN"`，并将 `B_RUN` 设为已完成且含 B 的运行目录。这样可复用 B 的初始化、数据和训练预算。可用 `--dry-run` 检查启动配置。
 
-### RGBT-3M 协议 A 正式训练
-
-用协议 A 数据配置运行 `server_full` 时，训练对 RGB 和红外骨干及共享 SPPF 迁移 YOLOv8n COCO 权重，采用 `cls=0.5` 和 `mosaic=1.0`，最后 10 轮关闭 Mosaic。每 10 轮保存一次定期检查点，按内部验证 mAP50–95 选出 `best.pt`，再在官方测试集评估。
+### 协议 A 同层 2×2 融合
 
 ```bash
-python train.py --profile server_full --experiment ratio2_concat \
-  --data configs/rgbt3m_ratio2_protocol_a.yaml --data-root /data/RGBT-3M \
-  --name protocol_a_ratio2_concat_coco --dry-run
+DATA_ROOT=/path/to/RGBT-3M
+COCO_WEIGHTS=/path/to/yolov8n.pt
+
+python train.py --profile server_full --experiment ratio2_p3_mul \
+  --data configs/rgbt3m_ratio2_protocol_a.yaml --data-root "$DATA_ROOT" \
+  --coco-weights "$COCO_WEIGHTS" --epochs 100 --batch 16 --seed 0 \
+  --name E_p3_multiply_100 --no-test-after-train
 ```
 
-确认配置后删除 `--dry-run` 开始训练。Adapter 组用 `--experiment ratio2_adapter` 和独立的运行名。默认使用官方 `yolov8n.pt`，也可用 `--coco-weights /path/to/yolov8n_coco.pt` 指定本地原始 COCO 权重。每次初始化将源文件摘要和迁移规模写入运行目录的 `coco_initialization.json`。
+F 使用 `--experiment ratio2_p3_centered_mul --name F_p3_centered_multiply_100`，其他训练条件保持一致。用 `--dry-run` 检查解析，或用 `--epochs 1` 和独立运行名做训练链路试跑。正式比较使用同一份 COCO 权重和种子从头训练，使用完整的 100 轮调度。
 
-## 结果保护和断点续训
+协议 A 的服务器配方默认使用 AdamW、`batch=16`、`nbs=64`、余弦学习率和成对 Mosaic，最后 10 轮关闭 Mosaic。初始化将 COCO 权重迁移到 RGB、IR 骨干和共享的 SPPF（快速空间金字塔池化层），每 10 轮保存定期检查点。
 
-批量入口默认保护已有实验目录：
+### 验证和最终测试
 
-1. 存在有效 `test_metrics.json` 时跳过训练；
-2. 只有 `weights/last.pt` 时自动续训；
-3. 只有 `weights/best.pt` 时保留目录，不自动覆盖；
-4. 只有显式使用 `--force` 才允许重新训练。
-
-每个完整运行目录应包含 `weights/best.pt`、`weights/last.pt`、`results.csv`、`results.png`、`test_metrics.json` 和 `experiment_manifest.json`。训练、测试、缓存和临时文件默认写入项目目录，不应提交到 GitHub。
-
-## 独立测试和审计
+- 用 [val.py](val.py) 和本轮的数据配置复评 `val`。小火焰诊断用 [tools/ratio2_ab_diagnostics.py](tools/ratio2_ab_diagnostics.py)，其 CLI 接收 `--weights`、`--data`、`--data-root` 和 `--project`。小火焰以 RGB 标注框面积小于 `32²` 像素² 定义，AP75 和 AP50–95 用 COCOeval。漏检与火焰误报候选按置信度 ≥0.25、匹配 IoU ≥0.50 统计。
+- 模型和权重定稿后，用 [tools/test_checkpoint.py](tools/test_checkpoint.py) 独立评估 YAML 的 `test`。
 
 ```bash
 python tools/test_checkpoint.py \
-  --weights runs/detect/<RUN_NAME>/weights/best.pt \
-  --data configs/rgbt3m_ratio2_grouped.yaml \
-  --data-root /data/RGBT-3M \
-  --device 0 \
-  --name <RUN_NAME>_test
-
-python tools/audit_run_tag.py \
-  --run-tag server_full_100epoch \
-  --output docs/server_full_100epoch_audit.md
+  --weights /path/to/best.pt --data configs/rgbt3m_ratio2_protocol_a.yaml \
+  --data-root "$DATA_ROOT" --device 0 --name protocol_a_final_test
 ```
 
-## 代码检查
+单对图像可用 [predict.py](predict.py) 输入 `--weights`、`--rgb`、`--ir` 和 `--ratio 2`，结果默认写入 `runs/predict/`。1∶1 权重使用 `--ratio 1`。
+
+共享服务器上先确认物理 GPU 可用。用 GPU UUID 设置 `CUDA_VISIBLE_DEVICES` 后，给 `train.py` 传 `--device ""`，以沿用当前进程的设备可见范围。
+
+## 仓库导览
+
+| 文件或目录 | 职责 |
+| --- | --- |
+| [train.py](train.py) · [val.py](val.py) · [predict.py](predict.py) | 训练、内部验证、单对图像推理的入口 |
+| [configs/](configs/README.md) · [实验注册表](tools/experiment_registry.py) | 模型与数据 YAML，以及运行模式到配置的映射 |
+| [splits/](splits/README.md) | 官方清单、协议 A、整视频分组和流程检查小样本 |
+| [双流模型](ultralytics/nn/tasks.py) · [融合模块](ultralytics/nn/modules/) | 模型前向、红外特征选择和融合实现 |
+| [配对数据加载](ultralytics/data/dataset.py) · [检测训练器](ultralytics/models/yolo/detect/train.py) | 样本读取、增强与协议 A 初始化和选模 |
+| [demo/](demo/README.md) · [tests/](tests/) | 单对图像示例、张量及模型检查 |
+| [docs/](docs/README.md) | 实验记录、诊断和复现指南 |
+
+训练输出默认在 `runs/detect/`。单组先看 `args.yaml`、`results.csv`、`weights/best.pt`，协议 A 另看 `coco_initialization.json`。跨层入口还生成 `comparison_manifest.json`、`comparison_results.json` 和逐组内部验证目录。最终测试结果见测试运行目录的 `test_metrics.json`。批量入口会保护已有结果，有有效测试指标时跳过，有 `last.pt` 时续训，只有 `best.pt` 时保留运行目录。使用独立的 `--run-tag` 区分实验批次。数据、训练输出、权重和凭据留在本地或服务器。
 
 ```bash
-python tools/check_model_variants.py
 python -m pytest -q
 git diff --check
 ```
 
-## 文档导航
-
-- [完整运行指南](docs/运行指南.md)
-- [配置说明](configs/README.md)
-- [正式训练前检查清单](docs/正式训练前检查清单.md)
-- [消融实验方案](docs/消融实验方案.md)
-- [本机 5 epoch 审计](docs/本机5epoch-smoke审计.md)
-- [复杂度与 CPU 前向记录](docs/复杂度与CPU前向记录.md)
-- [GitHub 上传检查清单](docs/GitHub上传检查清单.md)
-
-CPU micro、smoke 和短 epoch 结果只用于验证代码链路、参数设置和输出归档，不能用于论文主表或最终模型优劣结论。论文正式结果必须来自完整视频分组、统一 100 epoch、相同训练参数和相同独立 test 流程。
-
-项目包含基于 Ultralytics 的本地修改代码。发布或再分发前，应同时遵守 Ultralytics 及 RGBT-3M 数据集提供方的许可和引用要求。
+发布和再分发请遵守 Ultralytics 与数据集提供方的许可及引用要求。
