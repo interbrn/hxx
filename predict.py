@@ -21,10 +21,14 @@ def paired_tensor(rgb, ir, shape, resolution_ratio=1):
     """Build the six-channel tensor used by the dual-stream detector."""
     height, width = shape
     rgb_canvas = cv2.resize(rgb, (width, height), interpolation=cv2.INTER_LINEAR)
-    ir_height = max(1, height // resolution_ratio)
-    ir_width = max(1, width // resolution_ratio)
-    ir_low = cv2.resize(ir, (ir_width, ir_height), interpolation=cv2.INTER_AREA)
-    ir_canvas = cv2.resize(ir_low, (width, height), interpolation=cv2.INTER_LINEAR)
+    if resolution_ratio == 1:
+        ir_canvas = cv2.resize(ir, (width, height), interpolation=cv2.INTER_LINEAR)
+    else:
+        ir_height = max(1, height // resolution_ratio)
+        ir_width = max(1, width // resolution_ratio)
+        ir_low = cv2.resize(ir, (ir_width, ir_height), interpolation=cv2.INTER_AREA)
+        # Match the evaluation dataset's canvas before the model reduces IR again.
+        ir_canvas = cv2.resize(ir_low, (width, height), interpolation=cv2.INTER_NEAREST)
     pair = np.concatenate([rgb_canvas, ir_canvas], axis=2)
     # The dataset stores VIS_BGR|IR_BGR and reverses all channels to IR_RGB|VIS_RGB.
     return torch.from_numpy(np.ascontiguousarray(pair[..., ::-1].transpose(2, 0, 1))).float().unsqueeze(0) / 255
@@ -36,7 +40,7 @@ def main():
     parser.add_argument("--rgb", required=True, help="RGB 图像路径")
     parser.add_argument("--ir", required=True, help="IR 图像路径")
     parser.add_argument("--imgsz", nargs=2, type=int, default=[480, 640], metavar=("H", "W"))
-    parser.add_argument("--ratio", type=int, choices=(1, 2), default=1, help="RGB/IR 分辨率比例")
+    parser.add_argument("--ratio", type=int, choices=(1, 2), help="RGB/IR 分辨率比例，默认读取权重配置")
     parser.add_argument("--device", default="cpu", help="cpu、0 或 cuda:0")
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--iou", type=float, default=0.7)
@@ -49,10 +53,17 @@ def main():
     if not weights_path.is_absolute():
         weights_path = PROJECT_ROOT / weights_path
     model = YOLO(str(weights_path.resolve())).model
-    model.resolution_ratio = args.ratio
+    ratio = args.ratio
+    if ratio is None:
+        configured_ratio = getattr(model, "yaml", {}).get("resolution_ratio", 1)
+        ratio = int(getattr(model, "resolution_ratio", configured_ratio))
+    fusion_type = getattr(model, "fusion_type", None)
+    if ratio != 2 and fusion_type in {"cross_layer_concat", "p3_multiply"}:
+        parser.error(f"{fusion_type} requires --ratio 2")
+    model.resolution_ratio = ratio
     model.to(args.device).float().eval()
     with torch.inference_mode():
-        tensor = paired_tensor(rgb, ir, args.imgsz, args.ratio).to(args.device)
+        tensor = paired_tensor(rgb, ir, args.imgsz, ratio).to(args.device)
         prediction = model(tensor)
         boxes = non_max_suppression(prediction, args.conf, args.iou, nc=len(model.names))[0].cpu()
     output_dir = args.output.expanduser()

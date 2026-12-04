@@ -87,6 +87,31 @@ EXPERIMENT_REGISTRY = {
         "model": "configs/yolov8n_dual_p3_centered_mul_ratio2.yaml",
         "test_after_train": False,
     },
+    # G/H/I are opt-in via train.py --experiment. Leave the existing batch matrix intact.
+    "ratio2_p3_half_centered_mul": {
+        "tag": "ratio2_p3_half_centered_mul",
+        "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+        "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+        "full_data": "configs/rgbt3m_ratio2_protocol_a.yaml",
+        "model": "configs/yolov8n_dual_p3_half_centered_mul_ratio2.yaml",
+        "test_after_train": False,
+    },
+    "ratio2_cross_layer_ir_align": {
+        "tag": "ratio2_cross_layer_ir_align",
+        "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+        "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+        "full_data": "configs/rgbt3m_ratio2_protocol_a.yaml",
+        "model": "configs/yolov8n_dual_cross_layer_ir_align_ratio2.yaml",
+        "test_after_train": False,
+    },
+    "ratio2_cross_layer_ir_spatial_gate": {
+        "tag": "ratio2_cross_layer_ir_spatial_gate",
+        "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+        "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+        "full_data": "configs/rgbt3m_ratio2_protocol_a.yaml",
+        "model": "configs/yolov8n_dual_cross_layer_ir_spatial_gate_ratio2.yaml",
+        "test_after_train": False,
+    },
     "ratio2_simple": {
         "tag": "ratio2_simple",
         "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",

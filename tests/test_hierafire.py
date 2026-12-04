@@ -1,4 +1,5 @@
 # Ultralytics AGPL-3.0 License - https://ultralytics.com/license
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,6 +16,7 @@ from ultralytics.engine.trainer import BaseTrainer
 from ultralytics.nn.tasks import DualStreamDetectionModel
 from ultralytics.utils.torch_utils import get_flops
 
+import predict
 from predict import paired_tensor
 
 
@@ -25,12 +27,52 @@ def test_modality_order():
     torch.testing.assert_close(actual, torch.tensor([60, 50, 40, 30, 20, 10]) / 255)
 
 
-def test_ratio2_paired_tensor_accepts_low_resolution_ir():
+def test_ratio2_paired_tensor_preserves_native_ir():
     rgb = np.full((32, 32, 3), [10, 20, 30], dtype=np.uint8)
-    ir = np.full((16, 16, 3), [40, 50, 60], dtype=np.uint8)
+    ir = np.zeros((16, 16, 3), dtype=np.uint8)
+    ir[8, 8] = [40, 50, 60]
+
     actual = paired_tensor(rgb, ir, [32, 32], resolution_ratio=2)
+
     assert actual.shape == (1, 6, 32, 32)
-    torch.testing.assert_close(actual[0, :, 0, 0], torch.tensor([60, 50, 40, 30, 20, 10]) / 255)
+    ir_backbone_input = torch.nn.functional.interpolate(actual[:, :3], size=(16, 16), mode="area")
+    expected = torch.from_numpy(ir[..., ::-1].transpose(2, 0, 1).copy()).float()[None] / 255
+    torch.testing.assert_close(ir_backbone_input, expected, atol=0, rtol=0)
+
+
+@pytest.mark.parametrize(
+    ("fusion_type", "override", "expected_ratio"),
+    [("concat", [], 2), ("concat", ["--ratio", "1"], 1), ("p3_multiply", ["--ratio", "1"], None)],
+)
+def test_predict_uses_checkpoint_ratio_by_default(tmp_path, monkeypatch, fusion_type, override, expected_ratio):
+    observed = []
+
+    class Detector(torch.nn.Module):
+        resolution_ratio = 2
+        names = {0: "fire"}
+
+        def forward(self, tensor):
+            observed.append(self.resolution_ratio)
+
+    detector = Detector()
+    detector.fusion_type = fusion_type
+    image = np.zeros((32, 32, 3), dtype=np.uint8)
+    monkeypatch.setattr(predict, "YOLO", lambda path: SimpleNamespace(model=detector))
+    monkeypatch.setattr(predict.cv2, "imread", lambda path: image)
+    monkeypatch.setattr(predict, "non_max_suppression", lambda *args, **kwargs: [torch.empty((0, 6))])
+    monkeypatch.setattr(sys, "argv", [
+        "predict.py", "--weights", "best.pt", "--rgb", "rgb.png", "--ir", "ir.png",
+        "--imgsz", "32", "32", "--output", str(tmp_path), *override,
+    ])
+
+    if expected_ratio is None:
+        with pytest.raises(SystemExit) as exc:
+            predict.main()
+        assert exc.value.code == 2
+        assert not observed
+    else:
+        predict.main()
+        assert observed == [expected_ratio]
 
 
 def test_wildfire_dataset_loads_documented_png_layout(tmp_path):
