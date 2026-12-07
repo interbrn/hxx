@@ -14,6 +14,7 @@ import pickle
 import re
 import types
 from copy import deepcopy
+from itertools import zip_longest
 from pathlib import Path
 
 import thop
@@ -82,8 +83,20 @@ from ultralytics.nn.modules import (
     DirectConcatFusion,
 )
 from ultralytics.nn.modules.cross_layer_concat import CrossLayerConcatFusion
+from ultralytics.nn.modules.fusion_jkl import NativeCrossLayerConcatFusion
 from ultralytics.nn.modules.fusion_gh import P3HalfCenteredMultiplyFusion, P3IRAlignmentFusion
 from ultralytics.nn.modules.fusion_i import P3IRSpatialGateFusion
+from ultralytics.nn.modules.fusion_ratio2_extensions import (
+    EXTRA_CROSS_LAYER_FUSIONS,
+    PRODUCT_IR_STAGES,
+    CrossLayerP3ProductFusion,
+    IRP2AverageResidual,
+    IRP2PairedBatchNorm,
+    IRP2PeakResidual,
+    P2NativeIRConcatFusion,
+    P3IRGatedAlignmentFusion,
+    P3IRPeakConcatFusion,
+)
 from ultralytics.nn.modules.p3_multiply import P3MultiplyFusion
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
 from ultralytics.utils.checks import check_requirements, check_suffix, check_yaml
@@ -515,6 +528,9 @@ class DualStreamDetectionModel(DetectionModel):
     """HieraFire detector with dual YOLOv8n encoders and hierarchy-matched fusion."""
 
     FUSION_LAYER_INDICES = {"p2": 2, "p3": 4, "p4": 6, "p5": 8}
+    CROSS_LAYER_IR_STAGES = {"p3": "p2", "p4": "p3", "p5": "p4"}
+    IR_P1_LAYER = 0
+    IR_P2_DOWNSAMPLE_LAYER = 1
 
     def __init__(self, cfg="yolov12-dual.yaml", ch=None, nc=None, verbose=True):
         nn.Module.__init__(self)
@@ -542,11 +558,33 @@ class DualStreamDetectionModel(DetectionModel):
         self.use_gate = bool(self.yaml.get("use_gate", False))
         self.use_spatial_gate = bool(self.yaml.get("use_spatial_gate", False))
 
+        if self.fusion_type in EXTRA_CROSS_LAYER_FUSIONS and self.resolution_ratio != 2:
+            raise ValueError(f"{self.fusion_type} requires resolution_ratio: 2")
+
+        cross_layer_stages = ()
+        preserve_ir_p2_peak = self.yaml.get("ir_p2_peak_residual", False)
+        gate_native_p3 = self.yaml.get("p3_ir_spatial_gate", False)
+        if (preserve_ir_p2_peak or gate_native_p3) and self.fusion_type != "multiscale_cross_layer_concat":
+            raise ValueError("These opt-in IR extensions require multiscale_cross_layer_concat")
+        if self.fusion_type == "multiscale_cross_layer_concat":
+            if self.resolution_ratio != 2:
+                raise ValueError("multiscale_cross_layer_concat requires resolution_ratio: 2")
+            cross_layer_stages = self.yaml.get("cross_layer_stages")
+            if (
+                not isinstance(cross_layer_stages, (list, tuple))
+                or "p3" not in cross_layer_stages
+                or any(stage not in self.CROSS_LAYER_IR_STAGES for stage in cross_layer_stages)
+            ):
+                raise ValueError("cross_layer_stages must include p3 and may include p4 and p5")
+
         full_model, self.save = parse_model(deepcopy(self.yaml), ch=3, verbose=verbose)
         backbone_end = max(self.FUSION_LAYER_INDICES.values()) + 1
 
         self.backbone_rgb = nn.Sequential(*list(full_model.children())[:backbone_end])
-        self.backbone_ir = deepcopy(self.backbone_rgb)
+        if "p5" in cross_layer_stages:
+            self.backbone_ir = deepcopy(self.backbone_rgb[: self.FUSION_LAYER_INDICES["p4"] + 1])
+        else:
+            self.backbone_ir = deepcopy(self.backbone_rgb)
         self.head = nn.Sequential(*list(full_model.children())[backbone_end:])
 
         expected_fusion = {
@@ -570,12 +608,45 @@ class DualStreamDetectionModel(DetectionModel):
             for stage, layer_idx in self.FUSION_LAYER_INDICES.items()
         }
         if self.fusion_type in {
-            "concat", "cross_layer_concat", "p3_multiply",
+            "concat", "cross_layer_concat", "multiscale_cross_layer_concat", "p3_multiply",
             "p3_half_centered_multiply", "cross_layer_ir_align", "cross_layer_ir_spatial_gate",
-        }:
+        } | EXTRA_CROSS_LAYER_FUSIONS:
             self.fusion_convs = nn.ModuleDict()
             for stage, stage_channels in channels.items():
-                if stage == "p3" and self.fusion_type == "cross_layer_concat":
+                if stage in cross_layer_stages:
+                    ir_stage = self.CROSS_LAYER_IR_STAGES[stage]
+                    if stage == "p3" and gate_native_p3:
+                        self.fusion_convs[stage] = P3IRSpatialGateFusion(stage_channels, channels[ir_stage])
+                    else:
+                        self.fusion_convs[stage] = NativeCrossLayerConcatFusion(
+                            stage_channels, channels[ir_stage], ir_stage
+                        )
+                elif stage == "p2" and self.fusion_type == "cross_layer_p23_concat":
+                    ir_channels = self._get_layer_out_channels(self.backbone_ir[self.IR_P1_LAYER])
+                    self.fusion_convs[stage] = P2NativeIRConcatFusion(stage_channels, ir_channels)
+                elif stage == "p3" and self.fusion_type in PRODUCT_IR_STAGES:
+                    source = PRODUCT_IR_STAGES[self.fusion_type]
+                    self.fusion_convs[stage] = CrossLayerP3ProductFusion(
+                        stage_channels, channels["p2"], channels[source], source
+                    )
+                elif stage == "p3" and self.fusion_type == "cross_layer_ir_gated_alignment":
+                    self.fusion_convs[stage] = P3IRGatedAlignmentFusion(stage_channels, channels["p2"])
+                elif stage == "p3" and self.fusion_type == "cross_layer_p3_ir_peak_residual":
+                    ir_p1_channels = self._get_layer_out_channels(self.backbone_ir[self.IR_P1_LAYER])
+                    ir_downsample_channels = self._get_layer_out_channels(
+                        self.backbone_ir[self.IR_P2_DOWNSAMPLE_LAYER]
+                    )
+                    self.fusion_convs[stage] = P3IRPeakConcatFusion(
+                        stage_channels, channels["p2"], ir_p1_channels, ir_downsample_channels
+                    )
+                    ir_p2 = self.backbone_ir[self.FUSION_LAYER_INDICES["p2"]]
+                    for conv in ir_p2.modules():
+                        if isinstance(conv, Conv):
+                            conv.bn = IRP2PairedBatchNorm(conv.bn)
+                elif stage == "p3" and self.fusion_type in {
+                    "cross_layer_concat", "cross_layer_ir_p2_peak_preserve", "cross_layer_ir_p2_avg_residual",
+                    "cross_layer_p23_concat",
+                }:
                     self.fusion_convs[stage] = CrossLayerConcatFusion(
                         stage_channels, channels["p2"], blur_ir=self.yaml.get("blur_ir_p2", False)
                     )
@@ -622,6 +693,16 @@ class DualStreamDetectionModel(DetectionModel):
                 "p5": self._build_rssqf("p5", channels["p5"]),
                 }
             )
+
+        if preserve_ir_p2_peak or self.fusion_type in {
+            "cross_layer_ir_p2_peak_preserve", "cross_layer_ir_p2_avg_residual"
+        }:
+            ir_p1 = self._get_layer_out_channels(self.backbone_ir[self.IR_P1_LAYER])
+            ir_p2_downsample = self._get_layer_out_channels(self.backbone_ir[self.IR_P2_DOWNSAMPLE_LAYER])
+            if preserve_ir_p2_peak or self.fusion_type == "cross_layer_ir_p2_peak_preserve":
+                self.ir_p2_peak = IRP2PeakResidual(ir_p1, ir_p2_downsample)
+            else:
+                self.ir_p2_avg = IRP2AverageResidual(ir_p1, ir_p2_downsample)
 
         c_p3 = self._get_layer_out_channels(self.backbone_rgb[self.FUSION_LAYER_INDICES["p3"]])
         self.aux_head_rgb = Detect(nc=self.yaml["nc"], ch=[c_p3])
@@ -690,23 +771,41 @@ class DualStreamDetectionModel(DetectionModel):
         raise ValueError(f"Cannot determine output channels for {type(layer)}")
 
     def _forward_both_backbones(self, x_rgb, x_ir):
-        """Run the architecturally identical RGB and IR backbones in parallel."""
+        """Run RGB through P5 and collect the features produced by each backbone."""
         feats_rgb, feats_ir = {}, {}
         y_rgb, y_ir = [], []
-        for m_rgb, m_ir in zip(self.backbone_rgb, self.backbone_ir):
+        downsample_residual = getattr(self, "ir_p2_peak", None)
+        if downsample_residual is None:
+            downsample_residual = getattr(self, "ir_p2_avg", None)
+        p3_fusion = self.fusion_convs["p3"]
+        split_ir_p2 = isinstance(p3_fusion, P3IRPeakConcatFusion)
+        capture_ir_p1 = getattr(self.fusion_convs["p2"], "ir_stage", None) == "p1" or split_ir_p2
+        for m_rgb, m_ir in zip_longest(self.backbone_rgb, self.backbone_ir):
             layer_idx = m_rgb.i
             if m_rgb.f != -1:
                 x_rgb = y_rgb[m_rgb.f] if isinstance(m_rgb.f, int) else [x_rgb if j == -1 else y_rgb[j] for j in m_rgb.f]
-            if m_ir.f != -1:
+            if m_ir is not None and m_ir.f != -1:
                 x_ir = y_ir[m_ir.f] if isinstance(m_ir.f, int) else [x_ir if j == -1 else y_ir[j] for j in m_ir.f]
             x_rgb = m_rgb(x_rgb)
-            x_ir = m_ir(x_ir)
             y_rgb.append(x_rgb if layer_idx in self.save else None)
-            y_ir.append(x_ir if layer_idx in self.save else None)
+            if m_ir is not None:
+                if split_ir_p2 and layer_idx == self.FUSION_LAYER_INDICES["p2"]:
+                    # Match B_peak's pre-C2f injection; only the raw copy continues down the IR backbone.
+                    ir_peak = x_ir + p3_fusion.peak(feats_ir["p1"])
+                    paired = m_ir(torch.cat((x_ir, ir_peak), dim=0))
+                    x_ir, feats_ir[p3_fusion.ir_stage] = paired.chunk(2, dim=0)
+                elif downsample_residual is not None and layer_idx == self.IR_P2_DOWNSAMPLE_LAYER:
+                    x_ir = m_ir(x_ir) + downsample_residual(x_ir)
+                else:
+                    x_ir = m_ir(x_ir)
+                if capture_ir_p1 and layer_idx == self.IR_P1_LAYER:
+                    feats_ir["p1"] = x_ir
+                y_ir.append(x_ir if layer_idx in self.save else None)
             for stage_name, stage_idx in self.FUSION_LAYER_INDICES.items():
                 if layer_idx == stage_idx:
                     feats_rgb[stage_name] = x_rgb
-                    feats_ir[stage_name] = x_ir
+                    if m_ir is not None:
+                        feats_ir[stage_name] = x_ir
         return feats_rgb, feats_ir
 
     def adapter_debug_state(self):
@@ -746,7 +845,10 @@ class DualStreamDetectionModel(DetectionModel):
             i = feats_ir[getattr(fusion, "ir_stage", stage_name)]
             if not getattr(fusion, "uses_native_ir", False) and i.shape[-2:] != r.shape[-2:]:
                 i = F.interpolate(i, size=r.shape[-2:], mode="bilinear", align_corners=False)
-            fused[stage_name] = fusion(r, i)
+            if isinstance(fusion, CrossLayerP3ProductFusion):
+                fused[stage_name] = fusion(r, i, feats_ir[fusion.interaction_ir_stage])
+            else:
+                fused[stage_name] = fusion(r, i)
 
         y = [None] * (max(self.FUSION_LAYER_INDICES.values()) + 1)
         for stage_name, layer_idx in self.FUSION_LAYER_INDICES.items():

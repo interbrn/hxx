@@ -187,6 +187,8 @@ def main():
     parser.add_argument("--test-after-train", action=argparse.BooleanOptionalAction, default=None,
                         help="训练结束后使用验证集最佳模型在独立 test 集上测试")
     parser.add_argument("--shared-init-sha256", help="对照组共享初始权重的校验值")
+    parser.add_argument("--shared-init-include-projection", action="store_true",
+                        help="把跨层红外投影一并纳入共享初始权重校验")
     parser.add_argument("--shared-init-weights", type=Path, help="对照组共用的初始权重文件")
     parser.add_argument("--test-split", default=None,
                         help="独立测试集划分文件；未指定时读取数据 YAML 的 test 字段")
@@ -202,6 +204,8 @@ def main():
     model_config = resolve_project_path(args.model)
     data = yaml_load(str(data_config))
     protocol_a = args.profile == "server_full" and data.get("protocol") == "rgbt3m_a"
+    if args.shared_init_include_projection and not args.shared_init_sha256:
+        parser.error("--shared-init-include-projection 需要 --shared-init-sha256")
     if args.shared_init_weights and (not protocol_a or args.resume or not args.shared_init_sha256):
         parser.error("--shared-init-weights 需要协议 A、新运行和 --shared-init-sha256")
     if args.coco_weights is not None and not protocol_a:
@@ -295,7 +299,10 @@ def main():
             trainer = partial(Ratio2ComparisonTrainer, initialization=resolve_project_path(args.shared_init_weights))
         model.add_callback(
             "on_pretrain_routine_end",
-            partial(verify_training_initialization, expected=args.shared_init_sha256),
+            partial(
+                verify_training_initialization, expected=args.shared_init_sha256,
+                include_projection=args.shared_init_include_projection,
+            ),
         )
     model.train(trainer=trainer, data=data, resume=bool(args.resume), epochs=args.epochs, batch=args.batch,
                 imgsz=args.imgsz, device=args.device, workers=args.workers,

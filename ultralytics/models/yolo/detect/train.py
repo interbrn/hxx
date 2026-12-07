@@ -237,11 +237,12 @@ def initialize_protocol_a_backbones(model, weights):
 
     backbone_layers = len(model.backbone_rgb)
     coco_backbone = weights.model[:backbone_layers].state_dict()
+    coco_ir_backbone = weights.model[:len(model.backbone_ir)].state_dict()
     coco_sppf = weights.model[backbone_layers].state_dict()
     transferred = {}
     for name, module, state in (
         ("rgb", model.backbone_rgb, coco_backbone),
-        ("ir", model.backbone_ir, coco_backbone),
+        ("ir", model.backbone_ir, coco_ir_backbone),
         ("shared_sppf", model.head[0], coco_sppf),
     ):
         module.load_state_dict(state, strict=True)

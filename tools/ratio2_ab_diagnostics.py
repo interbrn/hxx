@@ -28,10 +28,10 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def shared_init_digest(model):
+def shared_init_digest(model, *, include_projection=False):
     digest = hashlib.sha256()
     for name, tensor in sorted(model.state_dict().items()):
-        if name == PROJECTION_KEY:
+        if name == PROJECTION_KEY and not include_projection:
             continue
         digest.update(f"{name}:{tensor.dtype}:{tuple(tensor.shape)}\n".encode())
         digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
@@ -55,8 +55,8 @@ class Ratio2ComparisonTrainer(ProtocolADetectionTrainer):
         return model
 
 
-def verify_training_initialization(trainer, expected):
-    actual = shared_init_digest(trainer.model)
+def verify_training_initialization(trainer, expected, include_projection=False):
+    actual = shared_init_digest(trainer.model, include_projection=include_projection)
     projection = trainer.model.state_dict().get(PROJECTION_KEY)
     projection_digest = (
         hashlib.sha256(projection.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
@@ -64,6 +64,7 @@ def verify_training_initialization(trainer, expected):
     )
     write_json(trainer.save_dir / "shared_initialization.json", {
         "expected": expected, "actual": actual, "projection_sha256": projection_digest,
+        **({"includes_projection": True} if include_projection else {}),
     })
     if actual != expected:
         raise RuntimeError(f"共享初始权重校验失败：{actual} != {expected}，训练尚未开始。")
