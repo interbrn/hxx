@@ -576,6 +576,18 @@ class DualStreamDetectionModel(DetectionModel):
                 or any(stage not in self.CROSS_LAYER_IR_STAGES for stage in cross_layer_stages)
             ):
                 raise ValueError("cross_layer_stages must include p3 and may include p4 and p5")
+        elif self.fusion_type == "cross_layer_stage_concat":
+            if self.resolution_ratio != 2:
+                raise ValueError("cross_layer_stage_concat requires resolution_ratio: 2")
+            cross_layer_stages = self.yaml.get("cross_layer_stages")
+            if (
+                not isinstance(cross_layer_stages, (list, tuple))
+                or not cross_layer_stages
+                or any(not isinstance(stage, str) or stage not in self.FUSION_LAYER_INDICES
+                       for stage in cross_layer_stages)
+                or len(set(cross_layer_stages)) != len(cross_layer_stages)
+            ):
+                raise ValueError("cross_layer_stages requires distinct stages from p2, p3, p4 and p5")
 
         full_model, self.save = parse_model(deepcopy(self.yaml), ch=3, verbose=verbose)
         backbone_end = max(self.FUSION_LAYER_INDICES.values()) + 1
@@ -608,12 +620,13 @@ class DualStreamDetectionModel(DetectionModel):
             for stage, layer_idx in self.FUSION_LAYER_INDICES.items()
         }
         if self.fusion_type in {
-            "concat", "cross_layer_concat", "multiscale_cross_layer_concat", "p3_multiply",
+            "concat", "cross_layer_concat", "multiscale_cross_layer_concat", "cross_layer_stage_concat",
+            "p3_multiply",
             "p3_half_centered_multiply", "cross_layer_ir_align", "cross_layer_ir_spatial_gate",
         } | EXTRA_CROSS_LAYER_FUSIONS:
             self.fusion_convs = nn.ModuleDict()
             for stage, stage_channels in channels.items():
-                if stage in cross_layer_stages:
+                if stage in cross_layer_stages and stage != "p2":
                     ir_stage = self.CROSS_LAYER_IR_STAGES[stage]
                     if stage == "p3" and gate_native_p3:
                         self.fusion_convs[stage] = P3IRSpatialGateFusion(stage_channels, channels[ir_stage])
@@ -621,7 +634,7 @@ class DualStreamDetectionModel(DetectionModel):
                         self.fusion_convs[stage] = NativeCrossLayerConcatFusion(
                             stage_channels, channels[ir_stage], ir_stage
                         )
-                elif stage == "p2" and self.fusion_type == "cross_layer_p23_concat":
+                elif stage == "p2" and (stage in cross_layer_stages or self.fusion_type == "cross_layer_p23_concat"):
                     ir_channels = self._get_layer_out_channels(self.backbone_ir[self.IR_P1_LAYER])
                     self.fusion_convs[stage] = P2NativeIRConcatFusion(stage_channels, ir_channels)
                 elif stage == "p3" and self.fusion_type in PRODUCT_IR_STAGES:

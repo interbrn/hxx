@@ -13,8 +13,9 @@ from tempfile import mkdtemp
 import torch
 import yaml
 
-from tools.experiment_registry import EXPERIMENT_REGISTRY
+from tools.experiment_registry import EXPERIMENT_REGISTRY, RATIO2_STAGE_ABLATIONS, ratio2_stage_experiment
 from tools.ratio2_ab_diagnostics import PROJECT_ROOT, PROJECTION_KEY, load_data, shared_init_digest, write_json
+from tools.ratio2_ab_small_fire import coco_tools
 from tools.run_ratio2_ab import snapshot_data
 from ultralytics.nn.modules.fusion_ratio2_extensions import IRP2PairedBatchNorm
 from ultralytics.nn.tasks import DualStreamDetectionModel
@@ -30,6 +31,11 @@ EXPERIMENTS = {
     "B_P2cross": "ratio2_cross_layer_p23_concat",
     "L_peak": "ratio2_cross_layer_p35_peak",
     "L_Igate": "ratio2_cross_layer_p35_igate",
+}
+
+# Layer ablations deliberately change fusion routes; keep the existing extension family intact.
+TRAINING_EXPERIMENTS = EXPERIMENTS | {
+    group: ratio2_stage_experiment(stages) for group, (_, stages) in RATIO2_STAGE_ABLATIONS.items()
 }
 PRODUCT_PARAMETERS = {
     "fusion_convs.p3.product_rgb.weight",
@@ -148,8 +154,29 @@ def load_reference(reference, baseline):
     return config, data, training, state, digests
 
 
+def initialize_stage_candidate(group, model, state):
+    """Keep archived common tensors and construct only the selected IR projections."""
+    _, stages = RATIO2_STAGE_ABLATIONS[group]
+    if model.fusion_type != "cross_layer_stage_concat" or tuple(model.yaml["cross_layer_stages"]) != stages:
+        raise ValueError(f"{group} must use the registered native stages {stages}.")
+    candidate = model.state_dict()
+    added = {f"fusion_convs.{stage}.ir_project.weight" for stage in stages if stage != "p3"}
+    removed = {PROJECTION_KEY} if "p3" not in stages else set()
+    if "p5" in stages:
+        p4_end = model.FUSION_LAYER_INDICES["p4"] + 1
+        tail_prefixes = tuple(f"backbone_ir.{index}." for index in range(p4_end, len(model.backbone_rgb)))
+        removed.update(name for name in state if name.startswith(tail_prefixes))
+    if candidate.keys() - state.keys() != added or state.keys() - candidate.keys() != removed:
+        raise ValueError(f"{group} has unexpected changes to the archived baseline tensors.")
+    inherited = {name: tensor for name, tensor in state.items() if name not in removed}
+    model.load_state_dict({**candidate, **inherited}, strict=True)
+    return model
+
+
 def initialize_candidate(group, state, seed):
-    model = build_model(EXPERIMENTS[group], seed)
+    model = build_model(TRAINING_EXPERIMENTS[group], seed)
+    if group in RATIO2_STAGE_ABLATIONS:
+        return initialize_stage_candidate(group, model, state)
     candidate = model.state_dict()
     if group == "B_peak_P3":
         peak_statistics = {
@@ -188,7 +215,7 @@ def training_environment(gpu_uuid, allow_shared_gpu=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", required=True, choices=EXPERIMENTS)
+    parser.add_argument("--group", required=True, choices=TRAINING_EXPERIMENTS)
     parser.add_argument("--reference-run", required=True, type=Path, help="Parent of the completed B, H or L reference run.")
     parser.add_argument("--gpu-uuid", help="Physical GPU UUID for training.")
     parser.add_argument("--allow-shared-gpu", action="store_true", help="Explicitly allow sharing a busy GPU.")
@@ -196,13 +223,15 @@ def main():
     args = parser.parse_args()
 
     group = args.group
+    experiment = TRAINING_EXPERIMENTS[group]
+    stage_ablation = RATIO2_STAGE_ABLATIONS.get(group)
     baseline = BASELINE_BY_GROUP.get(group, "B")
     reference = args.reference_run.resolve(strict=True)
     config, data, training, state, digests = load_reference(reference, baseline)
     model = initialize_candidate(group, state, training["seed"])
 
     command = [
-        sys.executable, "-u", "train.py", "--profile", "server_full", "--experiment", EXPERIMENTS[group],
+        sys.executable, "-u", "train.py", "--profile", "server_full", "--experiment", experiment,
         "--name", group, "--data-root", data["path"], "--coco-weights", training["pretrained"],
         "--imgsz", *map(str, training["imgsz"]), "--no-test-after-train",
     ]
@@ -217,6 +246,8 @@ def main():
         subprocess.run(command, cwd=PROJECT_ROOT, check=True)
         return
 
+    if stage_ablation:
+        coco_tools()
     env = training_environment(args.gpu_uuid, args.allow_shared_gpu)
     parent = PROJECT_ROOT / "runs" / "detect"
     parent.mkdir(parents=True, exist_ok=True)
@@ -224,16 +255,21 @@ def main():
     config = snapshot_verified_data(data, output, group, digests)
     init_path = output / "shared_initialization.pt"
     candidate = model.state_dict()
-    projection = candidate.pop(PROJECTION_KEY)
+    projection = candidate.pop(PROJECTION_KEY, None)
     torch.save({"shared": candidate, "projection": projection}, init_path)
-    include_projection = group in {"B_avg", "B_peak_P3"} or group in L_GROUPS
+    include_projection = bool(stage_ablation) or group in {"B_avg", "B_peak_P3"} or group in L_GROUPS
     digest = shared_init_digest(model, include_projection=include_projection)
     if include_projection:
         command.append("--shared-init-include-projection")
     write_json(output / "comparison_manifest.json", {
-        "groups": {group: EXPERIMENTS[group]},
-        "baseline": baseline,
+        "groups": {group: experiment},
+        "baseline": stage_ablation[0] if stage_ablation else baseline,
         "reference_run": str(reference),
+        **({
+            "initialization_reference_group": baseline,
+            "native_cross_layer_stages": stage_ablation[1],
+            "ir_backbone_layers": len(model.backbone_ir),
+        } if stage_ablation else {}),
         "gpu_uuid": args.gpu_uuid,
         "allow_shared_gpu": args.allow_shared_gpu,
         "training": {key: training[key] for key in RECIPE_ARGS},
@@ -255,7 +291,7 @@ def main():
     print(f"{group} run directory: {output}", flush=True)
     subprocess.run(command, cwd=PROJECT_ROOT, env=env, check=True)
 
-    if group in L_GROUPS:
+    if stage_ablation or group in L_GROUPS:
         destination = output / group
         subprocess.run(
             [

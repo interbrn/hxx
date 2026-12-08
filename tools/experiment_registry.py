@@ -21,7 +21,37 @@ OPTIONAL_EXPERIMENTS = (
 
 ALL_EXPERIMENTS = CORE_EXPERIMENTS + OPTIONAL_EXPERIMENTS
 
+# Opt-in layouts. The parent is a structural comparison, independent of the training order.
+RATIO2_STAGE_ABLATIONS = {
+    "A_P5cross": ("A", ('p5',)),
+    "A_P2cross": ("A", ('p2',)),
+    "L_P2cross": ("L", ('p2', 'p3', 'p5')),
+    "P2P5_cross": ("A_P5cross", ('p2', 'p5')),
+    "A_P4cross": ("A", ('p4',)),
+    "J_P3same": ("J", ('p4', 'p5')),
+    "P2P4_cross": ("A_P2cross", ('p2', 'p4')),
+    "K_P2cross": ("K", ('p2', 'p3', 'p4')),
+    "P2P4P5_cross": ("P2P5_cross", ('p2', 'p4', 'p5')),
+    "J_P2cross": ("J", ('p2', 'p3', 'p4', 'p5')),
+}
+
+
+def ratio2_stage_experiment(stages):
+    return "ratio2_cross_layer_p" + "".join(stage[1:] for stage in stages)
+
+
 EXPERIMENT_REGISTRY = {
+    **{
+        ratio2_stage_experiment(stages): {
+            "tag": group,
+            "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+            "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+            "full_data": "configs/rgbt3m_ratio2_protocol_a.yaml",
+            "model": f"configs/yolov8n_dual_{ratio2_stage_experiment(stages).removeprefix('ratio2_')}_ratio2.yaml",
+            "test_after_train": False,
+        }
+        for group, (_, stages) in RATIO2_STAGE_ABLATIONS.items()
+    },
     "rgb": {
         "tag": "rgb",
         "local_data": "configs/rgbt3m_grouped_rgb_micro.yaml",
