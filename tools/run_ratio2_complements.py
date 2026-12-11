@@ -1,7 +1,7 @@
-"""Evaluate independent B-based experiments with the Protocol A internal-val metrics."""
+"""Evaluate independent B-based experiments on Protocol A validation or official test."""
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import islice
 import json
 from pathlib import Path
@@ -37,6 +37,8 @@ ARCHIVED_B_VAL_SHA256 = "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=GROUPS, required=True)
+    parser.add_argument("--split", choices=("val", "test"), default="val",
+                        help="Use internal validation (default) or the official Protocol A test list.")
     parser.add_argument("--reference-run", type=Path, default=B_RUN)
     parser.add_argument("--l-run", type=Path, default=L_RUN)
     parser.add_argument("--peak-run", type=Path, default=PEAK_RUN)
@@ -207,11 +209,11 @@ def configure_predictors(args, base_model, expert, device, peak_model=None):
 
 
 @torch.inference_mode()
-def evaluate(args, base, expert, device, output, peak=None):
+def evaluate(args, base, expert, device, output, peak=None, *, split="val"):
     validator = FireDiagnosticsValidator(
         save_dir=output,
         args={
-            "split": "val", "imgsz": [480, 640], "batch": 1, "workers": 0,
+            "split": split, "imgsz": [480, 640], "batch": 1, "workers": 0,
             "half": False, "conf": EVAL_CONF, "iou": EVAL_IOU, "max_det": MAX_DET,
             "plots": False, "rect": True,
         },
@@ -221,10 +223,10 @@ def evaluate(args, base, expert, device, output, peak=None):
     validator.data = {**base.data, "cache_dir": str(output.parent / "cache")}
     model = base.model(device)
     validator.stride = max(int(model.stride.max()), 32)
-    loader = validator.get_dataloader(validator.data["val"], 1)
-    validation_count = sum(bool(line.strip()) for line in Path(base.data["val"]).read_text().splitlines())
-    if len(loader.dataset) != validation_count:
-        raise ValueError("The paired loader did not retain all archived validation images.")
+    loader = validator.get_dataloader(validator.data[split], 1)
+    split_count = sum(bool(line.strip()) for line in Path(base.data[split]).read_text().splitlines())
+    if len(loader.dataset) != split_count:
+        raise ValueError(f"The paired loader retained {len(loader.dataset)} of {split_count} {split} images.")
     validator.dataloader = loader
     validator.init_metrics(model)
     peak_model = peak.model(device) if peak is not None else None
@@ -241,7 +243,7 @@ def evaluate(args, base, expert, device, output, peak=None):
             auxiliary_fire_detections(peak_model(inputs))
 
     preprocess, inference, postprocess, roi = [Profile(device=device) for _ in range(4)]
-    limit = validation_count if args.smoke_images is None else min(args.smoke_images, validation_count)
+    limit = split_count if args.smoke_images is None else min(args.smoke_images, split_count)
     for index, batch in enumerate(islice(loader, limit), start=1):
         with preprocess:
             batch = validator.preprocess(batch)
@@ -271,11 +273,11 @@ def evaluate(args, base, expert, device, output, peak=None):
                     detections = local(images, detections)
         validator.update_metrics(detections, batch)
         if index % 100 == 0:
-            print(f"{args.group}: {index}/{limit} validation images", flush=True)
+            print(f"{args.group}: {index}/{limit} {split} images", flush=True)
     if validator.seen != limit:
         raise RuntimeError(f"Processed {validator.seen} of {limit} expected images.")
     if not validator.stats["target_cls"]:
-        raise RuntimeError("The selected validation images have no usable predictions or target boxes.")
+        raise RuntimeError(f"The selected {split} images have no usable predictions or target boxes.")
     validator.get_stats()
     timings = {
         "preprocess": preprocess.t, "inference": inference.t, "postprocess": postprocess.t,
@@ -283,14 +285,20 @@ def evaluate(args, base, expert, device, output, peak=None):
     }
     validator.speed.update({name: elapsed * 1000 / validator.seen for name, elapsed in timings.items()})
     validator.finalize_metrics()
-    write_validation_results(validator)
-    result_path = output / "internal_val_metrics.json"
+    result_split = "official_test" if split == "test" else "internal_val"
+    if args.smoke_images is not None:
+        result_split += "_smoke"
+    metrics_filename = "test_metrics.json" if split == "test" else "internal_val_metrics.json"
+    write_validation_results(validator, split=result_split, metrics_filename=metrics_filename)
+    result_path = output / metrics_filename
     result = read_json(result_path)
     metric = validator.metrics.box
+    result["mAP50"] = float(metric.map50)
     rows = {int(class_id): i for i, class_id in enumerate(metric.ap_class_index)}
     for class_id, name in ((0, "fire"), (1, "person")):
         result[f"{name}_AP50-95"] = float(metric.all_ap[rows[class_id]].mean()) if class_id in rows else None
-    result["split"] = "internal_val" if args.smoke_images is None else "internal_val_smoke"
+    if 1 in rows:
+        result["person_AP75"] = float(metric.all_ap[rows[1], 5])
     result["group"] = args.group
     result["pipeline_ms_per_image"] = sum(validator.speed.values())
     result["roi_recheck_ms_per_image"] = validator.speed["roi_recheck"]
@@ -334,10 +342,13 @@ def main(args):
         "group": args.group, "B": base.manifest(), "confidence": EVAL_CONF, "nms_iou": EVAL_IOU,
         "max_detections": MAX_DET, "size_hw": [480, 640], "batch": 1, "fp16": False, "rect": True,
         "gpu_uuid": args.gpu_uuid, "shared_gpu": args.allow_shared_gpu,
-        "smoke_images": args.smoke_images,
+        "smoke_images": args.smoke_images, "evaluation_split": args.split,
     }
     archive = base.weights.parents[1] / "internal_val" / "internal_val_metrics.json"
-    compare_to_archive = args.smoke_images is None and archive.is_file() and has_archived_b_comparison(manifest["B"])
+    compare_to_archive = (
+        args.split == "val" and args.smoke_images is None
+        and archive.is_file() and has_archived_b_comparison(manifest["B"])
+    )
     manifest["archived_b_metrics"] = str(archive) if compare_to_archive else None
     expert = None
     peak = None
@@ -372,7 +383,7 @@ def main(args):
     l_out_metrics = ARCHIVED_L_OUT / "internal_val" / "internal_val_metrics.json"
     compare_l_out = False
     if (
-        args.smoke_images is None and args.group in {"B_L_peakbox", "B_L_hotROI"}
+        args.split == "val" and args.smoke_images is None and args.group in {"B_L_peakbox", "B_L_hotROI"}
         and l_out_metrics.is_file() and (ARCHIVED_L_OUT / "run_manifest.json").is_file()
     ):
         prior = read_json(ARCHIVED_L_OUT / "run_manifest.json")
@@ -382,6 +393,15 @@ def main(args):
         )
         if compare_l_out:
             manifest["archived_b_l_out_metrics"] = str(l_out_metrics)
+    if args.split == "test":
+        test_list = (PROJECT_ROOT / "splits/rgbt3m_protocol_a/test.txt").resolve(strict=True)
+        expected_pairs = sum(bool(line.strip()) for line in test_list.read_text(encoding="utf-8").splitlines())
+        if expected_pairs != 3366:
+            raise ValueError(f"Protocol A official test must contain 3366 pairs, found {expected_pairs}.")
+        manifest["test_list"] = str(test_list)
+        manifest["test_list_sha256"] = sha256(test_list)
+        manifest["test_pairs"] = expected_pairs
+        base = replace(base, data={**base.data, "test": str(test_list)})
     if args.dry_run:
         print(json.dumps(manifest, ensure_ascii=False, indent=2))
         return
@@ -393,20 +413,24 @@ def main(args):
         torch.set_num_threads(min(4, torch.get_num_threads()))
     project = args.project.resolve()
     project.mkdir(parents=True, exist_ok=True)
-    prefix = f"{args.group}_smoke_" if args.smoke_images else f"{args.group}_"
+    prefix = f"{args.group}_test_" if args.split == "test" else f"{args.group}_"
+    if args.smoke_images:
+        prefix += "smoke_"
     run_dir = Path(mkdtemp(prefix=prefix, dir=project))
     print(f"Output: {run_dir}", flush=True)
     manifest["git_head"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT, text=True).strip()
     manifest["git_status"] = subprocess.check_output(["git", "status", "--short"], cwd=PROJECT_ROOT, text=True)
     write_json(run_dir / "run_manifest.json", manifest)
-    result = evaluate(args, base, expert, device, run_dir / "internal_val", peak)
+    result_dir = run_dir / ("official_test" if args.split == "test" else "internal_val")
+    result = evaluate(args, base, expert, device, result_dir, peak, split=args.split)
     if compare_l_out:
         write_json(run_dir / "delta_vs_archived_B_L_out.json", compare_archived_b(result, l_out_metrics))
     if compare_to_archive:
         write_json(run_dir / "delta_vs_archived_B.json", compare_archived_b(result, archive))
-    elif args.smoke_images is None:
+    elif args.split == "val" and args.smoke_images is None:
         print("Saved the current metrics. Automatic deltas require the recorded B checkpoint and validation list.")
-    print(f"Metrics: {run_dir / 'internal_val' / 'internal_val_metrics.json'}", flush=True)
+    metrics_filename = "test_metrics.json" if args.split == "test" else "internal_val_metrics.json"
+    print(f"Metrics: {result_dir / metrics_filename}", flush=True)
 
 
 if __name__ == "__main__":

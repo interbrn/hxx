@@ -589,6 +589,12 @@ class DualStreamDetectionModel(DetectionModel):
             ):
                 raise ValueError("cross_layer_stages requires distinct stages from p2, p3, p4 and p5")
 
+        multiply_same_layer_p3 = self.yaml.get("p3_same_layer_multiply", False)
+        if type(multiply_same_layer_p3) is not bool:
+            raise ValueError("p3_same_layer_multiply must be a boolean")
+        if multiply_same_layer_p3 and (self.fusion_type != "cross_layer_stage_concat" or "p3" in cross_layer_stages):
+            raise ValueError("p3_same_layer_multiply requires stage concat with P3 kept on the same layer")
+
         full_model, self.save = parse_model(deepcopy(self.yaml), ch=3, verbose=verbose)
         backbone_end = max(self.FUSION_LAYER_INDICES.values()) + 1
 
@@ -663,7 +669,7 @@ class DualStreamDetectionModel(DetectionModel):
                     self.fusion_convs[stage] = CrossLayerConcatFusion(
                         stage_channels, channels["p2"], blur_ir=self.yaml.get("blur_ir_p2", False)
                     )
-                elif stage == "p3" and self.fusion_type == "p3_multiply":
+                elif stage == "p3" and (self.fusion_type == "p3_multiply" or multiply_same_layer_p3):
                     self.fusion_convs[stage] = P3MultiplyFusion(
                         stage_channels, mean_center=self.yaml.get("mean_center_p3", False)
                     )

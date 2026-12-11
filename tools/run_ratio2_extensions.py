@@ -1,4 +1,4 @@
-"""Prepare one independent Protocol A fusion experiment from archived B, H or L tensors."""
+"""Prepare one independent Protocol A fusion experiment from archived baseline tensors."""
 
 import argparse
 import hashlib
@@ -22,6 +22,7 @@ from ultralytics.nn.tasks import DualStreamDetectionModel
 
 
 EXPERIMENTS = {
+    "P2P4_E": "ratio2_cross_layer_p24_mul",
     "B_G": "ratio2_cross_layer_p3_half_centered_mul",
     "B_mul": "ratio2_cross_layer_p3_pointwise_mul",
     "B_peak": "ratio2_cross_layer_ir_p2_peak_preserve",
@@ -43,6 +44,7 @@ PRODUCT_PARAMETERS = {
     "fusion_convs.p3.product_out.weight",
 }
 NEW_PARAMETERS = {
+    "P2P4_E": {"fusion_convs.p3.rgb_project.weight", "fusion_convs.p3.ir_project.weight"},
     "B_G": PRODUCT_PARAMETERS,
     "B_mul": PRODUCT_PARAMETERS,
     "B_peak": {"ir_p2_peak.project.weight"},
@@ -54,8 +56,9 @@ NEW_PARAMETERS = {
     "L_Igate": {"fusion_convs.p3.spatial_gate.weight", "fusion_convs.p3.spatial_gate.bias"},
 }
 L_GROUPS = frozenset(("L_peak", "L_Igate"))
-BASELINE_BY_GROUP = {"H_gate": "H", **dict.fromkeys(L_GROUPS, "L")}
+BASELINE_BY_GROUP = {"H_gate": "H", "P2P4_E": "P2P4_cross", **dict.fromkeys(L_GROUPS, "L")}
 REFERENCE_EXPERIMENTS = {
+    "P2P4_cross": "ratio2_cross_layer_p24",
     "B": "ratio2_cross_layer_concat",
     "H": "ratio2_cross_layer_ir_align",
     "L": "ratio2_cross_layer_p35",
@@ -133,14 +136,16 @@ def load_reference(reference, baseline):
         "val_list_sha256": sha256(data["val"]),
         "initialization_file_sha256": sha256(init_file),
     }
-    if baseline in {"B", "L"}:
+    if baseline in {"B", "L", "P2P4_cross"}:
         archive = json.loads((reference / "comparison_manifest.json").read_text(encoding="utf-8"))
         if archive["groups"].get(baseline) != REFERENCE_EXPERIMENTS[baseline] or any(
             archive.get(key) != value for key, value in digests.items()
         ):
             raise ValueError(f"The {baseline} weights or split lists differ from their archived digests.")
     initial = torch.load(init_file, map_location="cpu", weights_only=True)
-    state = {**initial["shared"], PROJECTION_KEY: initial["projection"]}
+    state = dict(initial["shared"])
+    if initial["projection"] is not None:
+        state[PROJECTION_KEY] = initial["projection"]
     if baseline == "H":
         source = build_model(REFERENCE_EXPERIMENTS[baseline], training["seed"])
         source.load_state_dict(state, strict=True)
@@ -188,6 +193,15 @@ def initialize_candidate(group, state, seed):
         state = {**state, **peak_statistics}
     if state.keys() - candidate.keys() or candidate.keys() - state.keys() != NEW_PARAMETERS[group]:
         raise ValueError(f"{group} must inherit every baseline tensor and add only its declared parameters.")
+    if group == "P2P4_E":
+        key = "fusion_convs.p3.project.0.weight"
+        shared = state[key]
+        expanded = candidate[key].clone()
+        width = shared.shape[1]
+        if expanded[:, :width].shape != shared.shape or expanded.shape[1] - width != 8:
+            raise ValueError("E must append exactly eight product channels to the original P3 projection.")
+        expanded[:, :width].copy_(shared)
+        state = {**state, key: expanded}
     model.load_state_dict({**candidate, **state}, strict=True)
     return model
 
@@ -216,7 +230,7 @@ def training_environment(gpu_uuid, allow_shared_gpu=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", required=True, choices=TRAINING_EXPERIMENTS)
-    parser.add_argument("--reference-run", required=True, type=Path, help="Parent of the completed B, H or L reference run.")
+    parser.add_argument("--reference-run", required=True, type=Path, help="Parent of the completed baseline run.")
     parser.add_argument("--gpu-uuid", help="Physical GPU UUID for training.")
     parser.add_argument("--allow-shared-gpu", action="store_true", help="Explicitly allow sharing a busy GPU.")
     parser.add_argument("--dry-run", action="store_true", help="Check archived tensors and resolve CPU arguments.")
@@ -246,7 +260,7 @@ def main():
         subprocess.run(command, cwd=PROJECT_ROOT, check=True)
         return
 
-    if stage_ablation:
+    if stage_ablation or group == "P2P4_E":
         coco_tools()
     env = training_environment(args.gpu_uuid, args.allow_shared_gpu)
     parent = PROJECT_ROOT / "runs" / "detect"
@@ -257,7 +271,7 @@ def main():
     candidate = model.state_dict()
     projection = candidate.pop(PROJECTION_KEY, None)
     torch.save({"shared": candidate, "projection": projection}, init_path)
-    include_projection = bool(stage_ablation) or group in {"B_avg", "B_peak_P3"} or group in L_GROUPS
+    include_projection = bool(stage_ablation) or group in {"B_avg", "B_peak_P3", "P2P4_E"} or group in L_GROUPS
     digest = shared_init_digest(model, include_projection=include_projection)
     if include_projection:
         command.append("--shared-init-include-projection")
@@ -291,7 +305,18 @@ def main():
     print(f"{group} run directory: {output}", flush=True)
     subprocess.run(command, cwd=PROJECT_ROOT, env=env, check=True)
 
-    if stage_ablation or group in L_GROUPS:
+    if group == "P2P4_E":
+        subprocess.run(
+            [
+                sys.executable, "-u", "-m", "tools.ratio2_budget_validation",
+                "--baseline", str(reference / baseline / "weights/best.pt"),
+                "--candidate", str(output / group / "weights/best.pt"),
+                "--data", str(config), "--data-root", data["path"],
+                "--project", str(output / "val_compare"), "--device", "",
+            ],
+            cwd=PROJECT_ROOT, env=env, check=True,
+        )
+    elif stage_ablation or group in L_GROUPS:
         destination = output / group
         subprocess.run(
             [

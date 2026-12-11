@@ -40,7 +40,7 @@ def test_variant_initialization_and_full_forward(group):
             hooks.enter_context(model.backbone_ir[index].register_forward_hook(
                 lambda module, inputs, output, stage=stage: native_features.update({stage: output})
             ))
-        for stage in ("p2", "p3", "p5"):
+        for stage in ("p2", "p3", "p4", "p5"):
             hooks.enter_context(model.fusion_convs[stage].register_forward_pre_hook(
                 lambda module, inputs, stage=stage: routes.update({stage: inputs})
             ))
@@ -55,6 +55,11 @@ def test_variant_initialization_and_full_forward(group):
         raw, enhanced = native_features["p2"].chunk(2, dim=0)
         torch.testing.assert_close(routes["p3"][1], enhanced)
         torch.testing.assert_close(raw, enhanced)
+    elif group == "P2P4_E":
+        assert routes["p3"][1] is native_features["p3"]
+        assert routes["p2"][1] is native_features["p1"]
+        assert routes["p4"][1] is native_features["p3"]
+        assert not model.fusion_convs["p3"].mean_center
     else:
         assert routes["p3"][1] is native_features["p2"]
     if group in L_GROUPS:
@@ -65,6 +70,15 @@ def test_variant_initialization_and_full_forward(group):
     if group == "B_P2cross":
         assert routes["p2"][1] is native_features["p1"]
         assert routes["p2"][1].shape[-2:] == (120, 160)
+    elif group == "P2P4_E":
+        baseline_projection = initial.fusion_convs["p3"].project[0].weight
+        expanded_projection = model.fusion_convs["p3"].project[0].weight
+        width = baseline_projection.shape[1]
+        torch.testing.assert_close(expanded_projection[:, :width], baseline_projection, atol=0, rtol=0)
+        with torch.inference_mode():
+            expanded_projection[:, width:].zero_()
+            output_without_product = model(image)[0]
+        torch.testing.assert_close(output_without_product, expected, atol=1e-5, rtol=1e-5)
     else:
         torch.testing.assert_close(output, expected, atol=1e-5, rtol=1e-5)
 

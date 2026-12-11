@@ -101,6 +101,14 @@ EXPERIMENT_REGISTRY = {
         "full_data": "configs/rgbt3m_ratio2_grouped.yaml",
         "model": "configs/yolov8n_dual_cross_layer_concat_blur_ratio2.yaml",
     },
+    "ratio2_cross_layer_p24_mul": {
+        "tag": "P2P4_E",
+        "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",
+        "smoke_data": "configs/rgbt3m_ratio2_grouped_smoke.yaml",
+        "full_data": "configs/rgbt3m_ratio2_protocol_a.yaml",
+        "model": "configs/yolov8n_dual_cross_layer_p24_mul_ratio2.yaml",
+        "test_after_train": False,
+    },
     "ratio2_p3_mul": {
         "tag": "ratio2_p3_mul",
         "local_data": "configs/rgbt3m_ratio2_grouped_micro.yaml",

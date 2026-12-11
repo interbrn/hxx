@@ -227,7 +227,7 @@ class FireDiagnosticsValidator(DetectionValidator):
             })
 
 
-def write_validation_results(validator):
+def write_validation_results(validator, *, split="internal_val", metrics_filename="internal_val_metrics.json"):
     box = validator.metrics.box
     rows = {int(class_id): i for i, class_id in enumerate(box.ap_class_index)}
     fire_row = rows.get(0)
@@ -235,7 +235,7 @@ def write_validation_results(validator):
     misses = sum(len(row["small_fire_misses"]) for row in errors)
     false_positives = sum(len(row["fire_false_positive_candidates"]) for row in errors)
     result = {
-        "split": "internal_val",
+        "split": split,
         "images": validator.seen,
         "mAP50-95": float(box.map),
         "mAP75": float(box.map75),
@@ -251,7 +251,7 @@ def write_validation_results(validator):
         **validator.small_fire_ap.metrics(),
     }
     output = validator.save_dir
-    write_json(output / "internal_val_metrics.json", result)
+    write_json(output / metrics_filename, result)
     with (output / "fire_errors.jsonl").open("w", encoding="utf-8") as handle:
         for row in errors:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
