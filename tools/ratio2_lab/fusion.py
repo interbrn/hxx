@@ -62,11 +62,20 @@ class StageMix(nn.Module):
             nn.init.zeros_(self.selector.bias)
 
     def forward(self, rgb, shallow, deep):
-        deep = resize(self.project(deep), shallow.shape[-2:])
-        if self.selector is None:
-            return torch.lerp(shallow, deep, 0.5)
-        alpha = self.selector(torch.cat((rgb, shallow, deep), 1)).sigmoid()
-        return torch.lerp(shallow, deep, alpha)
+        dtype = shallow.dtype
+        compute_dtype = torch.float32 if dtype in (torch.float16, torch.bfloat16) else dtype
+        projected = self.project(deep)
+        # Interpolation can promote one branch under AMP. Mix in a common dtype.
+        with torch.autocast(device_type=shallow.device.type, enabled=False):
+            deep = resize(projected.to(compute_dtype), shallow.shape[-2:])
+            local = shallow.to(compute_dtype)
+        alpha = 0.5
+        if self.selector is not None:
+            pair = torch.cat((rgb, shallow, deep.to(dtype)), dim=1)
+            alpha = self.selector(pair).sigmoid().to(compute_dtype)
+        with torch.autocast(device_type=shallow.device.type, enabled=False):
+            mixed = torch.lerp(local, deep, alpha)
+        return mixed.to(dtype)
 
 
 def translate_grid(source, offset):
