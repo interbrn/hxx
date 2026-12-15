@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-from tools.experiment_registry import EXPERIMENT_REGISTRY as EXPERIMENTS
+from tools.experiment_registry import EXPERIMENT_REGISTRY as EXPERIMENTS, TEMPORAL_EXPERIMENTS
 
 
 PROFILES = {
@@ -89,6 +89,8 @@ def resolve_split_paths(data, data_root):
 
 
 def configure_auxiliary_losses(trainer, use_aux=False, aux_weight=0.25):
+    if trainer.data.get("input_mode", "dual_input") != "dual_input":
+        return  # Single-stream detection keeps its three standard loss columns.
     # 设置辅助损失权重
     trainer.model.aux_loss_weight = aux_weight if use_aux else 0.0
 
@@ -125,6 +127,9 @@ def apply_profile(args):
             "test_after_train": False,
         }
         tag = "custom"
+        if args.experiment in TEMPORAL_EXPERIMENTS:
+            defaults.update(data=experiment["full_data"], model=experiment["model"], no_aux=True)
+            tag = experiment["tag"]
     else:
         if experiment is None:
             raise ValueError(f"未知实验模式: {args.experiment}")
@@ -161,7 +166,7 @@ def main():
     parser.add_argument("--device", default=None)
     parser.add_argument("--cls", type=float, default=None)
     parser.add_argument("--coco-weights", type=Path, default=None,
-                        help="协议 A 的本地 YOLOv8n COCO 权重，默认使用官方 yolov8n.pt")
+                        help="协议 A 配方的本地 YOLOv8n COCO 权重，默认使用官方 yolov8n.pt")
     parser.add_argument("--name", default=None)
     parser.add_argument("--project", default=None,
                         help="训练结果保存的根目录；默认使用项目根目录下的 runs/detect")
@@ -196,6 +201,7 @@ def main():
                         help="只打印 profile/experiment 解析结果，不启动训练")
     args = parser.parse_args()
     requested_augmentation = args.augmentation
+    requested_test = args.test_after_train
     args = apply_profile(args)
     if args.profile == "custom" and (args.data is None or args.model is None):
         raise ValueError("custom 模式必须提供 --data 和 --model")
@@ -203,16 +209,20 @@ def main():
     data_config = resolve_project_path(args.data)
     model_config = resolve_project_path(args.model)
     data = yaml_load(str(data_config))
+    holdout = data.get("protocol") in {"rgbt3m_official_val", "rgbt3m_temporal"}
     protocol_a = args.profile == "server_full" and data.get("protocol") == "rgbt3m_a"
+    use_a_recipe = protocol_a or (args.profile == "server_full" and holdout)
+    if holdout and requested_test is None:
+        args.test_after_train = False
     if args.shared_init_include_projection and not args.shared_init_sha256:
         parser.error("--shared-init-include-projection 需要 --shared-init-sha256")
     if args.shared_init_weights and (not protocol_a or args.resume or not args.shared_init_sha256):
         parser.error("--shared-init-weights 需要协议 A、新运行和 --shared-init-sha256")
-    if args.coco_weights is not None and not protocol_a:
-        parser.error("--coco-weights 仅适用于 server_full 的 RGBT-3M 协议 A 配置")
+    if args.coco_weights is not None and not use_a_recipe:
+        parser.error("--coco-weights 仅适用于 server_full 的协议 A、官方验证集或时段留出配置")
     if args.cls is None:
-        args.cls = 0.5 if protocol_a else 0.1
-    if protocol_a and requested_augmentation is None:
+        args.cls = 0.5 if use_a_recipe else 0.1
+    if use_a_recipe and requested_augmentation is None:
         args.augmentation = "protocol-a"
 
     augmentation = dict(mosaic=0.0, mixup=0.0, copy_paste=0.0, degrees=0.0,
@@ -221,35 +231,47 @@ def main():
     if args.augmentation == "none":
         augmentation.update(fliplr=0.0, hsv_h=0.0, hsv_s=0.0, hsv_v=0.0)
     elif args.augmentation in {"nonmosaic", "protocol-a"}:
-        augmentation.update(hsv_h=0.005, hsv_s=0.2, hsv_v=0.2, degrees=8.0,
-                            translate=0.05, scale=0.15, shear=2.0,
-                            perspective=0.0003, flipud=0.1)
+        # Keep boxes axis-aligned for small targets. Retain translation, scale, flips and HSV.
+        augmentation.update(hsv_h=0.005, hsv_s=0.2, hsv_v=0.2, translate=0.05, scale=0.15, flipud=0.1)
+        if not holdout:
+            augmentation.update(degrees=8.0, shear=2.0, perspective=0.0003)
     if args.augmentation == "protocol-a":
         augmentation["mosaic"] = 1.0
 
     trainer = None
     pretrained = False
-    if protocol_a:
+    if use_a_recipe:
         from ultralytics.models.yolo.detect.train import ProtocolADetectionTrainer
 
         trainer = ProtocolADetectionTrainer
         pretrained = str(resolve_project_path(args.coco_weights)) if args.coco_weights else "yolov8n.pt"
-    save_period = 10 if protocol_a else 1
+    save_period = 10 if use_a_recipe else 1
     recipe = {
         "pretrained": pretrained,
         "cls": args.cls,
-        "mosaic": augmentation["mosaic"],
+        **augmentation,
         "close_mosaic": 10,
         "save_period": save_period,
         "selection_metric": trainer.selection_metric if trainer else "fitness",
     }
     if args.dry_run:
+        architecture = (
+            yaml_load(str(model_config)) if model_config.suffix in {".yaml", ".yml"} and model_config.is_file() else {}
+        )
         print(json.dumps({
             "profile": args.profile,
             "experiment": args.experiment,
             "data": str(data_config),
             "model": str(model_config),
             "data_root": str(data_root),
+            "input_mode": data.get("input_mode", "dual_input"),
+            "names": data.get("names"),
+            "resolution_ratio": data.get("resolution_ratio", 1),
+            "upsample_ir_input": architecture.get("upsample_ir_input", False),
+            "cross_layer_stages": architecture.get(
+                "cross_layer_stages", ["p3"] if architecture.get("fusion_type") == "cross_layer_concat" else []
+            ),
+            "seed": args.seed,
             "name": args.name,
             "epochs": args.epochs,
             "batch": args.batch,

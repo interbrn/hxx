@@ -13,6 +13,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
+class UpsampleLike(nn.Module):
+    """Upsample a neck feature to its skip connection, including odd-sized maps."""
+
+    def forward(self, inputs):
+        x, skip = inputs
+        return F.interpolate(x, size=skip.shape[-2:], mode="nearest")
+
+
 class MultiReceptiveFieldAdapter(nn.Module):
     """Project a modality feature and aggregate local context at two receptive fields."""
 

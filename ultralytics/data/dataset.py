@@ -946,7 +946,8 @@ class FLAME2Dataset(BaseDataset):
         
         # Include the first-modality directory so datasets with the same labels but different channel order do not collide.
         split = Path(self.img_path).stem if self.img_path else "flame2"
-        prefix = f"{split}-{self.rgb_dir.name}"
+        # The same frames may have either original 3-class or remapped 2-class labels.
+        prefix = f"{split}-{self.rgb_dir.name}-{self.label_dir.name}"
         cache_path = cache_dir / f"{prefix}.cache"
         
         try:
@@ -1158,6 +1159,12 @@ class RGBT3MDataset(FLAME2Dataset):
         # RGBT-3M 默认分辨率 640x480 (H=480, W=640)
         self.img_size = data.get("img_size", [480, 640])
 
+    def load_paired_thermal(self, img_path):
+        """Keep the full canvas for holdout experiments; retain historical IR sampling otherwise."""
+        if self.data.get("protocol") in {"rgbt3m_official_val", "rgbt3m_temporal"}:
+            return self.load_image(img_path, size=self.rgb_size, interpolation=cv2.INTER_LINEAR)
+        return super().load_paired_thermal(img_path)
+
     def get_img_files(self, img_path):
         """
         根据划分文件中的文件名或相对路径，结合 RGBT-3M 的目录结构查找图像路径。
@@ -1239,7 +1246,7 @@ class RGBT3MDataset(FLAME2Dataset):
             "resized_shape": img.shape[:2],
             "paired_shapes": {
                 "rgb": tuple(self.rgb_size),
-                "ir": tuple(self.ir_size),
+                "ir": tuple(thermal_img.shape[:2]),
                 "canvas": tuple(img.shape[:2]),
             },
         })

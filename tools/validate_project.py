@@ -16,6 +16,7 @@ from tools.experiment_registry import (  # noqa: E402
     ALL_EXPERIMENTS,
     CORE_EXPERIMENTS,
     EXPERIMENT_REGISTRY,
+    TEMPORAL_EXPERIMENTS,
 )
 
 
@@ -69,6 +70,8 @@ def selected_experiments(values: list[str]) -> list[str]:
         return list(CORE_EXPERIMENTS)
     if values == ["all"]:
         return list(ALL_EXPERIMENTS)
+    if values == ["temporal"]:
+        return list(TEMPORAL_EXPERIMENTS)
     unknown = sorted(set(values) - set(EXPERIMENT_REGISTRY))
     if unknown:
         raise ValueError(f"未知实验模式: {', '.join(unknown)}")
@@ -145,7 +148,9 @@ def main() -> int:
     print(f"[OK] 数据集根目录：{data_root}")
     print(f"[OK] profile：{args.profile}")
     print(f"[OK] 实验模式：{', '.join(selected)}")
-    if args.profile == "local_cpu":
+    if set(selected).issubset(TEMPORAL_EXPERIMENTS):
+        print("[INFO] 新版 19 段划分，火、人双类别，默认不在训练后自动测试。")
+    elif args.profile == "local_cpu":
         print("[INFO] local_cpu 使用 micro 划分，仅用于流程验证，不用于论文最终结论。")
     else:
         print("[INFO] server_full 使用完整视频分组划分，正式训练固定 100 epoch 和统一 test 流程。")

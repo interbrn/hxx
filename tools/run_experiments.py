@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from tools.experiment_registry import ALL_EXPERIMENTS, CORE_EXPERIMENTS, OPTIONAL_EXPERIMENTS
+from tools.experiment_registry import ALL_EXPERIMENTS, CORE_EXPERIMENTS, OPTIONAL_EXPERIMENTS, TEMPORAL_EXPERIMENTS
 
 EXPERIMENTS = ALL_EXPERIMENTS
 
@@ -47,12 +47,14 @@ def main():
         "--experiments",
         nargs="+",
         default=["core"],
-        help="core（任务书核心矩阵）、all（核心矩阵及扩展模式）或一个/多个模式名",
+        help="temporal（新版五组对照）、core、all（历史核心及扩展模式）或一个/多个模式名",
     )
     parser.add_argument("--device", default=None, help="覆盖 profile 的 device，例如 cpu 或 0")
     parser.add_argument("--batch", type=int, default=None, help="覆盖 profile 的 batch")
     parser.add_argument("--workers", type=int, default=None, help="覆盖 profile 的 workers")
     parser.add_argument("--epochs", type=int, default=None, help="覆盖 profile 的 epoch 数")
+    parser.add_argument("--coco-weights", type=Path, help="共用的 YOLOv8n COCO 初始化权重")
+    parser.add_argument("--seed", type=int, default=0, help="各组共用的随机种子")
     parser.add_argument("--dry-run", action="store_true", help="只打印命令，不启动训练")
     parser.add_argument(
         "--run-tag",
@@ -66,7 +68,9 @@ def main():
     )
     args = parser.parse_args()
 
-    if "all" in args.experiments:
+    if args.experiments == ["temporal"]:
+        selected = list(TEMPORAL_EXPERIMENTS)
+    elif "all" in args.experiments:
         if len(args.experiments) != 1:
             parser.error("--experiments all 不能和其他模式同时使用")
         selected = list(EXPERIMENTS)
@@ -75,7 +79,7 @@ def main():
             parser.error("--experiments core 不能和其他模式同时使用")
         selected = list(CORE_EXPERIMENTS)
     else:
-        unknown = sorted(set(args.experiments) - set(EXPERIMENTS))
+        unknown = sorted(set(args.experiments) - set(EXPERIMENTS) - set(TEMPORAL_EXPERIMENTS))
         if unknown:
             parser.error(f"未知实验模式: {', '.join(unknown)}")
         selected = args.experiments
@@ -138,7 +142,10 @@ def main():
             "--profile", args.profile,
             "--experiment", experiment,
             "--data-root", str(data_root),
+            "--seed", str(args.seed),
         ]
+        if args.coco_weights:
+            command.extend(["--coco-weights", str(args.coco_weights.expanduser().resolve())])
         if args.device is not None:
             command.extend(["--device", args.device])
         if args.batch is not None:

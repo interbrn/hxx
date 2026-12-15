@@ -11,6 +11,7 @@ import numpy as np
 import torch.nn as nn
 
 from ultralytics.data import build_dataloader, build_yolo_dataset
+from ultralytics.data.build import select_paired_input
 from ultralytics.engine.trainer import BaseTrainer
 from ultralytics.models import yolo
 from ultralytics.nn.tasks import DetectionModel, DualStreamDetectionModel, attempt_load_one_weight, yaml_model_load
@@ -78,11 +79,8 @@ class DetectionTrainer(BaseTrainer):
         # 处理单模态输入 (RGBT-3M/FLAME2 为 6 通道输入, 根据input_mode进行切片)
         input_mode = self.data.get("input_mode", "dual_input")
         if batch["img"].shape[1] == 6 and input_mode != "dual_input":
-            # 备份完整的 6 通道数据用于可视化 (0:3 为 IR, 3:6 为 RGB)
-            batch["img_full"] = batch["img"].clone()
-            # 为模型输入进行切片
+            select_paired_input(batch, self.data)
             if input_mode == "rgb_input":
-                batch["img"] = batch["img"][:, 3:6, ...] # 仅保留 RGB 通道
                 if not hasattr(self, "_debug_rgb_saved"):
                     import cv2
                     import numpy as np
@@ -104,7 +102,6 @@ class DetectionTrainer(BaseTrainer):
                         )
                     self._debug_rgb_saved = True
             elif input_mode == "ir_input":
-                batch["img"] = batch["img"][:, 0:3, ...] # 仅保留 IR 通道
                 if not hasattr(self, "_debug_ir_saved"):
                     import cv2
                     import numpy as np
@@ -229,11 +226,17 @@ class DetectionTrainer(BaseTrainer):
 
 
 def initialize_protocol_a_backbones(model, weights):
-    """Load the official YOLOv8n COCO backbone into both streams and the shared SPPF."""
-    if not isinstance(model, DualStreamDetectionModel):
-        raise ValueError("Protocol A requires a dual-stream detection model")
+    """Initialize the single or dual YOLOv8n backbone and SPPF, leaving the P2–P5 neck and head untouched."""
     if not isinstance(weights, DetectionModel) or weights.yaml.get("nc") != 80:
         raise ValueError("Protocol A requires YOLOv8n COCO detection weights")
+
+    if not isinstance(model, DualStreamDetectionModel):
+        if not isinstance(model, DetectionModel):
+            raise ValueError("Expected a YOLOv8n detector")
+        layers = len(model.yaml["backbone"])  # includes SPPF
+        state = weights.model[:layers].state_dict()
+        model.model[:layers].load_state_dict(state, strict=True)
+        return {"backbone_with_sppf": sum(tensor.numel() for tensor in state.values())}
 
     backbone_layers = len(model.backbone_rgb)
     coco_backbone = weights.model[:backbone_layers].state_dict()
@@ -251,7 +254,7 @@ def initialize_protocol_a_backbones(model, weights):
 
 
 class ProtocolADetectionTrainer(DetectionTrainer):
-    """Train Protocol A dual-stream detectors with COCO backbone initialization."""
+    """Train detectors with the Protocol A COCO backbone initialization and selection metric."""
 
     selection_metric = "metrics/mAP50-95(B)"
     save_validation_snapshots = False

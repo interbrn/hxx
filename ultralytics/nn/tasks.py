@@ -97,6 +97,7 @@ from ultralytics.nn.modules.fusion_ratio2_extensions import (
     P3IRGatedAlignmentFusion,
     P3IRPeakConcatFusion,
 )
+from ultralytics.nn.modules.cross_resolution import UpsampleLike
 from ultralytics.nn.modules.p3_multiply import P3MultiplyFusion
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
 from ultralytics.utils.checks import check_requirements, check_suffix, check_yaml
@@ -546,6 +547,8 @@ class DualStreamDetectionModel(DetectionModel):
         if self.resolution_ratio not in {1, 2}:
             raise ValueError("resolution_ratio must be 1 or 2")
         self.fusion_type = str(self.yaml.get("fusion_type", "hierafire")).lower()
+        if self.yaml.get("upsample_ir_input") and (self.resolution_ratio != 2 or self.fusion_type != "concat"):
+            raise ValueError("Input upsampling requires 2:1 direct concatenation")
         if self.fusion_type == "cross_layer_concat" and self.resolution_ratio != 2:
             raise ValueError("cross_layer_concat requires resolution_ratio: 2")
         if self.fusion_type == "p3_multiply" and self.resolution_ratio != 2:
@@ -631,8 +634,21 @@ class DualStreamDetectionModel(DetectionModel):
             "p3_half_centered_multiply", "cross_layer_ir_align", "cross_layer_ir_spatial_gate",
         } | EXTRA_CROSS_LAYER_FUSIONS:
             self.fusion_convs = nn.ModuleDict()
+            cross_stages = set()
+            if self.fusion_type == "cross_layer_concat":
+                # Existing Protocol A configs only replace P3.
+                cross_stages = set(self.yaml.get("cross_layer_stages", ["p3"]))
+                if not cross_stages or not cross_stages.issubset(channels):
+                    raise ValueError("cross_layer_stages must select stages from p2, p3, p4, p5")
+            native_ir_channels = {"p1": self._get_layer_out_channels(self.backbone_ir[0]), **channels}
             for stage, stage_channels in channels.items():
-                if stage in cross_layer_stages and stage != "p2":
+                if stage in cross_stages:
+                    source = f"p{int(stage[1:]) - 1}"
+                    self.fusion_convs[stage] = CrossLayerConcatFusion(
+                        stage_channels, native_ir_channels[source], ir_stage=source,
+                        blur_ir=source == "p2" and self.yaml.get("blur_ir_p2", False),
+                    )
+                elif stage in cross_layer_stages and stage != "p2":
                     ir_stage = self.CROSS_LAYER_IR_STAGES[stage]
                     if stage == "p3" and gate_native_p3:
                         self.fusion_convs[stage] = P3IRSpatialGateFusion(stage_channels, channels[ir_stage])
@@ -667,7 +683,7 @@ class DualStreamDetectionModel(DetectionModel):
                     "cross_layer_p23_concat",
                 }:
                     self.fusion_convs[stage] = CrossLayerConcatFusion(
-                        stage_channels, channels["p2"], blur_ir=self.yaml.get("blur_ir_p2", False)
+                        stage_channels, channels["p2"], blur_ir=self.yaml.get("blur_ir_p2", False),
                     )
                 elif stage == "p3" and (self.fusion_type == "p3_multiply" or multiply_same_layer_p3):
                     self.fusion_convs[stage] = P3MultiplyFusion(
@@ -841,6 +857,8 @@ class DualStreamDetectionModel(DetectionModel):
 
     def _predict_once(self, x, profile=False, visualize=False, embed=None):
         """Run a dual-stream forward pass with input layout IR_RGB | VIS_RGB."""
+        if isinstance(x, tuple):
+            return self.forward_pair(*x)
         assert x.shape[1] == 6, f"Expected 6-channel input, got {x.shape[1]}"
         x_ir = x[:, :3, ...]
         x_rgb = x[:, 3:, ...]
@@ -851,6 +869,17 @@ class DualStreamDetectionModel(DetectionModel):
                 raise ValueError("2:1 resolution mode requires even input height and width")
             x_ir = F.interpolate(x_ir, size=(height // 2, width // 2), mode="area")
 
+        return self.forward_pair(x_rgb, x_ir)
+
+    def forward_pair(self, x_rgb, x_ir):
+        """Run the two encoders on separate, already-sized normalized NCHW tensors."""
+        if x_rgb.ndim != 4 or x_ir.ndim != 4 or x_rgb.shape[:2] != x_ir.shape[:2] or x_rgb.shape[1] != 3:
+            raise ValueError("Expected matching NCHW batches with three channels per modality")
+        if any(rgb != ir * self.resolution_ratio for rgb, ir in zip(x_rgb.shape[-2:], x_ir.shape[-2:])):
+            raise ValueError(f"Expected RGB and IR spatial sizes at {self.resolution_ratio}:1")
+        if self.yaml.get("upsample_ir_input"):
+            # Start from the same low-resolution signal as feature-level fusion.
+            x_ir = F.interpolate(x_ir, size=x_rgb.shape[-2:], mode="bilinear", align_corners=False)
         feats_rgb, feats_ir = self._forward_both_backbones(x_rgb, x_ir)
 
         if self.training and getattr(self, "use_aux_head", True):
@@ -1543,6 +1572,8 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             c2 = args[1] if args[3] else args[1] * 4
         elif m is nn.BatchNorm2d:
             args = [ch[f]]
+        elif m is UpsampleLike:
+            c2 = ch[f[0]]
         elif m is Concat:
             c2 = sum(ch[x] for x in f)
         elif m in {Detect, WorldDetect, Segment, Pose, OBB, ImagePoolingAttn, v10Detect}:
