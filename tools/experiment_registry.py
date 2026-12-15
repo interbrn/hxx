@@ -116,3 +116,19 @@ EXPERIMENT_REGISTRY = {
         "model": "configs/hierafire.yaml",
     },
 }
+
+
+# Opt-in matrix, separate from the historical core/all runs. Both profiles use the same 19 holdouts.
+_TEMPORAL_CONFIGS = {
+    "temporal_ir": ("ir", "yolov8n_single_p2"),
+    "temporal_rgb": ("rgb", "yolov8n_single_p2"),
+    "temporal_feature_up": ("2cls", "yolov8n_dual_concat_ratio2"),
+    "temporal_cross_all": ("2cls", "yolov8n_dual_cross_all_ratio2"),
+    "temporal_input_up": ("2cls", "yolov8n_dual_input_up_ratio2"),
+}
+TEMPORAL_EXPERIMENTS = tuple(_TEMPORAL_CONFIGS)
+for tag, (modality, model) in _TEMPORAL_CONFIGS.items():
+    data = f"configs/rgbt3m_ratio2_temporal_{modality}.yaml"
+    EXPERIMENT_REGISTRY[tag] = dict(
+        tag=tag, model=f"configs/{model}.yaml", full_data=data, local_data=data, test_after_train=False
+    )

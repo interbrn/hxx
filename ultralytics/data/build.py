@@ -105,6 +105,24 @@ def seed_worker(worker_id):  # noqa
     random.seed(worker_seed)
 
 
+def select_paired_input(batch, data):
+    """Select IR|RGB channels after paired augmentation, using the same IR reduction as the dual encoder."""
+    image = batch["img"]
+    mode = data.get("input_mode", "dual_input")
+    if image.shape[1] != 6 or mode not in {"rgb_input", "ir_input"}:
+        return
+    if mode == "ir_input" and int(data.get("resolution_ratio", 1)) == 2:
+        # Plot on the reduced canvas. Labels are normalized; validation converts boxes back to the original image.
+        batch["img"] = torch.nn.functional.interpolate(image[:, :3], scale_factor=0.5, mode="area")
+        if "ratio_pad" in batch:
+            batch["ratio_pad"] = tuple(
+                (tuple(g / 2 for g in gain), tuple(p / 2 for p in pad)) for gain, pad in batch["ratio_pad"]
+            )
+    else:
+        batch["img_full"] = image
+        batch["img"] = image[:, 3:] if mode == "rgb_input" else image[:, :3]
+
+
 def build_yolo_dataset(cfg, img_path, batch, data, mode="train", rect=False, stride=32, multi_modal=False):
     """Build YOLO Dataset."""
     if data.get("input_channels") == 6:

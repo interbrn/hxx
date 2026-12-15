@@ -1,4 +1,4 @@
-"""Cross-layer concatenation of RGB P3 and infrared P2 in 2:1 mode."""
+"""Concatenate each selected RGB stage with the preceding native IR stage."""
 
 import torch
 from torch import nn
@@ -12,8 +12,10 @@ class CrossLayerConcatFusion(DirectConcatFusion):
 
     ir_stage = "p2"
 
-    def __init__(self, rgb_channels, ir_channels, blur_ir=False):
+    def __init__(self, rgb_channels, ir_channels, blur_ir=False, ir_stage="p2"):
         super().__init__(rgb_channels)
+        self.ir_stage = ir_stage
+        self.uses_native_ir = True
         self.blur_ir = blur_ir
         # Keep the common layers' initialization identical to direct concatenation.
         with torch.random.fork_rng(devices=[]):
@@ -21,6 +23,8 @@ class CrossLayerConcatFusion(DirectConcatFusion):
             self.ir_project = nn.Conv2d(ir_channels, rgb_channels, 1, bias=False)
 
     def forward(self, rgb, ir):
+        if rgb.shape[-2:] != ir.shape[-2:]:
+            raise ValueError("Cross-layer fusion requires spatially matched native features")
         if getattr(self, "blur_ir", False):
             ir = F.avg_pool2d(F.pad(ir, (1, 1, 1, 1), mode="replicate"), kernel_size=3, stride=1)
         return super().forward(rgb, self.ir_project(ir))

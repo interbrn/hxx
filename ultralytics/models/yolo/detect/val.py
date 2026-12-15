@@ -7,6 +7,7 @@ import numpy as np
 import torch
 
 from ultralytics.data import build_dataloader, build_yolo_dataset, converter
+from ultralytics.data.build import select_paired_input
 from ultralytics.engine.validator import BaseValidator
 from ultralytics.utils import LOGGER, ops
 from ultralytics.utils.checks import check_requirements
@@ -54,16 +55,7 @@ class DetectionValidator(BaseValidator):
         for k in ["batch_idx", "cls", "bboxes"]:
             batch[k] = batch[k].to(self.device)
 
-        # 处理单模态输入 (RGBT-3M/FLAME2 为 6 通道输入)
-        input_mode = self.data.get("input_mode", "dual_input")
-        if batch["img"].shape[1] == 6 and input_mode != "dual_input":
-            # 备份完整的 6 通道数据用于可视化 (0:3 为 IR, 3:6 为 RGB)
-            batch["img_full"] = batch["img"].clone()
-            # 为模型输入进行切片
-            if input_mode == "rgb_input":
-                batch["img"] = batch["img"][:, 3:6, ...] # 仅保留 RGB 通道
-            elif input_mode == "ir_input":
-                batch["img"] = batch["img"][:, 0:3, ...] # 仅保留 IR 通道
+        select_paired_input(batch, self.data)
 
         if self.args.save_hybrid:
             height, width = batch["img"].shape[2:]
