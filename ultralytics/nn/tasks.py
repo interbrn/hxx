@@ -679,7 +679,7 @@ class DualStreamDetectionModel(DetectionModel):
                         if isinstance(conv, Conv):
                             conv.bn = IRP2PairedBatchNorm(conv.bn)
                 elif stage == "p3" and self.fusion_type in {
-                    "cross_layer_concat", "cross_layer_ir_p2_peak_preserve", "cross_layer_ir_p2_avg_residual",
+                    "cross_layer_ir_p2_peak_preserve", "cross_layer_ir_p2_avg_residual",
                     "cross_layer_p23_concat",
                 }:
                     self.fusion_convs[stage] = CrossLayerConcatFusion(

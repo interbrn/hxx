@@ -159,6 +159,8 @@ def main():
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--imgsz", type=int, nargs=2, default=[480, 640], metavar=("H", "W"))
     parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--save-period", type=int, default=None,
+                        help="每隔多少轮保存快照；非正数只保留常规 best/last")
     parser.add_argument("--batch", type=int, default=None)
     parser.add_argument("--nbs", type=int, default=None,
                         help="梯度累积使用的名义 batch；小样本调试时应设为实际 batch")
@@ -245,13 +247,14 @@ def main():
 
         trainer = ProtocolADetectionTrainer
         pretrained = str(resolve_project_path(args.coco_weights)) if args.coco_weights else "yolov8n.pt"
-    save_period = 10 if use_a_recipe else 1
+    save_period = args.save_period if args.save_period is not None else (10 if use_a_recipe else 1)
     recipe = {
         "pretrained": pretrained,
         "cls": args.cls,
         **augmentation,
         "close_mosaic": 10,
         "save_period": save_period,
+        "val_period": 1,
         "selection_metric": trainer.selection_metric if trainer else "fitness",
     }
     if args.dry_run:
@@ -334,7 +337,7 @@ def main():
                 warmup_bias_lr=args.warmup_bias_lr,
                 nbs=args.nbs,
                 box=7.5, cls=args.cls, dfl=1.5,
-                cos_lr=args.cos_lr, pretrained=pretrained, amp=not args.no_amp, val_period=1,
+                cos_lr=args.cos_lr, pretrained=pretrained, amp=not args.no_amp, val_period=recipe["val_period"],
                 close_mosaic=recipe["close_mosaic"], patience=0, save_best=True, save_period=save_period,
                 project=str(project_dir), name=args.name, **augmentation)
 
@@ -369,6 +372,12 @@ def main():
 
         test_data = dict(data)
         test_data["test"] = str(test_path)
+        if holdout:
+            best_path = save_dir / "weights" / "best.pt"
+            if not best_path.is_file():
+                raise FileNotFoundError(f"找不到 VAL 选出的权重: {best_path}")
+            model = YOLO(str(best_path))
+            print(f"使用 VAL 选出的权重评测 TEST: {best_path}")
         test_metrics = model.val(
             data=test_data,
             split="test",
