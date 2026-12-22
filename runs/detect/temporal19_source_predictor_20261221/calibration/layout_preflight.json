@@ -1,0 +1,398 @@
+{
+  "original_replay_error": 0.0,
+  "identity_same_replay_error": 0.0,
+  "routes": {
+    "C_original": {
+      "p2": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          32,
+          120,
+          160
+        ],
+        "rgb_shape": [
+          32,
+          120,
+          160
+        ]
+      },
+      "p3": {
+        "ir_source": "p3",
+        "native_shape": [
+          64,
+          30,
+          40
+        ],
+        "aligned_shape": [
+          64,
+          60,
+          80
+        ],
+        "rgb_shape": [
+          64,
+          60,
+          80
+        ]
+      },
+      "p4": {
+        "ir_source": "p4",
+        "native_shape": [
+          128,
+          15,
+          20
+        ],
+        "aligned_shape": [
+          128,
+          30,
+          40
+        ],
+        "rgb_shape": [
+          128,
+          30,
+          40
+        ]
+      },
+      "p5": {
+        "ir_source": "p5",
+        "native_shape": [
+          256,
+          8,
+          10
+        ],
+        "aligned_shape": [
+          256,
+          15,
+          20
+        ],
+        "rgb_shape": [
+          256,
+          15,
+          20
+        ]
+      }
+    },
+    "SS": {
+      "p2": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          32,
+          120,
+          160
+        ],
+        "rgb_shape": [
+          32,
+          120,
+          160
+        ]
+      },
+      "p3": {
+        "ir_source": "p3",
+        "native_shape": [
+          64,
+          30,
+          40
+        ],
+        "aligned_shape": [
+          64,
+          60,
+          80
+        ],
+        "rgb_shape": [
+          64,
+          60,
+          80
+        ]
+      },
+      "p4": {
+        "ir_source": "p4",
+        "native_shape": [
+          128,
+          15,
+          20
+        ],
+        "aligned_shape": [
+          128,
+          30,
+          40
+        ],
+        "rgb_shape": [
+          128,
+          30,
+          40
+        ]
+      },
+      "p5": {
+        "ir_source": "p5",
+        "native_shape": [
+          256,
+          8,
+          10
+        ],
+        "aligned_shape": [
+          256,
+          15,
+          20
+        ],
+        "rgb_shape": [
+          256,
+          15,
+          20
+        ]
+      }
+    },
+    "XS": {
+      "p2": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          32,
+          120,
+          160
+        ],
+        "rgb_shape": [
+          32,
+          120,
+          160
+        ]
+      },
+      "p3": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          64,
+          60,
+          80
+        ],
+        "rgb_shape": [
+          64,
+          60,
+          80
+        ]
+      },
+      "p4": {
+        "ir_source": "p4",
+        "native_shape": [
+          128,
+          15,
+          20
+        ],
+        "aligned_shape": [
+          128,
+          30,
+          40
+        ],
+        "rgb_shape": [
+          128,
+          30,
+          40
+        ]
+      },
+      "p5": {
+        "ir_source": "p5",
+        "native_shape": [
+          256,
+          8,
+          10
+        ],
+        "aligned_shape": [
+          256,
+          15,
+          20
+        ],
+        "rgb_shape": [
+          256,
+          15,
+          20
+        ]
+      }
+    },
+    "SX": {
+      "p2": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          32,
+          120,
+          160
+        ],
+        "rgb_shape": [
+          32,
+          120,
+          160
+        ]
+      },
+      "p3": {
+        "ir_source": "p3",
+        "native_shape": [
+          64,
+          30,
+          40
+        ],
+        "aligned_shape": [
+          64,
+          60,
+          80
+        ],
+        "rgb_shape": [
+          64,
+          60,
+          80
+        ]
+      },
+      "p4": {
+        "ir_source": "p3",
+        "native_shape": [
+          64,
+          30,
+          40
+        ],
+        "aligned_shape": [
+          128,
+          30,
+          40
+        ],
+        "rgb_shape": [
+          128,
+          30,
+          40
+        ]
+      },
+      "p5": {
+        "ir_source": "p5",
+        "native_shape": [
+          256,
+          8,
+          10
+        ],
+        "aligned_shape": [
+          256,
+          15,
+          20
+        ],
+        "rgb_shape": [
+          256,
+          15,
+          20
+        ]
+      }
+    },
+    "XX": {
+      "p2": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          32,
+          120,
+          160
+        ],
+        "rgb_shape": [
+          32,
+          120,
+          160
+        ]
+      },
+      "p3": {
+        "ir_source": "p2",
+        "native_shape": [
+          32,
+          60,
+          80
+        ],
+        "aligned_shape": [
+          64,
+          60,
+          80
+        ],
+        "rgb_shape": [
+          64,
+          60,
+          80
+        ]
+      },
+      "p4": {
+        "ir_source": "p3",
+        "native_shape": [
+          64,
+          30,
+          40
+        ],
+        "aligned_shape": [
+          128,
+          30,
+          40
+        ],
+        "rgb_shape": [
+          128,
+          30,
+          40
+        ]
+      },
+      "p5": {
+        "ir_source": "p5",
+        "native_shape": [
+          256,
+          8,
+          10
+        ],
+        "aligned_shape": [
+          256,
+          15,
+          20
+        ],
+        "rgb_shape": [
+          256,
+          15,
+          20
+        ]
+      }
+    }
+  },
+  "adapters": {
+    "p3": {
+      "same_source": "p3",
+      "cross_source": "p2",
+      "same_channels": 64,
+      "cross_channels": 32,
+      "output_channels": 64,
+      "same_groups": 2,
+      "cross_groups": 1,
+      "params_per_adapter": 2048
+    },
+    "p4": {
+      "same_source": "p4",
+      "cross_source": "p3",
+      "same_channels": 128,
+      "cross_channels": 64,
+      "output_channels": 128,
+      "same_groups": 2,
+      "cross_groups": 1,
+      "params_per_adapter": 8192
+    }
+  }
+}

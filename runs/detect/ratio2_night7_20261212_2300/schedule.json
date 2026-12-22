@@ -1,0 +1,46 @@
+{
+  "target_beijing": "2026-12-12T23:00:00+08:00",
+  "started_at": "2026-12-12T23:00:00+08:00",
+  "gpu_uuids": {
+    "0": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+    "1": "GPU-828607de-8143-5f02-3e39-7dbd10e93655",
+    "2": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+    "3": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e"
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "number": 37
+    },
+    {
+      "gpu": 1,
+      "number": 45
+    },
+    {
+      "gpu": 1,
+      "number": 34
+    },
+    {
+      "gpu": 2,
+      "number": 38
+    },
+    {
+      "gpu": 2,
+      "number": 35
+    },
+    {
+      "gpu": 3,
+      "number": 32
+    },
+    {
+      "gpu": 3,
+      "number": 36
+    }
+  ],
+  "epochs": 100,
+  "evaluation": [
+    "val",
+    "test"
+  ],
+  "shared_gpu": true
+}

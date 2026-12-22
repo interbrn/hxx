@@ -1,0 +1,14 @@
+[
+  {
+    "group": "C_oldgeom",
+    "completed_epochs": 100,
+    "total_epochs": 100,
+    "unified_test_available": true
+  },
+  {
+    "group": "P2_oldgeom",
+    "completed_epochs": 100,
+    "total_epochs": 100,
+    "unified_test_available": true
+  }
+]

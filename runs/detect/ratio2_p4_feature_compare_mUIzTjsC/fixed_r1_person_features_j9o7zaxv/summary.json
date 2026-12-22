@@ -1,0 +1,479 @@
+{
+  "weights_sha256": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+  "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "smoke_test": false,
+  "intervention": "Fixed R1 network: IR float avgpool x2 then nearest resize back; RGB unchanged",
+  "background_definition": "Deterministic annotation-excluding ROI samples with IoU < 0.01 to all GT boxes",
+  "person_threshold": 0.2510126531124115,
+  "scores_by_resolution_cohort": {
+    "both_hit": {
+      "targets": 1598,
+      "native_detected": 1598,
+      "reduced_detected": 1591,
+      "median_same_anchor_score_change": -0.0026583969593048096,
+      "median_same_anchor_iou_change": -0.0001742839813232422
+    },
+    "both_miss": {
+      "targets": 72,
+      "native_detected": 0,
+      "reduced_detected": 4,
+      "median_same_anchor_score_change": -1.233266681666123e-06,
+      "median_same_anchor_iou_change": 0.004676342010498047
+    },
+    "resolution_gained": {
+      "targets": 16,
+      "native_detected": 0,
+      "reduced_detected": 4,
+      "median_same_anchor_score_change": 0.005108539015054703,
+      "median_same_anchor_iou_change": -0.0026863515377044678
+    },
+    "resolution_lost": {
+      "targets": 53,
+      "native_detected": 53,
+      "reduced_detected": 47,
+      "median_same_anchor_score_change": -0.04386407136917114,
+      "median_same_anchor_iou_change": 0.007864415645599365
+    }
+  },
+  "spatial_features": {
+    "IR_P1": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.001807229476980865,
+        "contrast_decreased": 1138,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": 0.005556762218475342,
+        "response_radius_increased": 1037
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.0017248517833650112,
+        "contrast_decreased": 1045,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": 0.004710137844085693,
+        "response_radius_increased": 935
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": -0.005869343876838684,
+        "contrast_decreased": 36,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": 0.015417128801345825,
+        "response_radius_increased": 36
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.007023567333817482,
+        "contrast_decreased": 48,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": 0.01943342387676239,
+        "response_radius_increased": 57
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.0005695968866348267,
+        "contrast_decreased": 9,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": 0.004621624946594238,
+        "response_radius_increased": 9
+      }
+    },
+    "IR_P2": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.003752458840608597,
+        "contrast_decreased": 1388,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": 0.0027968287467956543,
+        "response_radius_increased": 1020
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.0034721321426331997,
+        "contrast_decreased": 1276,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": 0.0024518966674804688,
+        "response_radius_increased": 924
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": -0.009938083589076996,
+        "contrast_decreased": 41,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": 0.0026779770851135254,
+        "response_radius_increased": 31
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.017768748104572296,
+        "contrast_decreased": 60,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": 0.017708420753479004,
+        "response_radius_increased": 58
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.005058983864728361,
+        "contrast_decreased": 11,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": -0.0019995570182800293,
+        "response_radius_increased": 7
+      }
+    },
+    "IR_P3": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": 0.00015015900135040283,
+        "contrast_decreased": 854,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": -0.0003339052200317383,
+        "response_radius_increased": 846
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -4.7227367758750916e-05,
+        "contrast_decreased": 804,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": -4.629790782928467e-05,
+        "response_radius_increased": 795
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.005268409848213196,
+        "contrast_decreased": 19,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": -0.009659528732299805,
+        "response_radius_increased": 18
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": 0.003834802657365799,
+        "contrast_decreased": 27,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": -0.005068480968475342,
+        "response_radius_increased": 30
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": 0.009081235621124506,
+        "contrast_decreased": 4,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": -0.011098265647888184,
+        "response_radius_increased": 3
+      }
+    },
+    "IR_P4": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.00012537464499473572,
+        "contrast_decreased": 873,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 868
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": 3.078114241361618e-05,
+        "contrast_decreased": 797,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": 9.238719940185547e-07,
+        "response_radius_increased": 800
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.00021603703498840332,
+        "contrast_decreased": 26,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": -1.2040138244628906e-05,
+        "response_radius_increased": 25
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.0014611840015277267,
+        "contrast_decreased": 39,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": 0.001994401216506958,
+        "response_radius_increased": 37
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.002252258826047182,
+        "contrast_decreased": 11,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": -0.004427134990692139,
+        "response_radius_increased": 6
+      }
+    },
+    "IR_P5": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.0016445498913526535,
+        "contrast_decreased": 1010,
+        "radius_pairs": 1735,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 748
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.001548723637824878,
+        "contrast_decreased": 925,
+        "radius_pairs": 1596,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 696
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.0,
+        "contrast_decreased": 25,
+        "radius_pairs": 52,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 16
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.00764565821737051,
+        "contrast_decreased": 51,
+        "radius_pairs": 71,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 31
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.002564655616879463,
+        "contrast_decreased": 9,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 5
+      }
+    },
+    "FUSED_P2": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.006056994199752808,
+        "contrast_decreased": 1506,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": 0.0015049576759338379,
+        "response_radius_increased": 1234
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.005847223103046417,
+        "contrast_decreased": 1392,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": 0.001350313425064087,
+        "response_radius_increased": 1126
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": -0.013660470023751259,
+        "contrast_decreased": 45,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": 0.008250534534454346,
+        "response_radius_increased": 46
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.014294549822807312,
+        "contrast_decreased": 58,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": 0.006771892309188843,
+        "response_radius_increased": 52
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.0072699058800935745,
+        "contrast_decreased": 11,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": 0.007725387811660767,
+        "response_radius_increased": 10
+      }
+    },
+    "FUSED_P3": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.0003438889980316162,
+        "contrast_decreased": 915,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": -0.00027436017990112305,
+        "response_radius_increased": 825
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.0005701035261154175,
+        "contrast_decreased": 865,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": -0.00013369321823120117,
+        "response_radius_increased": 778
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.0042851269245147705,
+        "contrast_decreased": 21,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": -0.010480880737304688,
+        "response_radius_increased": 17
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": 0.006067506968975067,
+        "contrast_decreased": 23,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": -0.009875401854515076,
+        "response_radius_increased": 24
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": 0.009604569524526596,
+        "contrast_decreased": 6,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": -0.012996628880500793,
+        "response_radius_increased": 6
+      }
+    },
+    "FUSED_P4": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": 6.352365016937256e-05,
+        "contrast_decreased": 867,
+        "radius_pairs": 1739,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 836
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -4.3254345655441284e-05,
+        "contrast_decreased": 806,
+        "radius_pairs": 1598,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 771
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.0011904984712600708,
+        "contrast_decreased": 21,
+        "radius_pairs": 53,
+        "median_normalized_response_radius_change": -0.004223763942718506,
+        "response_radius_increased": 20
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": 0.0012679267674684525,
+        "contrast_decreased": 30,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": -4.458427429199219e-05,
+        "response_radius_increased": 34
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.0022669481113553047,
+        "contrast_decreased": 10,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": 0.006165593862533569,
+        "response_radius_increased": 11
+      }
+    },
+    "FUSED_P5": {
+      "all_people": {
+        "targets": 1739,
+        "contrast_pairs": 1739,
+        "median_contrast_change": -0.0005861229728907347,
+        "contrast_decreased": 993,
+        "radius_pairs": 1735,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 754
+      },
+      "both_hit": {
+        "targets": 1598,
+        "contrast_pairs": 1598,
+        "median_contrast_change": -0.0005632881075143814,
+        "contrast_decreased": 913,
+        "radius_pairs": 1595,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 697
+      },
+      "resolution_lost": {
+        "targets": 53,
+        "contrast_pairs": 53,
+        "median_contrast_change": 0.0,
+        "contrast_decreased": 24,
+        "radius_pairs": 52,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 25
+      },
+      "both_miss": {
+        "targets": 72,
+        "contrast_pairs": 72,
+        "median_contrast_change": -0.002632870338857174,
+        "contrast_decreased": 46,
+        "radius_pairs": 72,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 27
+      },
+      "resolution_gained": {
+        "targets": 16,
+        "contrast_pairs": 16,
+        "median_contrast_change": -0.0038273707032203674,
+        "contrast_decreased": 10,
+        "radius_pairs": 16,
+        "median_normalized_response_radius_change": 0.0,
+        "response_radius_increased": 5
+      }
+    }
+  },
+  "probe_layers": [
+    "IR_P1",
+    "IR_P2",
+    "IR_P3",
+    "IR_P4",
+    "IR_P5",
+    "FUSED_P2",
+    "FUSED_P3",
+    "FUSED_P4",
+    "FUSED_P5"
+  ],
+  "split_sha256": {
+    "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+    "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+    "test": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425"
+  }
+}

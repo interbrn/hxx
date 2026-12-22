@@ -1,0 +1,10 @@
+{
+  "targets": 1739,
+  "original_lost_targets": 53,
+  "spearman_in_lost53": {
+    "target_background_contrast_change": 0.22157716497339136,
+    "normalized_response_radius_change": -0.2064183196258668,
+    "probe_margin_change": 0.227866473149492
+  },
+  "scores_down": 40
+}

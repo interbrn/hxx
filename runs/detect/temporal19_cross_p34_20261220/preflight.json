@@ -1,0 +1,52 @@
+{
+  "name": "three_four",
+  "physical_gpu": 3,
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "source_sha256": {
+    "train.py": "d582e3242a0c131b601344a55cd27b0bc0517b01c03d4213214a81fca9ba5978",
+    "ultralytics/nn/tasks.py": "6c7127358b7586f40fc2514d778c438b8a84f6c9fd0d78d76f6ed54bf912e314",
+    "patch": "330b7706c91f3e484c7a61f1f81506119a6e40272e7d8fc222bb4314bc8433e1",
+    "pretrained": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "split_sha256": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "split_counts": {
+    "train": 6518,
+    "val": 2799,
+    "test": 1713
+  },
+  "recipe_differences": {
+    "data": [
+      "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/inputs/two_four_fixed.yaml",
+      "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p34_20261220/inputs/three_four.yaml"
+    ],
+    "model": [
+      "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/inputs/yolov8n_dual_two_four_fixed_ratio2.yaml",
+      "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p34_20261220/inputs/yolov8n_dual_three_four_ratio2.yaml"
+    ],
+    "cross_layer_stages": [
+      [
+        "p2",
+        "p4"
+      ],
+      [
+        "p3",
+        "p4"
+      ]
+    ],
+    "name": [
+      "two_four_fixed",
+      "three_four"
+    ]
+  },
+  "model_sha256": "03be6a83702f39c8c5e6acf7f6b7ae1de2d1b4ac8d21dca516149f32ad297ca0",
+  "expected_ir_sources": {
+    "p2": "p2",
+    "p3": "p2",
+    "p4": "p3",
+    "p5": "p5"
+  }
+}

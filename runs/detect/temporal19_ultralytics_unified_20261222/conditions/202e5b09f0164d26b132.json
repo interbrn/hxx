@@ -1,0 +1,161 @@
+{
+  "source_batch": "temporal19_cross3_fixed_20261219",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/coco_reval/two_four_fixed/predictions.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/coco_reval/two_four_fixed/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "262c985b87d2238d455532c9f11147f034bba46e09ffe17b7b1eea440d9c8372",
+    "gt_sha256": "b5e4a8b1c24524f974b5043b4fcc63e361e0158ad866ec8c6da297226fd25953",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": null,
+  "archived_overall_AP": 44.344760056078755,
+  "replay_difference_pp": 0.0028862368199398247,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 38.05045570225133,
+      "AP50": 79.15225690908692,
+      "AP75": 30.700808883362296
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 50.64483688354605,
+      "AP50": 93.94393701222498,
+      "AP75": 48.0557824326077
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 44.347646292898695,
+      "AP50": 86.54809696065595,
+      "AP75": 39.378295657985
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 33.70523596273597,
+      "AP50": 70.0136381816276,
+      "AP75": 29.60279443450751
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 33.36157439669616,
+      "AP50": 85.49790895103916,
+      "AP75": 14.727181862163317
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 33.53340517971606,
+      "AP50": 77.75577356633339,
+      "AP75": 22.164988148335414
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 41.49963296726873,
+      "AP50": 82.68097651707755,
+      "AP75": 34.80886001771859
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 48.906802200029055,
+      "AP50": 95.30456254829905,
+      "AP75": 42.4190762707068
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 45.20321758364889,
+      "AP50": 88.9927695326883,
+      "AP75": 38.6139681442127
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 38.639546753732255,
+      "AP50": 78.32992310679657,
+      "AP75": 32.584251756749815
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 42.45902517094937,
+      "AP50": 91.23626645431425,
+      "AP75": 30.722633192614374
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 40.54928596234081,
+      "AP50": 84.78309478055542,
+      "AP75": 31.65344247468209
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 41.236305759775874,
+      "AP50": 84.37087415873754,
+      "AP75": 33.337597997950155
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 64.05942497352545,
+      "AP50": 97.71856267595986,
+      "AP75": 75.20012783773163
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 52.647865366650656,
+      "AP50": 91.04471841734869,
+      "AP75": 54.268862917840885
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 2.478252788104089,
+      "AP50": 24.782527881040888,
+      "AP75": 0.0
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 79.96775869963369,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 41.22300574386889,
+      "AP50": 62.14126394052044,
+      "AP75": 49.75
+    }
+  ]
+}

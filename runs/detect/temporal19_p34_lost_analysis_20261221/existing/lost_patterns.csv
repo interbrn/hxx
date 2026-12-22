@@ -1,0 +1,15 @@
+﻿class,single_detection,three_four_reason,n
+fire,both,localization,1
+fire,both,low_score,19
+fire,both,postprocess,19
+fire,neither,low_score,20
+fire,neither,postprocess,3
+fire,only_P3,low_score,13
+fire,only_P4,low_score,17
+fire,only_P4,postprocess,11
+person,both,localization,1
+person,both,low_score,35
+person,both,postprocess,2
+person,neither,low_score,7
+person,only_P3,low_score,3
+person,only_P4,low_score,7

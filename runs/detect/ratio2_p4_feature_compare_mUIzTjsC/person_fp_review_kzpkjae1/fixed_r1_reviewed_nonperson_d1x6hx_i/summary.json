@@ -1,0 +1,104 @@
+{
+  "split": "official_test",
+  "device": "cpu",
+  "cases": 3,
+  "scope": "Three user-reviewed, non-person examples selected from A candidates; not a population estimate.",
+  "intervention": "Fixed R1 weights and 1:1 network grid; IR-only float avg_pool2d(2) then nearest restore. RGB unchanged.",
+  "cutoff": 0.2510126531124115,
+  "region_match_iou": 0.5,
+  "postprocess_conf": 0.001,
+  "nms_iou": 0.7,
+  "weights_sha256": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+  "test_sha256": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425",
+  "human_review_sha256": "f251a88b550457e8492a1cbd8514366940c8df4dca32a4caefa2d5ce8470302e",
+  "script_sha256": "8da63b65bb8e30e9c3dfbe54610c029448a0ab0eef1f449878558c8ef94740bb",
+  "git_head": "8ccdd04f4e711c1595cdb595f2ce910632a2b9cd",
+  "rows": [
+    {
+      "case_id": 96,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02836.jpg",
+      "human_review": {
+        "frame": "video1_frame_02836",
+        "user_description": "不是人，或许是地板",
+        "review": "non_person_unspecified",
+        "certainty": "user_confirmed_non_person",
+        "specific_object": "possible_floor_or_ground",
+        "specific_object_certainty": "uncertain"
+      },
+      "A_reference_box": [
+        269.9112548828125,
+        0.0,
+        282.98565673828125,
+        13.653969764709473
+      ],
+      "A_reference_score": 0.29502615332603455,
+      "R1_archived_post_score": 0.012865351513028145,
+      "native_same_anchor_person_score": 0.012895648367702961,
+      "reduced_same_anchor_person_score": 0.003080358961597085,
+      "native_same_anchor_reference_iou": 0.6322275996208191,
+      "reduced_same_anchor_reference_iou": 0.739994466304779,
+      "native_region_raw_max_person_score": 0.012895648367702961,
+      "reduced_region_raw_max_person_score": 0.003080358961597085,
+      "native_region_post_person_score": 0.012895648367702961,
+      "reduced_region_post_person_score": 0.003080358961597085,
+      "native_region_output_at_fixed_cutoff": false,
+      "reduced_region_output_at_fixed_cutoff": false
+    },
+    {
+      "case_id": 138,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01930.jpg",
+      "human_review": {
+        "frame": "video3_frame_01930",
+        "user_description": "跟前面的图一样，都是烟",
+        "review": "smoke_non_person",
+        "certainty": "user_confirmed"
+      },
+      "A_reference_box": [
+        269.0966491699219,
+        156.11624145507812,
+        284.7846984863281,
+        173.5572509765625
+      ],
+      "A_reference_score": 0.6037974953651428,
+      "R1_archived_post_score": 0.6872884035110474,
+      "native_same_anchor_person_score": 0.6873869299888611,
+      "reduced_same_anchor_person_score": 0.6761288046836853,
+      "native_same_anchor_reference_iou": 0.904464066028595,
+      "reduced_same_anchor_reference_iou": 0.8675128221511841,
+      "native_region_raw_max_person_score": 0.6873869299888611,
+      "reduced_region_raw_max_person_score": 0.6761288046836853,
+      "native_region_post_person_score": 0.6873869299888611,
+      "reduced_region_post_person_score": 0.6761288046836853,
+      "native_region_output_at_fixed_cutoff": true,
+      "reduced_region_output_at_fixed_cutoff": true
+    },
+    {
+      "case_id": 137,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01961.jpg",
+      "human_review": {
+        "frame": "video3_frame_01961",
+        "user_description": "是烟",
+        "review": "smoke_non_person",
+        "certainty": "user_confirmed"
+      },
+      "A_reference_box": [
+        269.66741943359375,
+        155.84738159179688,
+        282.70758056640625,
+        173.64199829101562
+      ],
+      "A_reference_score": 0.2947568893432617,
+      "R1_archived_post_score": 0.025709042325615883,
+      "native_same_anchor_person_score": 0.025583703070878983,
+      "reduced_same_anchor_person_score": 0.01662256009876728,
+      "native_same_anchor_reference_iou": 0.791789174079895,
+      "reduced_same_anchor_reference_iou": 0.8145306706428528,
+      "native_region_raw_max_person_score": 0.025583703070878983,
+      "reduced_region_raw_max_person_score": 0.01662256009876728,
+      "native_region_post_person_score": 0.025583703070878983,
+      "reduced_region_post_person_score": 0.01662256009876728,
+      "native_region_output_at_fixed_cutoff": false,
+      "reduced_region_output_at_fixed_cutoff": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "family": "four",
+  "seed": 2,
+  "epochs": 100,
+  "epoch_weights": 100,
+  "best_val_epoch": 97,
+  "best_val_map50_95": 0.59699,
+  "weights_path": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/four_s2/weights",
+  "best_and_last_present": true
+}

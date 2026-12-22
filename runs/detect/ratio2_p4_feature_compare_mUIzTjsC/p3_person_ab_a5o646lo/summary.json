@@ -1,0 +1,486 @@
+{
+  "split": "internal_val",
+  "class": "person",
+  "frames": 1200,
+  "matching_iou": 0.5,
+  "budget_reference_confidence": 0.25,
+  "person_fp_at_reference_confidence": {
+    "A": 68,
+    "B": 41
+  },
+  "person_fp_budget": 41,
+  "working_points": {
+    "A": {
+      "confidence": 0.38087746500968933,
+      "fp_candidates": 41,
+      "matched": 548
+    },
+    "B": {
+      "confidence": 0.25489819049835205,
+      "fp_candidates": 41,
+      "matched": 549
+    }
+  },
+  "weights_sha256": {
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+    "B": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c"
+  },
+  "all_persons": {
+    "targets": 633,
+    "outcomes": {
+      "both_hit": 536,
+      "recovered": 13,
+      "both_miss": 72,
+      "lost": 12
+    },
+    "A_reasons_in_B_recoveries": {
+      "raw_box_but_low_person_score": 12,
+      "raw_candidate_absent_after_filtering": 1
+    },
+    "B_reasons_in_B_losses": {
+      "raw_box_but_low_person_score": 11,
+      "no_raw_box_iou_ge_050": 1
+    },
+    "raw_qualified_person_score": {
+      "pairs": 615,
+      "median_B_minus_A": 0.0011054128408432007,
+      "B_higher": 318
+    },
+    "raw_max_iou": {
+      "pairs": 633,
+      "median_B_minus_A": 0.0016624927520751953,
+      "B_higher": 328
+    }
+  },
+  "by_outcome": {
+    "both_hit": {
+      "targets": 536,
+      "outcomes": {
+        "both_hit": 536
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 536,
+        "median_B_minus_A": 0.002546340227127075,
+        "B_higher": 281
+      },
+      "raw_max_iou": {
+        "pairs": 536,
+        "median_B_minus_A": 0.002699434757232666,
+        "B_higher": 285
+      }
+    },
+    "both_miss": {
+      "targets": 72,
+      "outcomes": {
+        "both_miss": 72
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 55,
+        "median_B_minus_A": -0.0019858074374496937,
+        "B_higher": 25
+      },
+      "raw_max_iou": {
+        "pairs": 72,
+        "median_B_minus_A": -0.018439650535583496,
+        "B_higher": 32
+      }
+    },
+    "lost": {
+      "targets": 12,
+      "outcomes": {
+        "lost": 12
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 11,
+        "no_raw_box_iou_ge_050": 1
+      },
+      "raw_qualified_person_score": {
+        "pairs": 11,
+        "median_B_minus_A": -0.5505843311548233,
+        "B_higher": 0
+      },
+      "raw_max_iou": {
+        "pairs": 12,
+        "median_B_minus_A": -0.07287541031837463,
+        "B_higher": 2
+      }
+    },
+    "recovered": {
+      "targets": 13,
+      "outcomes": {
+        "recovered": 13
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 12,
+        "raw_candidate_absent_after_filtering": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 13,
+        "median_B_minus_A": 0.24032127857208252,
+        "B_higher": 12
+      },
+      "raw_max_iou": {
+        "pairs": 13,
+        "median_B_minus_A": 0.06513619422912598,
+        "B_higher": 9
+      }
+    }
+  },
+  "by_short_band": {
+    "16-<32": {
+      "targets": 291,
+      "outcomes": {
+        "both_hit": 288,
+        "recovered": 1,
+        "both_miss": 1,
+        "lost": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 1
+      },
+      "raw_qualified_person_score": {
+        "pairs": 291,
+        "median_B_minus_A": 0.008339643478393555,
+        "B_higher": 170
+      },
+      "raw_max_iou": {
+        "pairs": 291,
+        "median_B_minus_A": 0.0016624927520751953,
+        "B_higher": 154
+      }
+    },
+    "4-<8": {
+      "targets": 10,
+      "outcomes": {
+        "both_hit": 4,
+        "both_miss": 5,
+        "recovered": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 7,
+        "median_B_minus_A": -0.055579543113708496,
+        "B_higher": 3
+      },
+      "raw_max_iou": {
+        "pairs": 10,
+        "median_B_minus_A": 0.003912627696990967,
+        "B_higher": 5
+      }
+    },
+    "8-<16": {
+      "targets": 231,
+      "outcomes": {
+        "both_hit": 145,
+        "lost": 11,
+        "both_miss": 66,
+        "recovered": 9
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 9
+      },
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 10,
+        "no_raw_box_iou_ge_050": 1
+      },
+      "raw_qualified_person_score": {
+        "pairs": 216,
+        "median_B_minus_A": -0.0119742649840191,
+        "B_higher": 88
+      },
+      "raw_max_iou": {
+        "pairs": 231,
+        "median_B_minus_A": -0.008585989475250244,
+        "B_higher": 107
+      }
+    },
+    ">=32": {
+      "targets": 101,
+      "outcomes": {
+        "both_hit": 99,
+        "recovered": 2
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_candidate_absent_after_filtering": 1,
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 101,
+        "median_B_minus_A": 0.004047691822052002,
+        "B_higher": 57
+      },
+      "raw_max_iou": {
+        "pairs": 101,
+        "median_B_minus_A": 0.01410752534866333,
+        "B_higher": 62
+      }
+    }
+  },
+  "by_video_and_short_band": [
+    {
+      "video": "video1",
+      "short_band": "16-<32",
+      "targets": 139,
+      "outcomes": {
+        "both_hit": 138,
+        "lost": 1
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 1
+      },
+      "raw_qualified_person_score": {
+        "pairs": 139,
+        "median_B_minus_A": 0.010208964347839355,
+        "B_higher": 84
+      },
+      "raw_max_iou": {
+        "pairs": 139,
+        "median_B_minus_A": 0.003605484962463379,
+        "B_higher": 75
+      }
+    },
+    {
+      "video": "video1",
+      "short_band": ">=32",
+      "targets": 31,
+      "outcomes": {
+        "both_hit": 30,
+        "recovered": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 31,
+        "median_B_minus_A": 0.0023264288902282715,
+        "B_higher": 18
+      },
+      "raw_max_iou": {
+        "pairs": 31,
+        "median_B_minus_A": -0.01227116584777832,
+        "B_higher": 14
+      }
+    },
+    {
+      "video": "video10",
+      "short_band": "16-<32",
+      "targets": 57,
+      "outcomes": {
+        "both_hit": 55,
+        "recovered": 1,
+        "both_miss": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 57,
+        "median_B_minus_A": 0.0082053542137146,
+        "B_higher": 35
+      },
+      "raw_max_iou": {
+        "pairs": 57,
+        "median_B_minus_A": 0.031880319118499756,
+        "B_higher": 45
+      }
+    },
+    {
+      "video": "video10",
+      "short_band": ">=32",
+      "targets": 29,
+      "outcomes": {
+        "both_hit": 28,
+        "recovered": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_candidate_absent_after_filtering": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 29,
+        "median_B_minus_A": 0.012200534343719482,
+        "B_higher": 21
+      },
+      "raw_max_iou": {
+        "pairs": 29,
+        "median_B_minus_A": 0.022954106330871582,
+        "B_higher": 23
+      }
+    },
+    {
+      "video": "video2",
+      "short_band": "4-<8",
+      "targets": 7,
+      "outcomes": {
+        "both_hit": 4,
+        "both_miss": 3
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 6,
+        "median_B_minus_A": -0.05950656533241272,
+        "B_higher": 2
+      },
+      "raw_max_iou": {
+        "pairs": 7,
+        "median_B_minus_A": -0.022698700428009033,
+        "B_higher": 3
+      }
+    },
+    {
+      "video": "video2",
+      "short_band": "8-<16",
+      "targets": 90,
+      "outcomes": {
+        "both_hit": 43,
+        "lost": 7,
+        "both_miss": 38,
+        "recovered": 2
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 2
+      },
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 6,
+        "no_raw_box_iou_ge_050": 1
+      },
+      "raw_qualified_person_score": {
+        "pairs": 77,
+        "median_B_minus_A": -0.04639244079589844,
+        "B_higher": 20
+      },
+      "raw_max_iou": {
+        "pairs": 90,
+        "median_B_minus_A": -0.015527427196502686,
+        "B_higher": 39
+      }
+    },
+    {
+      "video": "video3",
+      "short_band": "4-<8",
+      "targets": 3,
+      "outcomes": {
+        "both_miss": 2,
+        "recovered": 1
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 1
+      },
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 1,
+        "median_B_minus_A": 0.2569656325504184,
+        "B_higher": 1
+      },
+      "raw_max_iou": {
+        "pairs": 3,
+        "median_B_minus_A": 0.03694432973861694,
+        "B_higher": 2
+      }
+    },
+    {
+      "video": "video3",
+      "short_band": "8-<16",
+      "targets": 74,
+      "outcomes": {
+        "both_miss": 28,
+        "recovered": 7,
+        "both_hit": 35,
+        "lost": 4
+      },
+      "A_reasons_in_B_recoveries": {
+        "raw_box_but_low_person_score": 7
+      },
+      "B_reasons_in_B_losses": {
+        "raw_box_but_low_person_score": 4
+      },
+      "raw_qualified_person_score": {
+        "pairs": 72,
+        "median_B_minus_A": -0.007151154364692047,
+        "B_higher": 31
+      },
+      "raw_max_iou": {
+        "pairs": 74,
+        "median_B_minus_A": 0.014517158269882202,
+        "B_higher": 44
+      }
+    },
+    {
+      "video": "video8",
+      "short_band": ">=32",
+      "targets": 41,
+      "outcomes": {
+        "both_hit": 41
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 41,
+        "median_B_minus_A": -0.0037071704864501953,
+        "B_higher": 18
+      },
+      "raw_max_iou": {
+        "pairs": 41,
+        "median_B_minus_A": 0.01410752534866333,
+        "B_higher": 25
+      }
+    },
+    {
+      "video": "video9",
+      "short_band": "16-<32",
+      "targets": 95,
+      "outcomes": {
+        "both_hit": 95
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 95,
+        "median_B_minus_A": 0.002763032913208008,
+        "B_higher": 51
+      },
+      "raw_max_iou": {
+        "pairs": 95,
+        "median_B_minus_A": -0.017976582050323486,
+        "B_higher": 34
+      }
+    },
+    {
+      "video": "video9",
+      "short_band": "8-<16",
+      "targets": 67,
+      "outcomes": {
+        "both_hit": 67
+      },
+      "A_reasons_in_B_recoveries": {},
+      "B_reasons_in_B_losses": {},
+      "raw_qualified_person_score": {
+        "pairs": 67,
+        "median_B_minus_A": 0.005134165287017822,
+        "B_higher": 37
+      },
+      "raw_max_iou": {
+        "pairs": 67,
+        "median_B_minus_A": -0.01373833417892456,
+        "B_higher": 24
+      }
+    }
+  ]
+}

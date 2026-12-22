@@ -1,0 +1,463 @@
+{
+  "split": "internal_val",
+  "archive": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/trace_ab_changed_aw836op2/per_target_trace.csv",
+  "weights_sha256": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c",
+  "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "frames": 327,
+  "targets": 358,
+  "intervention": "Only B's P3 IR input: avgpool 60x80 to 30x40, then bilinear back to 60x80 (HxW)",
+  "matching_iou": 0.5,
+  "frozen_B_threshold": 0.25001582503318787,
+  "by_outcome": {
+    "both_hit": {
+      "targets": 163,
+      "native_matches": 163,
+      "coarse_matches": 138,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 163,
+        "median_coarse_minus_native": -0.02101832628250122,
+        "decreased": 130
+      },
+      "same_grid_iou": {
+        "paired_targets": 163,
+        "median_coarse_minus_native": -0.003660440444946289,
+        "decreased": 89
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 162,
+        "median_coarse_minus_native": -0.020207464694976807,
+        "decreased": 128
+      },
+      "raw_max_iou": {
+        "paired_targets": 163,
+        "median_coarse_minus_native": -0.005594372749328613,
+        "decreased": 93
+      },
+      "lost_all_qualified_raw_boxes": 1,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 21
+    },
+    "both_miss": {
+      "targets": 136,
+      "native_matches": 0,
+      "coarse_matches": 2,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 136,
+        "median_coarse_minus_native": -8.394417136514676e-06,
+        "decreased": 97
+      },
+      "same_grid_iou": {
+        "paired_targets": 136,
+        "median_coarse_minus_native": -0.04063630476593971,
+        "decreased": 100
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 54,
+        "median_coarse_minus_native": -0.006372885487508029,
+        "decreased": 48
+      },
+      "raw_max_iou": {
+        "paired_targets": 136,
+        "median_coarse_minus_native": -0.03336116671562195,
+        "decreased": 96
+      },
+      "lost_all_qualified_raw_boxes": 15,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 12
+    },
+    "lost": {
+      "targets": 9,
+      "native_matches": 0,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 9,
+        "median_coarse_minus_native": -0.0031206090934574604,
+        "decreased": 7
+      },
+      "same_grid_iou": {
+        "paired_targets": 9,
+        "median_coarse_minus_native": 0.06119421124458313,
+        "decreased": 1
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 6,
+        "median_coarse_minus_native": -0.006482323398813605,
+        "decreased": 5
+      },
+      "raw_max_iou": {
+        "paired_targets": 9,
+        "median_coarse_minus_native": 0.06774699687957764,
+        "decreased": 3
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    },
+    "recovered": {
+      "targets": 50,
+      "native_matches": 50,
+      "coarse_matches": 33,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 50,
+        "median_coarse_minus_native": -0.14189910888671875,
+        "decreased": 48
+      },
+      "same_grid_iou": {
+        "paired_targets": 50,
+        "median_coarse_minus_native": -0.004565805196762085,
+        "decreased": 28
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 49,
+        "median_coarse_minus_native": -0.1360079050064087,
+        "decreased": 47
+      },
+      "raw_max_iou": {
+        "paired_targets": 50,
+        "median_coarse_minus_native": -0.0001550614833831787,
+        "decreased": 25
+      },
+      "lost_all_qualified_raw_boxes": 1,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 29
+    }
+  },
+  "by_video_and_outcome": {
+    "video1_both_hit": {
+      "targets": 24,
+      "native_matches": 24,
+      "coarse_matches": 7,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 24,
+        "median_coarse_minus_native": -0.6853371523320675,
+        "decreased": 24
+      },
+      "same_grid_iou": {
+        "paired_targets": 24,
+        "median_coarse_minus_native": -0.029612243175506592,
+        "decreased": 14
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 24,
+        "median_coarse_minus_native": -0.6275571063160896,
+        "decreased": 24
+      },
+      "raw_max_iou": {
+        "paired_targets": 24,
+        "median_coarse_minus_native": -0.005185633897781372,
+        "decreased": 12
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 7
+    },
+    "video3_both_hit": {
+      "targets": 122,
+      "native_matches": 122,
+      "coarse_matches": 121,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 122,
+        "median_coarse_minus_native": -0.007703065872192383,
+        "decreased": 89
+      },
+      "same_grid_iou": {
+        "paired_targets": 122,
+        "median_coarse_minus_native": -0.00017955899238586426,
+        "decreased": 61
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 121,
+        "median_coarse_minus_native": -0.006797611713409424,
+        "decreased": 87
+      },
+      "raw_max_iou": {
+        "paired_targets": 122,
+        "median_coarse_minus_native": -0.005406588315963745,
+        "decreased": 72
+      },
+      "lost_all_qualified_raw_boxes": 1,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 8
+    },
+    "video3_both_miss": {
+      "targets": 49,
+      "native_matches": 0,
+      "coarse_matches": 2,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 49,
+        "median_coarse_minus_native": -0.005386548407841474,
+        "decreased": 37
+      },
+      "same_grid_iou": {
+        "paired_targets": 49,
+        "median_coarse_minus_native": -0.005257010459899902,
+        "decreased": 29
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 37,
+        "median_coarse_minus_native": -0.005572561523877084,
+        "decreased": 32
+      },
+      "raw_max_iou": {
+        "paired_targets": 49,
+        "median_coarse_minus_native": -0.005386441946029663,
+        "decreased": 27
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 11
+    },
+    "video3_lost": {
+      "targets": 3,
+      "native_matches": 0,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 3,
+        "median_coarse_minus_native": 0.00035755056887865067,
+        "decreased": 1
+      },
+      "same_grid_iou": {
+        "paired_targets": 3,
+        "median_coarse_minus_native": 0.0009008049964904785,
+        "decreased": 1
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 2,
+        "median_coarse_minus_native": 0.01791955530643463,
+        "decreased": 1
+      },
+      "raw_max_iou": {
+        "paired_targets": 3,
+        "median_coarse_minus_native": -0.008392274379730225,
+        "decreased": 3
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    },
+    "video3_recovered": {
+      "targets": 46,
+      "native_matches": 46,
+      "coarse_matches": 31,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 46,
+        "median_coarse_minus_native": -0.14189910888671875,
+        "decreased": 44
+      },
+      "same_grid_iou": {
+        "paired_targets": 46,
+        "median_coarse_minus_native": -0.0038120150566101074,
+        "decreased": 25
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 46,
+        "median_coarse_minus_native": -0.14596691727638245,
+        "decreased": 44
+      },
+      "raw_max_iou": {
+        "paired_targets": 46,
+        "median_coarse_minus_native": 0.0011196732521057129,
+        "decreased": 21
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 28
+    },
+    "video4_both_miss": {
+      "targets": 16,
+      "native_matches": 0,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 16,
+        "median_coarse_minus_native": -0.012674629921093583,
+        "decreased": 13
+      },
+      "same_grid_iou": {
+        "paired_targets": 16,
+        "median_coarse_minus_native": 0.05607044696807861,
+        "decreased": 2
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 13,
+        "median_coarse_minus_native": -0.013370068743824959,
+        "decreased": 12
+      },
+      "raw_max_iou": {
+        "paired_targets": 16,
+        "median_coarse_minus_native": 0.06776702404022217,
+        "decreased": 1
+      },
+      "lost_all_qualified_raw_boxes": 1,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 1
+    },
+    "video4_lost": {
+      "targets": 6,
+      "native_matches": 0,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 6,
+        "median_coarse_minus_native": -0.004876170540228486,
+        "decreased": 6
+      },
+      "same_grid_iou": {
+        "paired_targets": 6,
+        "median_coarse_minus_native": 0.09307435154914856,
+        "decreased": 0
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 4,
+        "median_coarse_minus_native": -0.013336872449144721,
+        "decreased": 4
+      },
+      "raw_max_iou": {
+        "paired_targets": 6,
+        "median_coarse_minus_native": 0.09716451168060303,
+        "decreased": 0
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    },
+    "video4_recovered": {
+      "targets": 2,
+      "native_matches": 2,
+      "coarse_matches": 2,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 2,
+        "median_coarse_minus_native": -0.05528061091899872,
+        "decreased": 2
+      },
+      "same_grid_iou": {
+        "paired_targets": 2,
+        "median_coarse_minus_native": -0.029558777809143066,
+        "decreased": 2
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 2,
+        "median_coarse_minus_native": -0.05528061091899872,
+        "decreased": 2
+      },
+      "raw_max_iou": {
+        "paired_targets": 2,
+        "median_coarse_minus_native": -0.069580078125,
+        "decreased": 2
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 1
+    },
+    "video5_both_miss": {
+      "targets": 71,
+      "native_matches": 0,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 71,
+        "median_coarse_minus_native": -6.772053069425965e-07,
+        "decreased": 47
+      },
+      "same_grid_iou": {
+        "paired_targets": 71,
+        "median_coarse_minus_native": -0.12689322233200073,
+        "decreased": 69
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 4,
+        "median_coarse_minus_native": -7.900189575593686e-05,
+        "decreased": 4
+      },
+      "raw_max_iou": {
+        "paired_targets": 71,
+        "median_coarse_minus_native": -0.09428936243057251,
+        "decreased": 68
+      },
+      "lost_all_qualified_raw_boxes": 14,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    },
+    "video5_recovered": {
+      "targets": 1,
+      "native_matches": 1,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.5782176882930798,
+        "decreased": 1
+      },
+      "same_grid_iou": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.13330072164535522,
+        "decreased": 1
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 0,
+        "median_coarse_minus_native": null,
+        "decreased": 0
+      },
+      "raw_max_iou": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.05984184145927429,
+        "decreased": 1
+      },
+      "lost_all_qualified_raw_boxes": 1,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    },
+    "video9_both_hit": {
+      "targets": 17,
+      "native_matches": 17,
+      "coarse_matches": 10,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 17,
+        "median_coarse_minus_native": -0.31769088469445705,
+        "decreased": 17
+      },
+      "same_grid_iou": {
+        "paired_targets": 17,
+        "median_coarse_minus_native": -0.058622121810913086,
+        "decreased": 14
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 17,
+        "median_coarse_minus_native": -0.21262603998184204,
+        "decreased": 17
+      },
+      "raw_max_iou": {
+        "paired_targets": 17,
+        "median_coarse_minus_native": -0.016706883907318115,
+        "decreased": 9
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 6
+    },
+    "video9_recovered": {
+      "targets": 1,
+      "native_matches": 1,
+      "coarse_matches": 0,
+      "native_replay_disagreements": 0,
+      "same_grid_fire_score": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.2737162262201309,
+        "decreased": 1
+      },
+      "same_grid_iou": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": 0.15261375904083252,
+        "decreased": 0
+      },
+      "best_qualified_fire_score": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.2424771413207054,
+        "decreased": 1
+      },
+      "raw_max_iou": {
+        "paired_targets": 1,
+        "median_coarse_minus_native": -0.034269511699676514,
+        "decreased": 1
+      },
+      "lost_all_qualified_raw_boxes": 0,
+      "same_grid_score_drop_ge_005_with_abs_iou_change_le_005": 0
+    }
+  }
+}

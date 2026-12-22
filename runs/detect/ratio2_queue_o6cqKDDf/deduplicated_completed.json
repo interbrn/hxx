@@ -1,0 +1,140 @@
+{
+  "updated_at": "2026-12-14T08:56:32.971256+08:00",
+  "experiments": [
+    {
+      "number": 32,
+      "name": "P2P4_avg",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_32/results/P2P4_avg/train_xrdu8vyv/P2P4_avg/weights/best.pt",
+      "best_sha256": "5ae63924eb1148d1de618c273596ae577d3ec087708fdfb8200742ab07f58c10",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_32/results/P2P4_avg/train_xrdu8vyv",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_32/results/P2P4_avg/val_r3p9avxu/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_32/results/P2P4_avg/test_k6mw1xz_/test_metrics.json"
+    },
+    {
+      "number": 34,
+      "name": "B_mulBlock0",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_34/results/B_mulBlock0/train_ogl1ibof/B_mulBlock0/weights/best.pt",
+      "best_sha256": "f4bbcdec34b5fa0b99186dde1e9dcc9b94e96c89a43e36303141f7201e968df0",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_34/results/B_mulBlock0/train_ogl1ibof",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_34/results/B_mulBlock0/val_zzm1glk6/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_34/results/B_mulBlock0/test_b33euzxo/test_metrics.json"
+    },
+    {
+      "number": 35,
+      "name": "B_mulBlock100",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_35/results/B_mulBlock100/train_zuwdwmbr/B_mulBlock100/weights/best.pt",
+      "best_sha256": "4ea300c1f7975f33320f1f2ef1ac1e7ef1cbc224261c25fea3cef26cc573fd7d",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_35/results/B_mulBlock100/train_zuwdwmbr",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_35/results/B_mulBlock100/val_d7njng_j/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_35/results/B_mulBlock100/test_s584ggkz/test_metrics.json"
+    },
+    {
+      "number": 36,
+      "name": "P2P4_mulBlock50",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_36/results/P2P4_mulBlock50/train_66yal_b4/P2P4_mulBlock50/weights/best.pt",
+      "best_sha256": "39dc56a86f73ad1a5c06a1b8d43bbe135aeb73ebb5eb17b449b47f69ae3ddd60",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_36/results/P2P4_mulBlock50/train_66yal_b4",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_36/results/P2P4_mulBlock50/val_fkpfp_zy/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_36/results/P2P4_mulBlock50/test_1ssnfvnq/test_metrics.json"
+    },
+    {
+      "number": 37,
+      "name": "P2P4_mulBlock100",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_37/results/P2P4_mulBlock100/train_6_a06u0h/P2P4_mulBlock100/weights/best.pt",
+      "best_sha256": "2fee7257beb217e22ed8ad6fc9caee8e200f231bee9073df2bb53a8ad8bb1f4a",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_37/results/P2P4_mulBlock100/train_6_a06u0h",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_37/results/P2P4_mulBlock100/val_46ltzk9i/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_37/results/P2P4_mulBlock100/test_rhjb2icx/test_metrics.json"
+    },
+    {
+      "number": 38,
+      "name": "L_mulBlock50",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_38/results/L_mulBlock50/train_0k_t467_/L_mulBlock50/weights/best.pt",
+      "best_sha256": "df65a524c7c8493479c15d20e2812c5a63cae75ffd129d403914b62a67232acf",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_38/results/L_mulBlock50/train_0k_t467_",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_38/results/L_mulBlock50/val_b9_animt/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_38/results/L_mulBlock50/test_bjie5en0/test_metrics.json"
+    },
+    {
+      "number": 45,
+      "name": "P2P4_peak_Igate4",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_45/results/P2P4_peak_Igate4/train_g0vx_aor/P2P4_peak_Igate4/weights/best.pt",
+      "best_sha256": "ed0b29814822f86d8eb722633a69294daaa3afd90d4bdc7777c6cc9e0ef6d1ea",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_45/results/P2P4_peak_Igate4/train_g0vx_aor",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_45/results/P2P4_peak_Igate4/val_u1negmzk/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night7_20261212_2300/group_45/results/P2P4_peak_Igate4/test_5eshh3s_/test_metrics.json"
+    },
+    {
+      "number": 46,
+      "name": "P2P4_mul_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_46/results/P2P4_mul_box9/train__dnan6tm/P2P4_mul_box9/weights/best.pt",
+      "best_sha256": "97184d4abc515638f40957c338636f8034859fcaf96ba9c3e3c0643109de4a2a",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_46/results/P2P4_mul_box9/train__dnan6tm",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_46/results/P2P4_mul_box9/val_xymju56r/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_46/results/P2P4_mul_box9/test_z80ur8pk/test_metrics.json"
+    },
+    {
+      "number": 47,
+      "name": "P2P4_peak_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_47/results/P2P4_peak_box9/train_sy2ui7p4/P2P4_peak_box9/weights/best.pt",
+      "best_sha256": "fa54af2b652e5d46e7a56f64219342ca68aeb16bf9028f556bd93fcfe2cc5cae",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_47/results/P2P4_peak_box9/train_sy2ui7p4",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_47/results/P2P4_peak_box9/val_gp7g25_e/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_47/results/P2P4_peak_box9/test_0luig6zc/test_metrics.json"
+    },
+    {
+      "number": 48,
+      "name": "P2P4_Igate4_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_48/results/P2P4_Igate4_box9/train_u8nmtzj_/P2P4_Igate4_box9/weights/best.pt",
+      "best_sha256": "1baf63b57ff34f1dcc347b2bffdd99e31ad16a40c7caf29cdf545cb3a1743dae",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_48/results/P2P4_Igate4_box9/train_u8nmtzj_",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_48/results/P2P4_Igate4_box9/val_6iku90it/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_48/results/P2P4_Igate4_box9/test_un_6nmlj/test_metrics.json"
+    },
+    {
+      "number": 49,
+      "name": "P2P4_mul_peak_Igate4",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_49/results/P2P4_mul_peak_Igate4/train_faxo9ftz/P2P4_mul_peak_Igate4/weights/best.pt",
+      "best_sha256": "c26a521de77bdbdd3fa9223fd94aa52eff1c23b33a5eeea7931e50d19cdfd57f",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_49/results/P2P4_mul_peak_Igate4/train_faxo9ftz",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_49/results/P2P4_mul_peak_Igate4/val_sjqhkmm2/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_49/results/P2P4_mul_peak_Igate4/test_nmfuybk5/test_metrics.json"
+    },
+    {
+      "number": 50,
+      "name": "P2P4_mul_Igate4_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_50/results/P2P4_mul_Igate4_box9/train_wtbuea6e/P2P4_mul_Igate4_box9/weights/best.pt",
+      "best_sha256": "a687dc983fd14669a4da1330a6e0150d79eb348ae40e5596b9b8109dad315090",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_50/results/P2P4_mul_Igate4_box9/train_wtbuea6e",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_50/results/P2P4_mul_Igate4_box9/val_yb0sdqw2/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_50/results/P2P4_mul_Igate4_box9/test_rlgmy7ci/test_metrics.json"
+    },
+    {
+      "number": 51,
+      "name": "P2P4_mul_peak_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_51/results/P2P4_mul_peak_box9/train_62lyn3pc/P2P4_mul_peak_box9/weights/best.pt",
+      "best_sha256": "ef03db3ac8790d65662009c4072171a515d925bf2d03671b94b4b257d6564ba2",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_51/results/P2P4_mul_peak_box9/train_62lyn3pc",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_51/results/P2P4_mul_peak_box9/val_5pk_dmek/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_51/results/P2P4_mul_peak_box9/test_o64h7123/test_metrics.json"
+    },
+    {
+      "number": 52,
+      "name": "P2P4_peak_Igate4_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_52/results/P2P4_peak_Igate4_box9/train_hqsyas9s/P2P4_peak_Igate4_box9/weights/best.pt",
+      "best_sha256": "de727e5e159b6c3a1d48e5e393814e263b8cdf577ac9ef668d829819c7bd59b2",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_52/results/P2P4_peak_Igate4_box9/train_hqsyas9s",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_52/results/P2P4_peak_Igate4_box9/val_cg8qolch/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_52/results/P2P4_peak_Igate4_box9/test_jpfpvx0w/test_metrics.json"
+    },
+    {
+      "number": 53,
+      "name": "P2P4_mul_peak_Igate4_box9",
+      "best": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_53/results/P2P4_mul_peak_Igate4_box9/train_4o5_t853/P2P4_mul_peak_Igate4_box9/weights/best.pt",
+      "best_sha256": "b67687b0c9ec9c0c994bf850fa3ff1c4bf6d6c88b22a24a0f3dff741593d32cb",
+      "train_root": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_53/results/P2P4_mul_peak_Igate4_box9/train_4o5_t853",
+      "val_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_53/results/P2P4_mul_peak_Igate4_box9/val_kft9wgt0/internal_val_metrics.json",
+      "test_metrics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_night8_QsxIaZ9i/group_53/results/P2P4_mul_peak_Igate4_box9/test_zucggcgn/test_metrics.json"
+    }
+  ]
+}

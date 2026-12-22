@@ -1,0 +1,12 @@
+{
+  "scope": "cases",
+  "frames": 36,
+  "score_rows": 932,
+  "spatial_rows": 3276,
+  "common_person_threshold": 0.2510126531124115,
+  "sha256": {
+    "R1": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+    "test": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425"
+  }
+}

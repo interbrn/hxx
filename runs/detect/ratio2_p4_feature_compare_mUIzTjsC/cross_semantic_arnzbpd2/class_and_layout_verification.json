@@ -1,0 +1,3472 @@
+{
+  "semantic_manifest": {
+    "splits": {
+      "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+      "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+      "test": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425"
+    },
+    "device": "cuda:0",
+    "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+    "groups": [
+      "A",
+      "A_P2cross",
+      "B",
+      "P2P4_cross",
+      "P2P5_cross",
+      "K_P2cross",
+      "J_P2cross"
+    ],
+    "region": "same RGB-coordinate 3x3 within-ROI samples averaged; size-matched disjoint nearby background windows",
+    "train_val_test_selected_frames": {
+      "train": 551,
+      "val": 220,
+      "test": 510
+    },
+    "sample_lists_sha256": {
+      "train": "7bac2bda4d4d49ab8d44f3505a2a0ffa1b869bb89c703facb1ccc2da8872c327",
+      "val": "bfb99a7f083b82c361a66555d70274c6fb776c47e29677f6d3757ac58c7c64b8",
+      "test": "7a93af1b222f18f4140fb61c990d1ea7eddf7ec287066a843b5c7a3cf7af7293"
+    },
+    "weights": {
+      "A": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/A_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/A/weights/best.pt",
+        "weights_sha256": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "A_P2cross": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross/weights/best.pt",
+        "weights_sha256": "d68cb6d7cba5fdc62e322a5f92029e023ae1516e690acce6b5e60d105209f986",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "B": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/B_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/B/weights/best.pt",
+        "weights_sha256": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "P2P4_cross": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+        "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "P2P5_cross": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P5_cross_h203_mew/P2P5_cross_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P5_cross_h203_mew/P2P5_cross/weights/best.pt",
+        "weights_sha256": "1f802a1497b4abe44d42d3d7cf365f20b081f37a944e6f26f9fc4b441053cffb",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "K_P2cross": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross/weights/best.pt",
+        "weights_sha256": "634057b4ed896dabeaa00d7d0abc395cc89c26f8830841b8eb638b9d39f7b1e9",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      },
+      "J_P2cross": {
+        "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_J_P2cross_bdzhoaaj/J_P2cross_data.yaml",
+        "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_J_P2cross_bdzhoaaj/J_P2cross/weights/best.pt",
+        "weights_sha256": "ada416a00c9248e29626ddb34796741f9d20b0853a78204f7238ff138693b259",
+        "split_sha256": {
+          "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+          "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+        }
+      }
+    },
+    "batch": 8,
+    "smoke_test": false
+  },
+  "semantics": {
+    "contrasts": [
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "IR_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 94.151752680755,
+        "model_bal_accuracy": 90.05443030036997,
+        "delta_bal_acc_pp": -4.097322380385027,
+        "delta_video_resample_ci_low": -8.588834945798009,
+        "delta_video_resample_ci_high": -0.7898905922645304,
+        "parent_auc": 0.9847896156016805,
+        "model_auc": 0.9647958863736126,
+        "delta_auc": -0.01999372922806797
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "IR_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 85.9979421045411,
+        "model_bal_accuracy": 74.02647825490465,
+        "delta_bal_acc_pp": -11.971463849636443,
+        "delta_video_resample_ci_low": -19.919203650217753,
+        "delta_video_resample_ci_high": -6.4451252909763115,
+        "parent_auc": 0.9388420908217863,
+        "model_auc": 0.7996871998902456,
+        "delta_auc": -0.13915489093154065
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "IR_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 92.96259436795553,
+        "model_bal_accuracy": 83.50695466804856,
+        "delta_bal_acc_pp": -9.455639699906971,
+        "delta_video_resample_ci_low": -18.31416771634163,
+        "delta_video_resample_ci_high": -2.7051780185461247,
+        "parent_auc": 0.9723992132568575,
+        "model_auc": 0.9139352467994394,
+        "delta_auc": -0.05846396645741814
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 93.14717501724462,
+        "model_bal_accuracy": 94.83075186555465,
+        "delta_bal_acc_pp": 1.683576848310031,
+        "delta_video_resample_ci_low": -1.0257437070938213,
+        "delta_video_resample_ci_high": 4.620950873424162,
+        "parent_auc": 0.9833648962187245,
+        "model_auc": 0.9851558286825108,
+        "delta_auc": 0.0017909324637863655
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.92138839346961,
+        "model_bal_accuracy": 93.6382219783235,
+        "delta_bal_acc_pp": -1.2831664151461086,
+        "delta_video_resample_ci_low": -3.601608353831628,
+        "delta_video_resample_ci_high": 1.7449241618750309,
+        "parent_auc": 0.9870681849362053,
+        "model_auc": 0.9841569488269996,
+        "delta_auc": -0.0029112361092057393
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 90.99750315050585,
+        "model_bal_accuracy": 89.84830461563828,
+        "delta_bal_acc_pp": -1.1491985348675682,
+        "delta_video_resample_ci_low": -2.7936812091345105,
+        "delta_video_resample_ci_high": 0.30184332019869003,
+        "parent_auc": 0.9597913010705831,
+        "model_auc": 0.9671051856737372,
+        "delta_auc": 0.007313884603154075
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.44698062331473,
+        "model_bal_accuracy": 98.717250893585,
+        "delta_bal_acc_pp": 0.2702702702702786,
+        "delta_video_resample_ci_low": -0.18085395041564606,
+        "delta_video_resample_ci_high": 1.0922948019722214,
+        "parent_auc": 0.9978378378378379,
+        "model_auc": 0.9991170753119709,
+        "delta_auc": 0.0012792374741330548
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 97.21278639045137,
+        "model_bal_accuracy": 98.08464809987653,
+        "delta_bal_acc_pp": 0.8718617094251591,
+        "delta_video_resample_ci_low": -1.3612886962488473,
+        "delta_video_resample_ci_high": 3.632955340003428,
+        "parent_auc": 0.9976594868980656,
+        "model_auc": 0.9978954589106873,
+        "delta_auc": 0.0002359720126217102
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.39816505117363,
+        "model_bal_accuracy": 99.4199535962877,
+        "delta_bal_acc_pp": 0.02178854511406536,
+        "delta_video_resample_ci_low": -0.3519241172234289,
+        "delta_video_resample_ci_high": 0.48310779366608914,
+        "parent_auc": 0.99981744732472,
+        "model_auc": 0.9998233361206967,
+        "delta_auc": 5.888795976738415e-06
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 95.19458205305074,
+        "model_bal_accuracy": 96.2137079074434,
+        "delta_bal_acc_pp": 1.0191258543926773,
+        "delta_video_resample_ci_low": -2.3418771906658864,
+        "delta_video_resample_ci_high": 3.4277605385805896,
+        "parent_auc": 0.990036997554399,
+        "model_auc": 0.9904734432808678,
+        "delta_auc": 0.00043644572646883706
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.3455892440664,
+        "model_bal_accuracy": 94.63698724104816,
+        "delta_bal_acc_pp": 0.29139799698176816,
+        "delta_video_resample_ci_low": -0.7982012948458792,
+        "delta_video_resample_ci_high": 2.1246203448247734,
+        "parent_auc": 0.9858005213335163,
+        "model_auc": 0.9875895184524626,
+        "delta_auc": 0.0017889971189463116
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.13346367201761,
+        "model_bal_accuracy": 96.58832605085564,
+        "delta_bal_acc_pp": -2.5451376211619747,
+        "delta_video_resample_ci_low": -4.928878720599615,
+        "delta_video_resample_ci_high": -0.5753523459785161,
+        "parent_auc": 0.9993757876264618,
+        "model_auc": 0.9966787190690991,
+        "delta_auc": -0.002697068557362736
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 86.2706465165862,
+        "model_bal_accuracy": 87.30557471624756,
+        "delta_bal_acc_pp": 1.034928199661378,
+        "delta_video_resample_ci_low": -0.41458219297606275,
+        "delta_video_resample_ci_high": 2.430707073600016,
+        "parent_auc": 0.9212466294600865,
+        "model_auc": 0.9319545996112122,
+        "delta_auc": 0.010707970151125679
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 91.06475511044039,
+        "model_bal_accuracy": 89.72986692276032,
+        "delta_bal_acc_pp": -1.3348881876800611,
+        "delta_video_resample_ci_low": -3.167694944456951,
+        "delta_video_resample_ci_high": 0.5388360040455208,
+        "parent_auc": 0.9617039374399781,
+        "model_auc": 0.9578625325833448,
+        "delta_auc": -0.0038414048566333125
+      },
+      {
+        "model": "A_P2cross",
+        "parent": "A",
+        "main_added_stage": "P2",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 91.67942572461634,
+        "model_bal_accuracy": 94.10855406503586,
+        "delta_bal_acc_pp": 2.4291283404195285,
+        "delta_video_resample_ci_low": -0.951076673316651,
+        "delta_video_resample_ci_high": 5.9953005617425355,
+        "parent_auc": 0.9770513620785094,
+        "model_auc": 0.9713097860011543,
+        "delta_auc": -0.005741576077355148
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 97.39625007838465,
+        "model_bal_accuracy": 93.30269016115884,
+        "delta_bal_acc_pp": -4.093559917225809,
+        "delta_video_resample_ci_low": -7.771098392434852,
+        "delta_video_resample_ci_high": -1.7578803549389992,
+        "parent_auc": 0.995209130243933,
+        "model_auc": 0.9813808239794318,
+        "delta_auc": -0.013828306264501156
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 89.53724790780629,
+        "model_bal_accuracy": 87.10714775689394,
+        "delta_bal_acc_pp": -2.43010015091234,
+        "delta_video_resample_ci_low": -5.755854504375512,
+        "delta_video_resample_ci_high": 0.6295976138923915,
+        "parent_auc": 0.9665742900260667,
+        "model_auc": 0.9395527507202635,
+        "delta_auc": -0.0270215393058032
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 98.92323365564677,
+        "model_bal_accuracy": 88.2671628958743,
+        "delta_bal_acc_pp": -10.656070759772462,
+        "delta_video_resample_ci_low": -27.68844419078193,
+        "delta_video_resample_ci_high": -1.3513513513513513,
+        "parent_auc": 0.9994758971580671,
+        "model_auc": 0.9539555042575995,
+        "delta_auc": -0.04552039290046761
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.44698062331473,
+        "model_bal_accuracy": 97.55841224054682,
+        "delta_bal_acc_pp": -0.888568382767918,
+        "delta_video_resample_ci_low": -1.8777247463790574,
+        "delta_video_resample_ci_high": -0.19989392703159378,
+        "parent_auc": 0.9978378378378379,
+        "model_auc": 0.9967065905813005,
+        "delta_auc": -0.0011312472565373488
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 97.21278639045137,
+        "model_bal_accuracy": 95.80271642200576,
+        "delta_bal_acc_pp": -1.4100699684456042,
+        "delta_video_resample_ci_low": -4.218009083016096,
+        "delta_video_resample_ci_high": -0.32808398950131235,
+        "parent_auc": 0.9976594868980656,
+        "model_auc": 0.9940760049389491,
+        "delta_auc": -0.003583481959116508
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.39816505117363,
+        "model_bal_accuracy": 95.88844264901599,
+        "delta_bal_acc_pp": -3.5097224021576556,
+        "delta_video_resample_ci_low": -10.087081587983747,
+        "delta_video_resample_ci_high": -0.13448758702669167,
+        "parent_auc": 0.99981744732472,
+        "model_auc": 0.9906368143969284,
+        "delta_auc": -0.009180632927791588
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 93.14717501724462,
+        "model_bal_accuracy": 95.2802407976422,
+        "delta_bal_acc_pp": 2.1330657803975694,
+        "delta_video_resample_ci_low": 0.45994412258215767,
+        "delta_video_resample_ci_high": 4.860569418371327,
+        "parent_auc": 0.9833648962187245,
+        "model_auc": 0.9871574590832132,
+        "delta_auc": 0.003792562864488702
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.92138839346961,
+        "model_bal_accuracy": 95.33502538071066,
+        "delta_bal_acc_pp": 0.4136369872410506,
+        "delta_video_resample_ci_low": -0.3891432826335639,
+        "delta_video_resample_ci_high": 1.3184261974584557,
+        "parent_auc": 0.9870681849362053,
+        "model_auc": 0.9901714912882426,
+        "delta_auc": 0.0031033063520372606
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 90.99750315050585,
+        "model_bal_accuracy": 90.81612823442119,
+        "delta_bal_acc_pp": -0.1813749160846645,
+        "delta_video_resample_ci_low": -2.2951008669195487,
+        "delta_video_resample_ci_high": 2.183052832284851,
+        "parent_auc": 0.9597913010705831,
+        "model_auc": 0.9683536104208134,
+        "delta_auc": 0.00856230935023028
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 95.19458205305074,
+        "model_bal_accuracy": 94.42076879663887,
+        "delta_bal_acc_pp": -0.7738132564118705,
+        "delta_video_resample_ci_low": -4.193658678745807,
+        "delta_video_resample_ci_high": 2.3385151905814343,
+        "parent_auc": 0.990036997554399,
+        "model_auc": 0.9851307455947828,
+        "delta_auc": -0.004906251959616248
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.3455892440664,
+        "model_bal_accuracy": 96.35258608862671,
+        "delta_bal_acc_pp": 2.006996844560305,
+        "delta_video_resample_ci_low": 0.8888888888888888,
+        "delta_video_resample_ci_high": 3.564813373934347,
+        "parent_auc": 0.9858005213335163,
+        "model_auc": 0.9944381945397174,
+        "delta_auc": 0.008637673206201124
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.13346367201761,
+        "model_bal_accuracy": 99.52506860447313,
+        "delta_bal_acc_pp": 0.39160493245551375,
+        "delta_video_resample_ci_low": -0.373134328358209,
+        "delta_video_resample_ci_high": 1.5904836234581898,
+        "parent_auc": 0.9993757876264618,
+        "model_auc": 0.9994935635459974,
+        "delta_auc": 0.00011777591953554545
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 86.2706465165862,
+        "model_bal_accuracy": 87.75506364833511,
+        "delta_bal_acc_pp": 1.4844171317489163,
+        "delta_video_resample_ci_low": -0.4165133196178621,
+        "delta_video_resample_ci_high": 3.1260385794709618,
+        "parent_auc": 0.9212466294600865,
+        "model_auc": 0.9319094500533016,
+        "delta_auc": 0.010662820593215105
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 91.06475511044039,
+        "model_bal_accuracy": 92.34558924406639,
+        "delta_bal_acc_pp": 1.2808341336260076,
+        "delta_video_resample_ci_low": -0.5051543821597296,
+        "delta_video_resample_ci_high": 2.871102432109409,
+        "parent_auc": 0.9617039374399781,
+        "model_auc": 0.9717217725339553,
+        "delta_auc": 0.010017835093977245
+      },
+      {
+        "model": "B",
+        "parent": "A",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 91.67942572461634,
+        "model_bal_accuracy": 96.82417232972547,
+        "delta_bal_acc_pp": 5.1447466051091295,
+        "delta_video_resample_ci_low": 1.4707103236031256,
+        "delta_video_resample_ci_high": 8.909078207644024,
+        "parent_auc": 0.9770513620785094,
+        "model_auc": 0.9785353386646566,
+        "delta_auc": 0.0014839765861471843
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "IR_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 94.0290963817646,
+        "model_bal_accuracy": 97.53596287703016,
+        "delta_bal_acc_pp": 3.5068664952655593,
+        "delta_video_resample_ci_low": 0.839967041159346,
+        "delta_video_resample_ci_high": 6.292832638414011,
+        "parent_auc": 0.9826951777763843,
+        "model_auc": 0.9965736502163416,
+        "delta_auc": 0.013878472439957323
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "IR_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 91.32555906159968,
+        "model_bal_accuracy": 88.76169570585814,
+        "delta_bal_acc_pp": -2.5638633557415247,
+        "delta_video_resample_ci_low": -8.445751181828664,
+        "delta_video_resample_ci_high": 0.43139417696847054,
+        "parent_auc": 0.969353820825902,
+        "model_auc": 0.9578186308135547,
+        "delta_auc": -0.011535190012347374
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "IR_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.50328005935907,
+        "model_bal_accuracy": 99.5141743319161,
+        "delta_bal_acc_pp": 0.01089427255702713,
+        "delta_video_resample_ci_low": -0.5743005181976389,
+        "delta_video_resample_ci_high": 0.342645284892439,
+        "parent_auc": 0.9997997809367897,
+        "model_auc": 0.999923445652302,
+        "delta_auc": 0.00012366471551228386
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 96.2137079074434,
+        "model_bal_accuracy": 97.62826863986957,
+        "delta_bal_acc_pp": 1.4145607324261622,
+        "delta_video_resample_ci_low": 0.0,
+        "delta_video_resample_ci_high": 3.9697062279677993,
+        "parent_auc": 0.9904734432808678,
+        "model_auc": 0.9976597479149684,
+        "delta_auc": 0.0071863046341005266
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.63698724104816,
+        "model_bal_accuracy": 96.29386747153245,
+        "delta_bal_acc_pp": 1.6568802304842811,
+        "delta_video_resample_ci_low": -0.712841299013391,
+        "delta_video_resample_ci_high": 2.644930330711351,
+        "parent_auc": 0.9875895184524626,
+        "model_auc": 0.994032103169159,
+        "delta_auc": 0.006442584716696453
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 96.58832605085564,
+        "model_bal_accuracy": 99.76798143851508,
+        "delta_bal_acc_pp": 3.1796553876594413,
+        "delta_video_resample_ci_low": 0.8566041231964037,
+        "delta_video_resample_ci_high": 5.46151950652539,
+        "parent_auc": 0.9966787190690991,
+        "model_auc": 1.0,
+        "delta_auc": 0.003321280930900894
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 94.83075186555465,
+        "model_bal_accuracy": 94.2440584435944,
+        "delta_bal_acc_pp": -0.5866934219602493,
+        "delta_video_resample_ci_low": -1.7753498996171915,
+        "delta_video_resample_ci_high": 0.7260647062666022,
+        "parent_auc": 0.9851558286825108,
+        "model_auc": 0.9819778014673606,
+        "delta_auc": -0.0031780272151502587
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 93.6382219783235,
+        "model_bal_accuracy": 94.38318013444918,
+        "delta_bal_acc_pp": 0.7449581561256746,
+        "delta_video_resample_ci_low": -0.5926197458455522,
+        "delta_video_resample_ci_high": 2.4699887270683982,
+        "parent_auc": 0.9841569488269996,
+        "model_auc": 0.9835752503772809,
+        "delta_auc": -0.0005816984497186706
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 89.84830461563828,
+        "model_bal_accuracy": 86.76610880139447,
+        "delta_bal_acc_pp": -3.0821958142438266,
+        "delta_video_resample_ci_low": -12.435335543008298,
+        "delta_video_resample_ci_high": 2.8248943412160554,
+        "parent_auc": 0.9671051856737372,
+        "model_auc": 0.9383266397352398,
+        "delta_auc": -0.02877854593849738
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.717250893585,
+        "model_bal_accuracy": 98.7950084655421,
+        "delta_bal_acc_pp": 0.07775757195709332,
+        "delta_video_resample_ci_low": -1.0097000197856052,
+        "delta_video_resample_ci_high": 0.7671570110732042,
+        "parent_auc": 0.9991170753119709,
+        "model_auc": 0.9980309776133443,
+        "delta_auc": -0.0010860976986266646
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 98.08464809987653,
+        "model_bal_accuracy": 98.03059404582247,
+        "delta_bal_acc_pp": -0.0540540540540535,
+        "delta_video_resample_ci_low": -1.0316277473145639,
+        "delta_video_resample_ci_high": 1.066956417435768,
+        "parent_auc": 0.9978954589106873,
+        "model_auc": 0.9980546028261764,
+        "delta_auc": 0.00015914391548910167
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.4199535962877,
+        "model_bal_accuracy": 98.56431154086236,
+        "delta_bal_acc_pp": -0.855642055425343,
+        "delta_video_resample_ci_low": -2.0665961945031714,
+        "delta_video_resample_ci_high": 0.0,
+        "parent_auc": 0.9998233361206967,
+        "model_auc": 0.9994876747500206,
+        "delta_auc": -0.00033566137067608803
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 87.30557471624756,
+        "model_bal_accuracy": 85.74465416692796,
+        "delta_bal_acc_pp": -1.560920549319611,
+        "delta_video_resample_ci_low": -2.9421443169865724,
+        "delta_video_resample_ci_high": -0.451072232398692,
+        "parent_auc": 0.9319545996112122,
+        "model_auc": 0.9339762964820969,
+        "delta_auc": 0.002021696870884715
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 89.72986692276032,
+        "model_bal_accuracy": 92.98477157360406,
+        "delta_bal_acc_pp": 3.2549046508437374,
+        "delta_video_resample_ci_low": 1.631898467594627,
+        "delta_video_resample_ci_high": 5.034123689579962,
+        "parent_auc": 0.9578625325833448,
+        "model_auc": 0.9756235423240499,
+        "delta_auc": 0.017761009740705158
+      },
+      {
+        "model": "P2P4_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P4",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 94.10855406503586,
+        "model_bal_accuracy": 97.2882094526953,
+        "delta_bal_acc_pp": 3.1796553876594302,
+        "delta_video_resample_ci_low": 0.9799046512380478,
+        "delta_video_resample_ci_high": 5.433307817953717,
+        "parent_auc": 0.9713097860011543,
+        "model_auc": 0.9929511112158008,
+        "delta_auc": 0.021641325214646567
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 82.26149118956543,
+        "model_bal_accuracy": 94.26776196149747,
+        "delta_bal_acc_pp": 12.006270771932027,
+        "delta_video_resample_ci_low": 8.2541706109285,
+        "delta_video_resample_ci_high": 14.467298295908092,
+        "parent_auc": 0.8942421772120148,
+        "model_auc": 0.9791810371856775,
+        "delta_auc": 0.08493885997366268
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 81.76992728769379,
+        "model_bal_accuracy": 90.56180546028261,
+        "delta_bal_acc_pp": 8.791878172588829,
+        "delta_video_resample_ci_low": 5.922509980246049,
+        "delta_video_resample_ci_high": 11.705800124594541,
+        "parent_auc": 0.8775689394978735,
+        "model_auc": 0.9642721909726986,
+        "delta_auc": 0.08670325147482505
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 90.80906167924907,
+        "model_bal_accuracy": 98.1002744178925,
+        "delta_bal_acc_pp": 7.291212738643438,
+        "delta_video_resample_ci_low": 2.729668960955228,
+        "delta_video_resample_ci_high": 12.414831335377752,
+        "parent_auc": 0.9651147726335874,
+        "model_auc": 0.9984806906379922,
+        "delta_auc": 0.033365918004404804
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 87.30557471624756,
+        "model_bal_accuracy": 94.6856462030476,
+        "delta_bal_acc_pp": 7.380071486800032,
+        "delta_video_resample_ci_low": 4.780533920097616,
+        "delta_video_resample_ci_high": 10.602379625231258,
+        "parent_auc": 0.9319545996112122,
+        "model_auc": 0.9807838464915031,
+        "delta_auc": 0.04882924688029089
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 89.72986692276032,
+        "model_bal_accuracy": 94.74975991219645,
+        "delta_bal_acc_pp": 5.0198929894361255,
+        "delta_video_resample_ci_low": 2.730770149620912,
+        "delta_video_resample_ci_high": 7.442848769050411,
+        "parent_auc": 0.9578625325833448,
+        "model_auc": 0.9839621347235561,
+        "delta_auc": 0.026099602140211342
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 94.10855406503586,
+        "model_bal_accuracy": 99.3872707786166,
+        "delta_bal_acc_pp": 5.278716713580733,
+        "delta_video_resample_ci_low": 2.2782245310678264,
+        "delta_video_resample_ci_high": 8.601263191967371,
+        "parent_auc": 0.9713097860011543,
+        "model_auc": 0.9975267056897547,
+        "delta_auc": 0.026216919688600404
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 94.83075186555465,
+        "model_bal_accuracy": 94.07399510879789,
+        "delta_bal_acc_pp": -0.7567567567567601,
+        "delta_video_resample_ci_low": -2.295794309645454,
+        "delta_video_resample_ci_high": 0.7798445155726665,
+        "parent_auc": 0.9851558286825108,
+        "model_auc": 0.9822863234464162,
+        "delta_auc": -0.0028695052360946383
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 93.6382219783235,
+        "model_bal_accuracy": 94.16229935519276,
+        "delta_bal_acc_pp": 0.5240773768692586,
+        "delta_video_resample_ci_low": -0.7414188635229998,
+        "delta_video_resample_ci_high": 1.5866792830031318,
+        "parent_auc": 0.9841569488269996,
+        "model_auc": 0.9858087529153519,
+        "delta_auc": 0.0016518040883523044
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 89.84830461563828,
+        "model_bal_accuracy": 89.55474813619607,
+        "delta_bal_acc_pp": -0.2935564794422141,
+        "delta_video_resample_ci_low": -2.3882244639919974,
+        "delta_video_resample_ci_high": 1.3449063653697395,
+        "parent_auc": 0.9671051856737372,
+        "model_auc": 0.9727878737913246,
+        "delta_auc": 0.005682688117587431
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.717250893585,
+        "model_bal_accuracy": 98.21496206182981,
+        "delta_bal_acc_pp": -0.5022888317552043,
+        "delta_video_resample_ci_low": -2.090405073869698,
+        "delta_video_resample_ci_high": 0.5713371423827298,
+        "parent_auc": 0.9991170753119709,
+        "model_auc": 0.9976171066658306,
+        "delta_auc": -0.001499968646140326
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 98.08464809987653,
+        "model_bal_accuracy": 96.74043078611606,
+        "delta_bal_acc_pp": -1.344217313760454,
+        "delta_video_resample_ci_low": -6.045886460471254,
+        "delta_video_resample_ci_high": 1.5153990516974758,
+        "parent_auc": 0.9978954589106873,
+        "model_auc": 0.9960131705309371,
+        "delta_auc": -0.001882288379750241
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.4199535962877,
+        "model_bal_accuracy": 98.31050443426336,
+        "delta_bal_acc_pp": -1.109449162024334,
+        "delta_video_resample_ci_low": -2.847308776780388,
+        "delta_video_resample_ci_high": 0.0,
+        "parent_auc": 0.9998233361206967,
+        "model_auc": 0.9992992332787638,
+        "delta_auc": -0.0005241028419329385
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 96.2137079074434,
+        "model_bal_accuracy": 96.3679688969712,
+        "delta_bal_acc_pp": 0.1542609895277991,
+        "delta_video_resample_ci_low": -1.2650136717606535,
+        "delta_video_resample_ci_high": 2.012003699554967,
+        "parent_auc": 0.9904734432808678,
+        "model_auc": 0.9947877343701009,
+        "delta_auc": 0.004314291089233091
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.63698724104816,
+        "model_bal_accuracy": 95.64521882288379,
+        "delta_bal_acc_pp": 1.008231581835628,
+        "delta_video_resample_ci_low": 0.21941969564252173,
+        "delta_video_resample_ci_high": 1.6656428160714523,
+        "parent_auc": 0.9875895184524626,
+        "model_auc": 0.9881273151323913,
+        "delta_auc": 0.0005377966799287037
+      },
+      {
+        "model": "P2P5_cross",
+        "parent": "A_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 96.58832605085564,
+        "model_bal_accuracy": 99.3872707786166,
+        "delta_bal_acc_pp": 2.7989447277609547,
+        "delta_video_resample_ci_low": 0.5731853768254231,
+        "delta_video_resample_ci_high": 5.020791958437902,
+        "parent_auc": 0.9966787190690991,
+        "model_auc": 0.9993875652184154,
+        "delta_auc": 0.002708846149316324
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 97.25779143412554,
+        "model_bal_accuracy": 92.92431178278046,
+        "delta_bal_acc_pp": -4.3334796513450735,
+        "delta_video_resample_ci_low": -8.292384470503393,
+        "delta_video_resample_ci_high": -2.0448444357307674,
+        "parent_auc": 0.996463284630338,
+        "model_auc": 0.9778767166238164,
+        "delta_auc": -0.018586568006521587
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 88.49142543558787,
+        "model_bal_accuracy": 84.47962683495678,
+        "delta_bal_acc_pp": -4.0117986006311,
+        "delta_video_resample_ci_low": -6.874885010518793,
+        "delta_video_resample_ci_high": -0.5254491643103572,
+        "parent_auc": 0.9579914940321032,
+        "model_auc": 0.9169515708602003,
+        "delta_auc": -0.04103992317190286
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "IR_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.5141743319161,
+        "model_bal_accuracy": 88.37227790405974,
+        "delta_bal_acc_pp": -11.141896427856357,
+        "delta_video_resample_ci_low": -28.558312695375236,
+        "delta_video_resample_ci_high": -1.776085384924109,
+        "parent_auc": 0.9999175568563251,
+        "model_auc": 0.9361065636519957,
+        "delta_auc": -0.06381099320432937
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.7950084655421,
+        "model_bal_accuracy": 96.99416818210322,
+        "delta_bal_acc_pp": -1.800840283438876,
+        "delta_video_resample_ci_low": -4.184899922304524,
+        "delta_video_resample_ci_high": -0.16923639147988306,
+        "parent_auc": 0.9980309776133443,
+        "model_auc": 0.9946297109174139,
+        "delta_auc": -0.0034012666959303273
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 98.03059404582247,
+        "model_bal_accuracy": 96.0048017560708,
+        "delta_bal_acc_pp": -2.025792289751671,
+        "delta_video_resample_ci_low": -6.071869687104935,
+        "delta_video_resample_ci_high": -0.5281217349731753,
+        "parent_auc": 0.9980546028261764,
+        "model_auc": 0.9940128961448759,
+        "delta_auc": -0.00404170668130055
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 98.56431154086236,
+        "model_bal_accuracy": 94.43096564476427,
+        "delta_bal_acc_pp": -4.133345896098084,
+        "delta_video_resample_ci_low": -9.602594509225318,
+        "delta_video_resample_ci_high": -1.1451378248817143,
+        "parent_auc": 0.9994876747500206,
+        "model_auc": 0.98581389049195,
+        "delta_auc": -0.013673784258070643
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 94.2440584435944,
+        "model_bal_accuracy": 93.19207374427792,
+        "delta_bal_acc_pp": -1.0519846993164883,
+        "delta_video_resample_ci_low": -2.3878250984900062,
+        "delta_video_resample_ci_high": 0.07156796303881094,
+        "parent_auc": 0.9819778014673606,
+        "model_auc": 0.9808515708283689,
+        "delta_auc": -0.0011262306389916432
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.38318013444918,
+        "model_bal_accuracy": 94.48662367951708,
+        "delta_bal_acc_pp": 0.10344354506790499,
+        "delta_video_resample_ci_low": -1.789141498159003,
+        "delta_video_resample_ci_high": 0.9170132445916062,
+        "parent_auc": 0.9835752503772809,
+        "model_auc": 0.9854273562903004,
+        "delta_auc": 0.0018521059130195416
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 86.76610880139447,
+        "model_bal_accuracy": 88.0427997691592,
+        "delta_bal_acc_pp": 1.2766909677647376,
+        "delta_video_resample_ci_low": -7.133147556696611,
+        "delta_video_resample_ci_high": 11.646265550754713,
+        "parent_auc": 0.9383266397352398,
+        "model_auc": 0.9614519415360335,
+        "delta_auc": 0.02312530180079375
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 97.62826863986957,
+        "model_bal_accuracy": 98.1846115256788,
+        "delta_bal_acc_pp": 0.5563428858092356,
+        "delta_video_resample_ci_low": -0.04353439312368585,
+        "delta_video_resample_ci_high": 1.290667199910727,
+        "parent_auc": 0.9976597479149684,
+        "model_auc": 0.9983796325327647,
+        "delta_auc": 0.0007198846177963736
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 96.29386747153245,
+        "model_bal_accuracy": 97.99533543695979,
+        "delta_bal_acc_pp": 1.7014679654273501,
+        "delta_video_resample_ci_low": -0.3247525379104326,
+        "delta_video_resample_ci_high": 4.979312758428142,
+        "parent_auc": 0.994032103169159,
+        "model_auc": 0.9980765537110715,
+        "delta_auc": 0.004044450541912492
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 99.76798143851508,
+        "model_bal_accuracy": 100.0,
+        "delta_bal_acc_pp": 0.23201856148491462,
+        "delta_video_resample_ci_low": 0.0,
+        "delta_video_resample_ci_high": 0.7615184398632544,
+        "parent_auc": 1.0,
+        "model_auc": 1.0,
+        "delta_auc": 0.0
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 85.74465416692796,
+        "model_bal_accuracy": 89.38458644259109,
+        "delta_bal_acc_pp": 3.639932275663127,
+        "delta_video_resample_ci_low": 2.0615258306452926,
+        "delta_video_resample_ci_high": 6.190047821827967,
+        "parent_auc": 0.9339762964820969,
+        "model_auc": 0.9531698752116385,
+        "delta_auc": 0.019193578729541638
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 92.98477157360406,
+        "model_bal_accuracy": 93.23391411716284,
+        "delta_bal_acc_pp": 0.24914254355877796,
+        "delta_video_resample_ci_low": -1.3611959242652283,
+        "delta_video_resample_ci_high": 1.282898989108108,
+        "parent_auc": 0.9756235423240499,
+        "model_auc": 0.9805405405405405,
+        "delta_auc": 0.004916998216490609
+      },
+      {
+        "model": "K_P2cross",
+        "parent": "P2P4_cross",
+        "main_added_stage": "P3",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 97.2882094526953,
+        "model_bal_accuracy": 96.95107588302496,
+        "delta_bal_acc_pp": -0.3371335696703337,
+        "delta_video_resample_ci_low": -3.6786786786786787,
+        "delta_video_resample_ci_high": 1.5725928014369703,
+        "parent_auc": 0.9929511112158008,
+        "model_auc": 0.9868444297878856,
+        "delta_auc": -0.0061066814279152615
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 83.9529692105098,
+        "model_bal_accuracy": 91.39374176961184,
+        "delta_bal_acc_pp": 7.440772559102027,
+        "delta_video_resample_ci_low": 4.913129167985311,
+        "delta_video_resample_ci_high": 10.04479786055495,
+        "parent_auc": 0.9146823854016429,
+        "model_auc": 0.9717163102777951,
+        "delta_auc": 0.05703392487615222
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 81.21292358348195,
+        "model_bal_accuracy": 90.44903278913431,
+        "delta_bal_acc_pp": 9.236109205652355,
+        "delta_video_resample_ci_low": 4.513566644823101,
+        "delta_video_resample_ci_high": 13.267116960966755,
+        "parent_auc": 0.8855727809027302,
+        "model_auc": 0.9550830017835094,
+        "delta_auc": 0.06951022088077918
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "IR_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 95.32311823524562,
+        "model_bal_accuracy": 93.45224775342433,
+        "delta_bal_acc_pp": -1.8708704818212851,
+        "delta_video_resample_ci_low": -5.758345173713864,
+        "delta_video_resample_ci_high": 1.2059984235603667,
+        "parent_auc": 0.971003568610362,
+        "model_auc": 0.98654410119307,
+        "delta_auc": 0.015540532582708044
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 89.38458644259109,
+        "model_bal_accuracy": 91.78666833887252,
+        "delta_bal_acc_pp": 2.4020818962814383,
+        "delta_video_resample_ci_low": 0.6052959202313574,
+        "delta_video_resample_ci_high": 4.375110110545281,
+        "parent_auc": 0.9531698752116385,
+        "model_auc": 0.9668401580234527,
+        "delta_auc": 0.01367028281181415
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 93.23391411716284,
+        "model_bal_accuracy": 92.00946631911098,
+        "delta_bal_acc_pp": -1.224447798051853,
+        "delta_video_resample_ci_low": -1.9907115713212808,
+        "delta_video_resample_ci_high": 0.28895902249661226,
+        "parent_auc": 0.9805405405405405,
+        "model_auc": 0.9711126354781177,
+        "delta_auc": -0.009427905062422859
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P5",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 96.95107588302496,
+        "model_bal_accuracy": 99.40905932373067,
+        "delta_bal_acc_pp": 2.4579834407057133,
+        "delta_video_resample_ci_low": -0.07248770988954861,
+        "delta_video_resample_ci_high": 6.972889681466996,
+        "parent_auc": 0.9868444297878856,
+        "model_auc": 0.9997232265890916,
+        "delta_auc": 0.012878796801206072
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 93.19207374427792,
+        "model_bal_accuracy": 93.4623440145482,
+        "delta_bal_acc_pp": 0.2702702702702786,
+        "delta_video_resample_ci_low": -1.2787904561727976,
+        "delta_video_resample_ci_high": 1.5908711255500063,
+        "parent_auc": 0.9808515708283689,
+        "model_auc": 0.9808791622248699,
+        "delta_auc": 2.7591396500992182e-05
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 94.48662367951708,
+        "model_bal_accuracy": 93.90849224859377,
+        "delta_bal_acc_pp": -0.5781314309233121,
+        "delta_video_resample_ci_low": -3.1495980398924495,
+        "delta_video_resample_ci_high": 3.4897360703812317,
+        "parent_auc": 0.9854273562903004,
+        "model_auc": 0.9839813417478392,
+        "delta_auc": -0.0014460145424611826
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P2",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 88.0427997691592,
+        "model_bal_accuracy": 88.64846243537046,
+        "delta_bal_acc_pp": 0.6056626662112596,
+        "delta_video_resample_ci_low": -3.7445428022589144,
+        "delta_video_resample_ci_high": 4.908379253039447,
+        "parent_auc": 0.9614519415360335,
+        "model_auc": 0.9675762893518791,
+        "delta_auc": 0.006124347815845588
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 96.99416818210322,
+        "model_bal_accuracy": 96.49978052298238,
+        "delta_bal_acc_pp": -0.4943876591208429,
+        "delta_video_resample_ci_low": -1.4297461560593376,
+        "delta_video_resample_ci_high": 0.8065951983807186,
+        "parent_auc": 0.9946297109174139,
+        "model_auc": 0.9952317050228883,
+        "delta_auc": 0.0006019941054743461
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 96.0048017560708,
+        "model_bal_accuracy": 97.1610646179174,
+        "delta_bal_acc_pp": 1.156262861846602,
+        "delta_video_resample_ci_low": 0.1582060622055792,
+        "delta_video_resample_ci_high": 3.2228038817084226,
+        "parent_auc": 0.9940128961448759,
+        "model_auc": 0.9967896830840993,
+        "delta_auc": 0.0027767869392234523
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P3",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 94.43096564476427,
+        "model_bal_accuracy": 94.4418599173213,
+        "delta_bal_acc_pp": 0.01089427255702713,
+        "delta_video_resample_ci_low": -1.1764705882352942,
+        "delta_video_resample_ci_high": 0.8720572868645892,
+        "parent_auc": 0.98581389049195,
+        "model_auc": 0.9882400744343811,
+        "delta_auc": 0.002426183942431104
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "fire_background",
+        "test_n": 1356,
+        "parent_bal_accuracy": 98.1846115256788,
+        "model_bal_accuracy": 97.84448485608578,
+        "delta_bal_acc_pp": -0.3401266695930216,
+        "delta_video_resample_ci_low": -1.154138089905988,
+        "delta_video_resample_ci_high": 0.2576231797140013,
+        "parent_auc": 0.9983796325327647,
+        "model_auc": 0.9970978867498589,
+        "delta_auc": -0.001281745782905852
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "person_background",
+        "test_n": 1319,
+        "parent_bal_accuracy": 97.99533543695979,
+        "model_bal_accuracy": 96.16696391823297,
+        "delta_bal_acc_pp": -1.8283715187268346,
+        "delta_video_resample_ci_low": -4.133158508158508,
+        "delta_video_resample_ci_high": -0.4626697061000463,
+        "parent_auc": 0.9980765537110715,
+        "model_auc": 0.995231170256551,
+        "delta_auc": -0.002845383454520567
+      },
+      {
+        "model": "J_P2cross",
+        "parent": "K_P2cross",
+        "main_added_stage": "P5",
+        "layer": "FUSED_P4",
+        "task": "fire_person",
+        "test_n": 825,
+        "parent_bal_accuracy": 100.0,
+        "model_bal_accuracy": 99.88399071925754,
+        "delta_bal_acc_pp": -0.11600928074245731,
+        "delta_video_resample_ci_low": -0.3807592199316274,
+        "delta_video_resample_ci_high": 0.0,
+        "parent_auc": 1.0,
+        "model_auc": 1.0,
+        "delta_auc": 0.0
+      }
+    ],
+    "focus": [
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 27
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 24
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "A",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 22
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 16
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 27
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 30
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 21
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 31
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 24
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 30
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 31
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 31
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "B",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 23
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 23
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 31
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 26
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 30
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 26
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 32
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 33
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 32
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 19
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 31
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 30
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 33
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 32
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 26
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 27
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P2",
+        "positive_regions": 33,
+        "recognized": 25
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P2",
+        "positive_regions": 33,
+        "recognized": 18
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P3",
+        "positive_regions": 33,
+        "recognized": 33
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P3",
+        "positive_regions": 33,
+        "recognized": 29
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P4",
+        "positive_regions": 33,
+        "recognized": 24
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P4",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "IR_P5",
+        "positive_regions": 33,
+        "recognized": 26
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "low_score_person_33",
+        "layer": "FUSED_P5",
+        "positive_regions": 33,
+        "recognized": 28
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 66
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 66
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 58
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 51
+      },
+      {
+        "model": "A",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 51
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 60
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 59
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 50
+      },
+      {
+        "model": "A_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 50
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 63
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 63
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 62
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 51
+      },
+      {
+        "model": "B",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 47
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 63
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 66
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 63
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 68
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 45
+      },
+      {
+        "model": "P2P4_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 44
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 59
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 59
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 60
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "P2P5_cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 62
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 62
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 66
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 43
+      },
+      {
+        "model": "K_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 42
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P2",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P2",
+        "positive_regions": 69,
+        "recognized": 62
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P3",
+        "positive_regions": 69,
+        "recognized": 61
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P3",
+        "positive_regions": 69,
+        "recognized": 64
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P4",
+        "positive_regions": 69,
+        "recognized": 65
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P4",
+        "positive_regions": 69,
+        "recognized": 60
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "IR_P5",
+        "positive_regions": 69,
+        "recognized": 60
+      },
+      {
+        "model": "J_P2cross",
+        "cohort": "lost_fire_69",
+        "layer": "FUSED_P5",
+        "positive_regions": 69,
+        "recognized": 60
+      }
+    ],
+    "interpretation": "Paired descriptive video-resampling intervals for the same held-out ROI samples and checkpoints, 2000 resamples; no training-seed replication."
+  },
+  "fixed_weight_branch_summaries": [
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 18,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "scores": 2
+      },
+      "score_delta_median": -0.03159494698047638,
+      "iou_delta_median": 0.0013830065727233887
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 34,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "boxes": 1
+      },
+      "score_delta_median": -0.030126571655273438,
+      "iou_delta_median": -0.004249453544616699
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 1,
+      "rescue_by_restoring": {
+        "scores": 1
+      },
+      "score_delta_median": -0.04278576374053955,
+      "iou_delta_median": 0.011439085006713867
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 6,
+        "boxes": 2,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.10336115956306458,
+      "iou_delta_median": -0.007628947496414185
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 26,
+      "native_hits": 26,
+      "coarse_hits": 13,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "scores": 10,
+        "either": 1,
+        "boxes": 1,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.14357036352157593,
+      "iou_delta_median": -0.008478790521621704
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.0030652284622192383,
+      "iou_delta_median": -0.005768090486526489
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "both_needed": 7,
+        "scores": 4,
+        "boxes": 2
+      },
+      "score_delta_median": -0.153667151927948,
+      "iou_delta_median": -0.024830400943756104
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 28,
+      "rescue_by_restoring": {
+        "scores": 16,
+        "boxes": 5,
+        "both_needed": 7
+      },
+      "score_delta_median": -0.3817708492279053,
+      "iou_delta_median": -0.030749082565307617
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 3,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 8,
+        "boxes": 1
+      },
+      "score_delta_median": -0.438794270157814,
+      "iou_delta_median": -0.015752851963043213
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 5,
+      "lost_after_coarsening": 15,
+      "rescue_by_restoring": {
+        "scores": 10,
+        "both_needed": 4,
+        "boxes": 1
+      },
+      "score_delta_median": -0.3717581182718277,
+      "iou_delta_median": -0.08421182632446289
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 26,
+      "native_hits": 26,
+      "coarse_hits": 6,
+      "lost_after_coarsening": 20,
+      "rescue_by_restoring": {
+        "both_needed": 7,
+        "scores": 13
+      },
+      "score_delta_median": -0.3692419230937958,
+      "iou_delta_median": -0.09704312682151794
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P2+P3+P4",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 6,
+      "lost_after_coarsening": 6,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.30190059542655945,
+      "iou_delta_median": -0.040541231632232666
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 16,
+      "lost_after_coarsening": 4,
+      "rescue_by_restoring": {
+        "both_needed": 2,
+        "scores": 1,
+        "boxes": 1
+      },
+      "score_delta_median": -0.02516809105873108,
+      "iou_delta_median": -0.006524026393890381
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 26,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "boxes": 4,
+        "scores": 6,
+        "either": 1,
+        "both_needed": 2
+      },
+      "score_delta_median": -0.06669187545776367,
+      "iou_delta_median": -0.0017664134502410889
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.03965607285499573,
+      "iou_delta_median": 0.009728789329528809
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "scores": 9,
+        "boxes": 1,
+        "either": 2,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.22992908209562302,
+      "iou_delta_median": -0.034291088581085205
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 26,
+      "native_hits": 26,
+      "coarse_hits": 14,
+      "lost_after_coarsening": 12,
+      "rescue_by_restoring": {
+        "scores": 10,
+        "either": 1,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.17315014451742172,
+      "iou_delta_median": -0.02077457308769226
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P3",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 9,
+      "lost_after_coarsening": 3,
+      "rescue_by_restoring": {
+        "scores": 3
+      },
+      "score_delta_median": -0.08773910999298096,
+      "iou_delta_median": -0.009754389524459839
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 10,
+      "lost_after_coarsening": 10,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "boxes": 5
+      },
+      "score_delta_median": -0.03514188528060913,
+      "iou_delta_median": -0.019426152110099792
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 26,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "boxes": 5,
+        "scores": 8
+      },
+      "score_delta_median": -0.09471321105957031,
+      "iou_delta_median": -0.009042203426361084
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 10,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "either": 1,
+        "scores": 1
+      },
+      "score_delta_median": -0.0627627968788147,
+      "iou_delta_median": 0.0041686296463012695
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 13,
+      "lost_after_coarsening": 7,
+      "rescue_by_restoring": {
+        "scores": 6,
+        "boxes": 1
+      },
+      "score_delta_median": -0.04570196568965912,
+      "iou_delta_median": -0.003045111894607544
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 26,
+      "native_hits": 26,
+      "coarse_hits": 16,
+      "lost_after_coarsening": 10,
+      "rescue_by_restoring": {
+        "scores": 9,
+        "boxes": 1
+      },
+      "score_delta_median": -0.0503586083650589,
+      "iou_delta_median": -0.010304182767868042
+    },
+    {
+      "layout": "K_P2cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 10,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "scores": 2
+      },
+      "score_delta_median": -0.05726344883441925,
+      "iou_delta_median": -0.012207001447677612
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 9,
+      "lost_after_coarsening": 11,
+      "rescue_by_restoring": {
+        "scores": 10,
+        "either": 1
+      },
+      "score_delta_median": -0.13977760076522827,
+      "iou_delta_median": -0.0005236566066741943
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 26,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "boxes": 2,
+        "scores": 11
+      },
+      "score_delta_median": -0.07919302582740784,
+      "iou_delta_median": -0.0036789774894714355
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.0820753276348114,
+      "iou_delta_median": -0.001169741153717041
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 3,
+      "native_hits": 3,
+      "coarse_hits": 1,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "scores": 2
+      },
+      "score_delta_median": -0.4754241704940796,
+      "iou_delta_median": 0.0013930201530456543
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 23,
+      "native_hits": 23,
+      "coarse_hits": 9,
+      "lost_after_coarsening": 14,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "both_needed": 5,
+        "either": 1,
+        "boxes": 3
+      },
+      "score_delta_median": -0.27165234088897705,
+      "iou_delta_median": -0.02953052520751953
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.10299518704414368,
+      "iou_delta_median": -0.01595252752304077
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 5,
+      "lost_after_coarsening": 15,
+      "rescue_by_restoring": {
+        "scores": 12,
+        "boxes": 1,
+        "either": 2
+      },
+      "score_delta_median": -0.17453746497631073,
+      "iou_delta_median": -0.0022600293159484863
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 22,
+      "lost_after_coarsening": 17,
+      "rescue_by_restoring": {
+        "boxes": 3,
+        "scores": 14
+      },
+      "score_delta_median": -0.11693483591079712,
+      "iou_delta_median": -0.008238732814788818
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 1,
+      "rescue_by_restoring": {
+        "scores": 1
+      },
+      "score_delta_median": -0.104374960064888,
+      "iou_delta_median": -0.007540702819824219
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 3,
+      "native_hits": 3,
+      "coarse_hits": 1,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "scores": 2
+      },
+      "score_delta_median": -0.4943607449531555,
+      "iou_delta_median": 0.04296743869781494
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 23,
+      "native_hits": 23,
+      "coarse_hits": 4,
+      "lost_after_coarsening": 19,
+      "rescue_by_restoring": {
+        "scores": 9,
+        "either": 2,
+        "both_needed": 8
+      },
+      "score_delta_median": -0.3391435146331787,
+      "iou_delta_median": -0.0455012321472168
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P2+P4",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.27377478778362274,
+      "iou_delta_median": -0.03448072075843811
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 15,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "boxes": 1
+      },
+      "score_delta_median": -0.0343974232673645,
+      "iou_delta_median": -0.0028960108757019043
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 33,
+      "lost_after_coarsening": 6,
+      "rescue_by_restoring": {
+        "boxes": 3,
+        "scores": 3
+      },
+      "score_delta_median": -0.043887943029403687,
+      "iou_delta_median": -0.0011944770812988281
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.02091813087463379,
+      "iou_delta_median": -0.01083362102508545
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 3,
+      "native_hits": 3,
+      "coarse_hits": 2,
+      "lost_after_coarsening": 1,
+      "rescue_by_restoring": {
+        "scores": 1
+      },
+      "score_delta_median": -0.005151331424713135,
+      "iou_delta_median": 0.004539966583251953
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 23,
+      "native_hits": 23,
+      "coarse_hits": 14,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 7,
+        "both_needed": 2
+      },
+      "score_delta_median": -0.06864702701568604,
+      "iou_delta_median": -0.0038274526596069336
+    },
+    {
+      "layout": "P2P4_cross",
+      "coarsened": "P4",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.12215667963027954,
+      "iou_delta_median": -0.008711904287338257
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 6,
+        "boxes": 3
+      },
+      "score_delta_median": -0.083794966340065,
+      "iou_delta_median": -0.0003269612789154053
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 33,
+      "lost_after_coarsening": 6,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "boxes": 1
+      },
+      "score_delta_median": -0.03601771593093872,
+      "iou_delta_median": -0.006693065166473389
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.016033440828323364,
+      "iou_delta_median": -0.0009486079216003418
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 16,
+      "native_hits": 16,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 9
+      },
+      "score_delta_median": -0.1986624374985695,
+      "iou_delta_median": 0.00020703673362731934
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 33,
+      "native_hits": 33,
+      "coarse_hits": 15,
+      "lost_after_coarsening": 18,
+      "rescue_by_restoring": {
+        "scores": 12,
+        "either": 2,
+        "boxes": 3,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.18543177843093872,
+      "iou_delta_median": -0.03436151146888733
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 9,
+      "lost_after_coarsening": 3,
+      "rescue_by_restoring": {
+        "boxes": 2,
+        "scores": 1
+      },
+      "score_delta_median": -0.028233379125595093,
+      "iou_delta_median": -0.06394663453102112
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "boxes": 2,
+        "both_needed": 2
+      },
+      "score_delta_median": -0.07547768950462341,
+      "iou_delta_median": 0.013728678226470947
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 31,
+      "lost_after_coarsening": 8,
+      "rescue_by_restoring": {
+        "scores": 7,
+        "boxes": 1
+      },
+      "score_delta_median": -0.05266880989074707,
+      "iou_delta_median": -0.0004909634590148926
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.033151984214782715,
+      "iou_delta_median": -0.002232491970062256
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 16,
+      "native_hits": 16,
+      "coarse_hits": 7,
+      "lost_after_coarsening": 9,
+      "rescue_by_restoring": {
+        "scores": 9
+      },
+      "score_delta_median": -0.18555964529514313,
+      "iou_delta_median": 0.0033232271671295166
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 33,
+      "native_hits": 33,
+      "coarse_hits": 15,
+      "lost_after_coarsening": 18,
+      "rescue_by_restoring": {
+        "scores": 11,
+        "either": 4,
+        "boxes": 2,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.1765456199645996,
+      "iou_delta_median": -0.028571128845214844
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P2+P5",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 10,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "boxes": 2
+      },
+      "score_delta_median": -0.029815465211868286,
+      "iou_delta_median": -0.07044312357902527
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 16,
+      "lost_after_coarsening": 4,
+      "rescue_by_restoring": {
+        "scores": 3,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.00310690701007843,
+      "iou_delta_median": 0.002415388822555542
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 35,
+      "lost_after_coarsening": 4,
+      "rescue_by_restoring": {
+        "scores": 4
+      },
+      "score_delta_median": -0.004675626754760742,
+      "iou_delta_median": 0.0014603734016418457
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.006507992744445801,
+      "iou_delta_median": 0.00023052096366882324
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 16,
+      "native_hits": 16,
+      "coarse_hits": 16,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": 0.02955615520477295,
+      "iou_delta_median": -0.0015858113765716553
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 33,
+      "native_hits": 33,
+      "coarse_hits": 33,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": 0.0073271989822387695,
+      "iou_delta_median": 0.0045773983001708984
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.0008649230003356934,
+      "iou_delta_median": -0.003816276788711548
+    }
+  ],
+  "P5_spatial_controls": [
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 16,
+      "lost_after_coarsening": 4,
+      "rescue_by_restoring": {
+        "scores": 3,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.004693269729614258,
+      "iou_delta_median": 0.005893200635910034
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 33,
+      "lost_after_coarsening": 6,
+      "rescue_by_restoring": {
+        "scores": 5,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.018313050270080566,
+      "iou_delta_median": 0.0033400654792785645
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.013842165470123291,
+      "iou_delta_median": 0.0038698315620422363
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 16,
+      "native_hits": 16,
+      "coarse_hits": 14,
+      "lost_after_coarsening": 2,
+      "rescue_by_restoring": {
+        "scores": 1,
+        "boxes": 1
+      },
+      "score_delta_median": 0.027796998620033264,
+      "iou_delta_median": -0.0033169984817504883
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 33,
+      "native_hits": 33,
+      "coarse_hits": 29,
+      "lost_after_coarsening": 4,
+      "rescue_by_restoring": {
+        "boxes": 3,
+        "scores": 1
+      },
+      "score_delta_median": 0.0030823945999145508,
+      "iou_delta_median": 0.00046068429946899414
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_mean",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 12,
+      "lost_after_coarsening": 0,
+      "rescue_by_restoring": {},
+      "score_delta_median": -0.004244104027748108,
+      "iou_delta_median": -0.008540630340576172
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "fire",
+      "cohort": "extra_vs_parent",
+      "cases": 20,
+      "native_hits": 20,
+      "coarse_hits": 15,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.027619779109954834,
+      "iou_delta_median": -0.0022959113121032715
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "fire",
+      "cohort": "resolution_loss_recovered",
+      "cases": 39,
+      "native_hits": 39,
+      "coarse_hits": 26,
+      "lost_after_coarsening": 13,
+      "rescue_by_restoring": {
+        "scores": 13
+      },
+      "score_delta_median": -0.04819399118423462,
+      "iou_delta_median": -0.006567180156707764
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "fire",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 1,
+      "rescue_by_restoring": {
+        "scores": 1
+      },
+      "score_delta_median": -0.0132712721824646,
+      "iou_delta_median": 0.009127229452133179
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "person",
+      "cohort": "extra_vs_parent",
+      "cases": 16,
+      "native_hits": 16,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 5,
+      "rescue_by_restoring": {
+        "scores": 4,
+        "boxes": 1
+      },
+      "score_delta_median": -0.05102655291557312,
+      "iou_delta_median": -0.01137000322341919
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "person",
+      "cohort": "resolution_loss_recovered",
+      "cases": 33,
+      "native_hits": 33,
+      "coarse_hits": 30,
+      "lost_after_coarsening": 3,
+      "rescue_by_restoring": {
+        "scores": 2,
+        "both_needed": 1
+      },
+      "score_delta_median": -0.021263837814331055,
+      "iou_delta_median": 0.0027240514755249023
+    },
+    {
+      "layout": "P2P5_cross",
+      "coarsened": "P5_shift",
+      "label": "person",
+      "cohort": "stable",
+      "cases": 12,
+      "native_hits": 12,
+      "coarse_hits": 11,
+      "lost_after_coarsening": 1,
+      "rescue_by_restoring": {
+        "either": 1
+      },
+      "score_delta_median": -0.0030809342861175537,
+      "iou_delta_median": -0.026389241218566895
+    }
+  ],
+  "source_runs": {
+    "semantics": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_semantic_arnzbpd2",
+    "P2P4_and_P234": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_branch_what_3if9i_ng",
+    "P2P5_even_grid": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_branch_what_389aep3x",
+    "P5_context": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_branch_what_mltf9urm"
+  },
+  "notes": [
+    "Original P2P5 output used floor pooling at an odd P5 edge. Superseded with replicate-pad then crop replay.",
+    "Foreground/background probes use 3x3 averaged samples within matched RGB-coordinate ROIs. Nearby background is annotation-disjoint, not separately manually annotated.",
+    "Replaying native outputs matched all archived selected detections at the original layout-specific threshold.",
+    "Linear readout comparability and dependence under spatial perturbations do not identify the same causal mechanism. Comparisons use archived independent checkpoints."
+  ],
+  "code_sha256": {
+    "probe_cross_layout_semantics.py": "c7f848f4b8276136e6f8453d0e2f3fb402fd133d8c0b719228d6560193b6724b",
+    "compare_semantic_probes.py": "64bb5d27e482f65d6e44f59ea2492f5ee1b3631414a09495a7cc576eb78f5fe5",
+    "check_cross_branch_recovery.py": "cf978ca5cb59b2d030f74c82a9f7fc9d25a7d16a66e08a520a3e2d3f5ba06e63"
+  }
+}

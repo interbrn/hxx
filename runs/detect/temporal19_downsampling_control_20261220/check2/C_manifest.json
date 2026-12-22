@@ -1,0 +1,28 @@
+{
+  "weights": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/temporal_feature_up/weights/best.pt",
+  "sha256": "7285234e15ab4e0d2a6f059c27a06204e0fa36812794507e72d519862cb0773e",
+  "native_route": "L_feature",
+  "max_low_canvas_error": 0.6872549653053284,
+  "max_rgb_error": 0.0,
+  "max_native_replay_error": 0.0,
+  "selected": {
+    "train": 24,
+    "val": 24,
+    "test": 24
+  },
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "regions": {
+    "train": {
+      "n": 92,
+      "signature": "a5acc2cd67816d83231d2d0ea59b9b3a132fbfe3543f7e62d43ad732ab02433c"
+    },
+    "val": {
+      "n": 90,
+      "signature": "6ccc62a68c88f27a2e3be99c50e5d3cfea71c3af23181deb5155546edbe1888f"
+    },
+    "test": {
+      "n": 86,
+      "signature": "820fd15a2ca7f4418ce884511b91ab7d437f2c1f532c3466d477f4a06f0af9cf"
+    }
+  }
+}

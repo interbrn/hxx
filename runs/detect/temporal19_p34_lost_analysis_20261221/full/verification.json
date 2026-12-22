@@ -1,0 +1,74 @@
+{
+  "layout": {
+    "P2": "P2",
+    "P3": "P2",
+    "P4": "P3",
+    "P5": "P5"
+  },
+  "physical_gpu": 3,
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "weight_sha256": "b7fbade1081f2ae6224031b2fbb0e02fdee4496500a1df2b9317753f29e87705",
+  "parameter_hash": "c95f321997717332a5869f1a9a78d091578166bf6d3decd9ad1f5f5ccf0ddde7",
+  "test_sha256": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e",
+  "frames": 1713,
+  "targets": 2749,
+  "baseline_hit_exact": true,
+  "baseline_max_score_error": 1.1102230246251565e-16,
+  "baseline_max_iou_error": 1.1102230246251565e-16,
+  "max_fixed_errors": {
+    "P3_coarse/RGB_p2": 0.0,
+    "P3_coarse/RGB_p3": 0.0,
+    "P3_coarse/RGB_p4": 0.0,
+    "P3_coarse/RGB_p5": 0.0,
+    "P3_coarse/OriginalIR_p2": 0.0,
+    "P3_coarse/OriginalIR_p3": 0.0,
+    "P3_coarse/OriginalIR_p4": 0.0,
+    "P3_coarse/OriginalIR_p5": 0.0,
+    "P3_coarse/Fused_P2": 0.0,
+    "P3_coarse/Fused_P4": 0.0,
+    "P3_coarse/Fused_P5": 0.0,
+    "P3_coarse/UsedIR_P2": 0.0,
+    "P3_coarse/UsedIR_P4": 0.0,
+    "P3_coarse/UsedIR_P5": 0.0,
+    "P4_coarse/RGB_p2": 0.0,
+    "P4_coarse/RGB_p3": 0.0,
+    "P4_coarse/RGB_p4": 0.0,
+    "P4_coarse/RGB_p5": 0.0,
+    "P4_coarse/OriginalIR_p2": 0.0,
+    "P4_coarse/OriginalIR_p3": 0.0,
+    "P4_coarse/OriginalIR_p4": 0.0,
+    "P4_coarse/OriginalIR_p5": 0.0,
+    "P4_coarse/Fused_P2": 0.0,
+    "P4_coarse/Fused_P3": 0.0,
+    "P4_coarse/Fused_P5": 0.0,
+    "P4_coarse/UsedIR_P2": 0.0,
+    "P4_coarse/UsedIR_P3": 0.0,
+    "P4_coarse/UsedIR_P5": 0.0,
+    "P34_coarse/RGB_p2": 0.0,
+    "P34_coarse/RGB_p3": 0.0,
+    "P34_coarse/RGB_p4": 0.0,
+    "P34_coarse/RGB_p5": 0.0,
+    "P34_coarse/OriginalIR_p2": 0.0,
+    "P34_coarse/OriginalIR_p3": 0.0,
+    "P34_coarse/OriginalIR_p4": 0.0,
+    "P34_coarse/OriginalIR_p5": 0.0,
+    "P34_coarse/Fused_P2": 0.0,
+    "P34_coarse/Fused_P5": 0.0,
+    "P34_coarse/UsedIR_P2": 0.0,
+    "P34_coarse/UsedIR_P5": 0.0
+  },
+  "conditions": {
+    "baseline": [],
+    "P3_coarse": [
+      "p3"
+    ],
+    "P4_coarse": [
+      "p4"
+    ],
+    "P34_coarse": [
+      "p3",
+      "p4"
+    ]
+  },
+  "check": false
+}

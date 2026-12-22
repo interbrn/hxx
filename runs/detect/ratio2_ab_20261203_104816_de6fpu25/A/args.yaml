@@ -1,0 +1,137 @@
+task: detect
+mode: train
+model: /mnt/data/home_data/huangxinxin/undergraduate-github/configs/yolov8n_dual_concat_ratio2.yaml
+data:
+  name: RGBT-3M
+  protocol: rgbt3m_a
+  path: /mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M
+  train: /mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_104816_de6fpu25/A_train.txt
+  val: /mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_104816_de6fpu25/A_val.txt
+  nc: 2
+  names:
+    0: fire
+    1: person
+  input_channels: 6
+  input_mode: dual_input
+  rgb_dir: RGB
+  thermal_dir: IR
+  label_dir: labels_fire_person
+  image_ext: .jpg
+  img_size: &id001
+  - 480
+  - 640
+  format: yolo
+  resolution_ratio: 2
+  rgb_size:
+  - 480
+  - 640
+  ir_size:
+  - 240
+  - 320
+  ir_interpolation: area
+  ir_antialias: true
+  cache_dir: /mnt/data/home_data/huangxinxin/undergraduate-github/.dataset_cache
+epochs: 40
+time: null
+patience: 0
+batch: 16
+imgsz: *id001
+save: true
+save_best: true
+save_period: 10
+cache: false
+device: ''
+workers: 4
+project: /mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_104816_de6fpu25
+name: A
+exist_ok: false
+pretrained: /mnt/data/home_data/huangxinxin/undergraduate/.protocol_a_launch_RDJNiW/yolov8n.pt
+optimizer: AdamW
+verbose: true
+seed: 0
+deterministic: false
+single_cls: false
+rect: false
+cos_lr: true
+close_mosaic: 10
+resume: false
+amp: true
+fraction: 1.0
+profile: false
+freeze: null
+multi_scale: false
+overlap_mask: true
+mask_ratio: 4
+dropout: 0.0
+val: true
+val_period: 1
+split: val
+save_json: false
+save_hybrid: false
+conf: null
+iou: 0.7
+max_det: 300
+half: false
+dnn: false
+plots: true
+source: null
+vid_stride: 1
+stream_buffer: false
+visualize: false
+augment: false
+agnostic_nms: false
+classes: null
+retina_masks: false
+embed: null
+show: false
+save_frames: false
+save_txt: false
+save_conf: false
+save_crop: false
+show_labels: true
+show_conf: true
+show_boxes: true
+line_width: null
+format: torchscript
+keras: false
+optimize: false
+int8: false
+dynamic: false
+simplify: true
+opset: null
+workspace: null
+nms: false
+lr0: 0.001
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.0
+box: 7.5
+cls: 0.5
+dfl: 1.5
+pose: 12.0
+kobj: 1.0
+nbs: 64
+hsv_h: 0.005
+hsv_s: 0.2
+hsv_v: 0.2
+degrees: 8.0
+translate: 0.05
+scale: 0.15
+shear: 2.0
+perspective: 0.0003
+flipud: 0.1
+fliplr: 0.5
+bgr: 0.0
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0
+copy_paste_mode: flip
+auto_augment: randaugment
+erasing: 0.4
+crop_fraction: 1.0
+cfg: null
+tracker: botsort.yaml
+save_dir: /mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_104816_de6fpu25/A

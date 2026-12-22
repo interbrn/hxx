@@ -1,0 +1,9 @@
+{
+  "epochs": 100,
+  "best_shared_epoch": 51,
+  "base_state_verified": true,
+  "VAL": 2799,
+  "TEST": 1713,
+  "weights": 100,
+  "gpu": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8"
+}

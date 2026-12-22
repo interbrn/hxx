@@ -1,0 +1,303 @@
+{
+  "group": "B_mul_coarse_moments",
+  "split": "val",
+  "images": 1200,
+  "summary": {
+    "moments": {
+      "same_grid_fire_score": {
+        "paired_targets": 894,
+        "median_change": -0.021151721477508545
+      },
+      "same_grid_iou": {
+        "paired_targets": 894,
+        "median_change": -0.02166491001844406
+      },
+      "raw_max_iou": {
+        "paired_targets": 894,
+        "median_change": -0.015426784753799438
+      },
+      "qualified_fire_score": {
+        "paired_targets": 675,
+        "median_change": -0.029177308082580566
+      },
+      "targets": 894,
+      "lost": 20,
+      "gained": 7,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 15,
+      "lost_after_candidates": 5,
+      "native_fp_candidates": 267,
+      "treated_fp_candidates": 223
+    }
+  },
+  "by_video": {
+    "moments/video9": {
+      "same_grid_fire_score": {
+        "paired_targets": 74,
+        "median_change": -0.07281723618507385
+      },
+      "same_grid_iou": {
+        "paired_targets": 74,
+        "median_change": -0.04322120547294617
+      },
+      "raw_max_iou": {
+        "paired_targets": 74,
+        "median_change": -0.05142971873283386
+      },
+      "qualified_fire_score": {
+        "paired_targets": 74,
+        "median_change": -0.04747819900512695
+      },
+      "targets": 74,
+      "lost": 0,
+      "gained": 1,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 0,
+      "lost_after_candidates": 0
+    },
+    "moments/video1": {
+      "same_grid_fire_score": {
+        "paired_targets": 166,
+        "median_change": -0.1128511130809784
+      },
+      "same_grid_iou": {
+        "paired_targets": 166,
+        "median_change": -0.08496388792991638
+      },
+      "raw_max_iou": {
+        "paired_targets": 166,
+        "median_change": -0.06375935673713684
+      },
+      "qualified_fire_score": {
+        "paired_targets": 166,
+        "median_change": -0.08445823192596436
+      },
+      "targets": 166,
+      "lost": 2,
+      "gained": 0,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 0,
+      "lost_after_candidates": 2
+    },
+    "moments/video10": {
+      "same_grid_fire_score": {
+        "paired_targets": 6,
+        "median_change": -0.04771411418914795
+      },
+      "same_grid_iou": {
+        "paired_targets": 6,
+        "median_change": -0.11074060201644897
+      },
+      "raw_max_iou": {
+        "paired_targets": 6,
+        "median_change": -0.07487106323242188
+      },
+      "qualified_fire_score": {
+        "paired_targets": 6,
+        "median_change": -0.026000499725341797
+      },
+      "targets": 6,
+      "lost": 0,
+      "gained": 0,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 0,
+      "lost_after_candidates": 0
+    },
+    "moments/video2": {
+      "same_grid_fire_score": {
+        "paired_targets": 92,
+        "median_change": -0.05619359016418457
+      },
+      "same_grid_iou": {
+        "paired_targets": 92,
+        "median_change": -0.08535820245742798
+      },
+      "raw_max_iou": {
+        "paired_targets": 92,
+        "median_change": -0.04176124930381775
+      },
+      "qualified_fire_score": {
+        "paired_targets": 92,
+        "median_change": -0.029856562614440918
+      },
+      "targets": 92,
+      "lost": 2,
+      "gained": 0,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 2,
+      "lost_after_candidates": 0
+    },
+    "moments/video3": {
+      "same_grid_fire_score": {
+        "paired_targets": 265,
+        "median_change": -0.014661788940429688
+      },
+      "same_grid_iou": {
+        "paired_targets": 265,
+        "median_change": 0.004079073667526245
+      },
+      "raw_max_iou": {
+        "paired_targets": 265,
+        "median_change": 0.010421514511108398
+      },
+      "qualified_fire_score": {
+        "paired_targets": 232,
+        "median_change": -0.015685364603996277
+      },
+      "targets": 265,
+      "lost": 12,
+      "gained": 3,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 9,
+      "lost_after_candidates": 3
+    },
+    "moments/video4": {
+      "same_grid_fire_score": {
+        "paired_targets": 138,
+        "median_change": 0.002097620366839692
+      },
+      "same_grid_iou": {
+        "paired_targets": 138,
+        "median_change": -0.002031952142715454
+      },
+      "raw_max_iou": {
+        "paired_targets": 138,
+        "median_change": 0.0010865479707717896
+      },
+      "qualified_fire_score": {
+        "paired_targets": 34,
+        "median_change": 0.00285919476300478
+      },
+      "targets": 138,
+      "lost": 1,
+      "gained": 2,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 1,
+      "lost_after_candidates": 0
+    },
+    "moments/video5": {
+      "same_grid_fire_score": {
+        "paired_targets": 146,
+        "median_change": 9.373993679774714e-12
+      },
+      "same_grid_iou": {
+        "paired_targets": 146,
+        "median_change": -0.07509545236825943
+      },
+      "raw_max_iou": {
+        "paired_targets": 146,
+        "median_change": -0.056491419672966
+      },
+      "qualified_fire_score": {
+        "paired_targets": 64,
+        "median_change": -3.960676515646355e-06
+      },
+      "targets": 146,
+      "lost": 3,
+      "gained": 0,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 3,
+      "lost_after_candidates": 0
+    },
+    "moments/video8": {
+      "same_grid_fire_score": {
+        "paired_targets": 7,
+        "median_change": 2.8162685339339077e-06
+      },
+      "same_grid_iou": {
+        "paired_targets": 7,
+        "median_change": -0.004145979881286621
+      },
+      "raw_max_iou": {
+        "paired_targets": 7,
+        "median_change": 0.01625579595565796
+      },
+      "qualified_fire_score": {
+        "paired_targets": 7,
+        "median_change": 0.00018014691886492074
+      },
+      "targets": 7,
+      "lost": 0,
+      "gained": 1,
+      "lost_no_qualified_box": 0,
+      "lost_low_score": 0,
+      "lost_after_candidates": 0
+    }
+  },
+  "by_target_short_edge": {
+    "moments": {
+      "lt8": {
+        "same_grid_fire_score": {
+          "paired_targets": 162,
+          "median_change": 2.6608826374285854e-05
+        },
+        "same_grid_iou": {
+          "paired_targets": 162,
+          "median_change": 0.00044877827167510986
+        },
+        "raw_max_iou": {
+          "paired_targets": 162,
+          "median_change": 0.003010883927345276
+        },
+        "qualified_fire_score": {
+          "paired_targets": 41,
+          "median_change": -1.5776568034198135e-05
+        },
+        "targets": 162,
+        "lost": 1,
+        "gained": 1,
+        "lost_no_qualified_box": 0,
+        "lost_low_score": 1,
+        "lost_after_candidates": 0
+      },
+      "8to16": {
+        "same_grid_fire_score": {
+          "paired_targets": 403,
+          "median_change": -0.016658663749694824
+        },
+        "same_grid_iou": {
+          "paired_targets": 403,
+          "median_change": -0.00961601734161377
+        },
+        "raw_max_iou": {
+          "paired_targets": 403,
+          "median_change": -0.008149802684783936
+        },
+        "qualified_fire_score": {
+          "paired_targets": 320,
+          "median_change": -0.02524346113204956
+        },
+        "targets": 403,
+        "lost": 12,
+        "gained": 4,
+        "lost_no_qualified_box": 0,
+        "lost_low_score": 9,
+        "lost_after_candidates": 3
+      },
+      "ge16": {
+        "same_grid_fire_score": {
+          "paired_targets": 329,
+          "median_change": -0.06150943040847778
+        },
+        "same_grid_iou": {
+          "paired_targets": 329,
+          "median_change": -0.06096768379211426
+        },
+        "raw_max_iou": {
+          "paired_targets": 329,
+          "median_change": -0.050672709941864014
+        },
+        "qualified_fire_score": {
+          "paired_targets": 314,
+          "median_change": -0.04061698913574219
+        },
+        "targets": 329,
+        "lost": 7,
+        "gained": 2,
+        "lost_no_qualified_box": 0,
+        "lost_low_score": 5,
+        "lost_after_candidates": 2
+      }
+    }
+  }
+}

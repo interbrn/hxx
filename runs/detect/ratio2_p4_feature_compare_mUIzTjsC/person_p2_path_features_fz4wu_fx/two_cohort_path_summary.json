@@ -1,0 +1,175 @@
+{
+  "cohort_definition": "Defined by prior GT-ROI pooled FUSED_P2 readouts, not a causal taxonomy.",
+  "current_readouts": "Separate TRAIN-fitted, VAL-selected point probes evaluated at each model's own selected stride-4 prediction position.",
+  "counts": [
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "A",
+      "stage": "CLS_BLOCK1",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "A",
+      "stage": "CLS_BLOCK2",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "A",
+      "stage": "FUSED_P2",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "A",
+      "stage": "NECK_P2",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "R1",
+      "stage": "CLS_BLOCK1",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "R1",
+      "stage": "CLS_BLOCK2",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "R1",
+      "stage": "FUSED_P2",
+      "targets": 3,
+      "recognized": 1
+    },
+    {
+      "group": "common_roi_probe_fail_3",
+      "model": "R1",
+      "stage": "NECK_P2",
+      "targets": 3,
+      "recognized": 3
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "A",
+      "stage": "CLS_BLOCK1",
+      "targets": 4,
+      "recognized": 4
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "A",
+      "stage": "CLS_BLOCK2",
+      "targets": 4,
+      "recognized": 4
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "A",
+      "stage": "FUSED_P2",
+      "targets": 4,
+      "recognized": 3
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "A",
+      "stage": "NECK_P2",
+      "targets": 4,
+      "recognized": 3
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "R1",
+      "stage": "CLS_BLOCK1",
+      "targets": 4,
+      "recognized": 4
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "R1",
+      "stage": "CLS_BLOCK2",
+      "targets": 4,
+      "recognized": 4
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "R1",
+      "stage": "FUSED_P2",
+      "targets": 4,
+      "recognized": 3
+    },
+    {
+      "group": "new_roi_probe_fail_4",
+      "model": "R1",
+      "stage": "NECK_P2",
+      "targets": 4,
+      "recognized": 4
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "A",
+      "stage": "CLS_BLOCK1",
+      "targets": 26,
+      "recognized": 24
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "A",
+      "stage": "CLS_BLOCK2",
+      "targets": 26,
+      "recognized": 22
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "A",
+      "stage": "FUSED_P2",
+      "targets": 26,
+      "recognized": 22
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "A",
+      "stage": "NECK_P2",
+      "targets": 26,
+      "recognized": 21
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "R1",
+      "stage": "CLS_BLOCK1",
+      "targets": 26,
+      "recognized": 26
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "R1",
+      "stage": "CLS_BLOCK2",
+      "targets": 26,
+      "recognized": 26
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "R1",
+      "stage": "FUSED_P2",
+      "targets": 26,
+      "recognized": 21
+    },
+    {
+      "group": "roi_probe_retained_26",
+      "model": "R1",
+      "stage": "NECK_P2",
+      "targets": 26,
+      "recognized": 26
+    }
+  ],
+  "cross_replay_status": "Historical batch has no full personnel predictions for P2/P4/P2P4 groups; per-target recovery not yet computed."
+}

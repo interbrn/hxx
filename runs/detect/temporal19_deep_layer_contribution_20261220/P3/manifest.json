@@ -1,0 +1,157 @@
+{
+  "weights": "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results/A_ratio1/train_tqpn9oge/A_ratio1/weights/best.pt",
+  "weight_sha256": "7fc199cfafdc8d9c69755db144afeae2d7ef80ea45229de5423369adfb1ee785",
+  "parameters_unchanged": true,
+  "physical_gpu": 0,
+  "tested_layer": 3,
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "frames": 517,
+  "n_targets": 822,
+  "test_sha256": "c085c512633858eb3df15d9248efc5e95e4a7075b2c6a9aa53e93d93da034e54",
+  "shapes_native_and_aligned": {
+    "H": [
+      [
+        32,
+        120,
+        160
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ],
+    "L_input": [
+      [
+        32,
+        120,
+        160
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ],
+    "L_feature": [
+      [
+        32,
+        60,
+        80
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ]
+  },
+  "max_verification_errors": {
+    "original_canvas": 0.0,
+    "P3_low_fine_p2_rgb": 0.0,
+    "P3_low_fine_p2_ir_before_hook": 0.0,
+    "P3_low_fine_p2_ir_used": 0.0,
+    "P3_low_fine_p2_fused": 0.0,
+    "P3_low_fine_p3_rgb": 0.0,
+    "P3_low_fine_p3_ir_before_hook": 0.0,
+    "P3_low_fine_p3_source": 0.0,
+    "P3_low_fine_p4_rgb": 0.0,
+    "P3_low_fine_p4_ir_before_hook": 0.0,
+    "P3_low_fine_p4_ir_used": 0.0,
+    "P3_low_fine_p4_fused": 0.0,
+    "P3_low_fine_p5_rgb": 0.0,
+    "P3_low_fine_p5_ir_before_hook": 0.0,
+    "P3_low_fine_p5_ir_used": 0.0,
+    "P3_low_fine_p5_fused": 0.0,
+    "P3_low_fine_p2_native": 0.0,
+    "P45_low_fine_p2_rgb": 0.0,
+    "P45_low_fine_p2_ir_before_hook": 0.0,
+    "P45_low_fine_p2_ir_used": 0.0,
+    "P45_low_fine_p2_fused": 0.0,
+    "P45_low_fine_p3_rgb": 0.0,
+    "P45_low_fine_p3_ir_before_hook": 0.0,
+    "P45_low_fine_p3_ir_used": 0.0,
+    "P45_low_fine_p3_fused": 0.0,
+    "P45_low_fine_p4_rgb": 0.0,
+    "P45_low_fine_p4_ir_before_hook": 0.0,
+    "P45_low_fine_p4_source": 0.0,
+    "P45_low_fine_p5_rgb": 0.0,
+    "P45_low_fine_p5_ir_before_hook": 0.0,
+    "P45_low_fine_p5_source": 0.0,
+    "P45_low_fine_p2_native": 0.0,
+    "P345_low_fine_p2_rgb": 0.0,
+    "P345_low_fine_p2_ir_before_hook": 0.0,
+    "P345_low_fine_p2_ir_used": 0.0,
+    "P345_low_fine_p2_fused": 0.0,
+    "P345_low_fine_p3_rgb": 0.0,
+    "P345_low_fine_p3_ir_before_hook": 0.0,
+    "P345_low_fine_p3_source": 0.0,
+    "P345_low_fine_p4_rgb": 0.0,
+    "P345_low_fine_p4_ir_before_hook": 0.0,
+    "P345_low_fine_p4_source": 0.0,
+    "P345_low_fine_p5_rgb": 0.0,
+    "P345_low_fine_p5_ir_before_hook": 0.0,
+    "P345_low_fine_p5_source": 0.0,
+    "P345_low_fine_p2_native": 0.0,
+    "all_high_sources_reproduce_H": 0.0,
+    "identity_hook_reproduces_L_feature": 0.0,
+    "all_low_fine_sources_reproduce_L_input": 0.0
+  },
+  "baseline_replay": {
+    "H": {
+      "n": 822,
+      "hit_mismatch": 0,
+      "score_max_error": 1.1102230246251565e-16,
+      "iou_max_error": 1.1102230246251565e-16
+    },
+    "L_input": {
+      "n": 822,
+      "hit_mismatch": 0,
+      "score_max_error": 1.1102230246251565e-16,
+      "iou_max_error": 1.1102230246251565e-16
+    },
+    "L_feature": {
+      "n": 822,
+      "hit_mismatch": 0,
+      "score_max_error": 1.1102230246251565e-16,
+      "iou_max_error": 1.1102230246251565e-16
+    }
+  },
+  "intervention_sources": {
+    "P3_low_fine": {
+      "donor": "L_input",
+      "stages": [
+        "p3"
+      ]
+    },
+    "P45_low_fine": {
+      "donor": "L_input",
+      "stages": [
+        "p4",
+        "p5"
+      ]
+    },
+    "P345_low_fine": {
+      "donor": "L_input",
+      "stages": [
+        "p3",
+        "p4",
+        "p5"
+      ]
+    }
+  },
+  "injected_rms_difference": {
+    "P3_low_fine": {
+      "median": 0.3571738600730896,
+      "min": 0.24963010847568512
+    },
+    "P45_low_fine": {
+      "median": 0.43354225158691406,
+      "min": 0.30904366821050644
+    },
+    "P345_low_fine": {
+      "median": 0.4079527159531911,
+      "min": 0.29139359792073566
+    }
+  }
+}

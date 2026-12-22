@@ -1,0 +1,1101 @@
+{
+  "source_sha256": {
+    "train.py": "d582e3242a0c131b601344a55cd27b0bc0517b01c03d4213214a81fca9ba5978",
+    "ultralytics/nn/tasks.py": "6c7127358b7586f40fc2514d778c438b8a84f6c9fd0d78d76f6ed54bf912e314",
+    "pretrained": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "split_sha256": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "split_counts": {
+    "train": 6518,
+    "val": 2799,
+    "test": 1713
+  },
+  "gpu_uuid": {
+    "1": "GPU-828607de-8143-5f02-3e39-7dbd10e93655",
+    "2": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+    "3": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e"
+  },
+  "model_sha256": {
+    "C": "781cb0c80416f0f65f9f559f63881f6d7a639bdb43291d2a7e02205ea7399423",
+    "E": "ed189f577a0ceb9132521f81902d780fc728f69943e7b1afb4892161e0035546",
+    "two_three_five": "376045e7d69e5150ac580ac294916082a8d730b22cb0775876fb97628a91b161",
+    "four": "4e7e222da37f2e3ee42d5d91f1335b8f647181d5888798297e03ee4895a73b42"
+  },
+  "seed0_compatibility": {
+    "C": {
+      "seed0_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/temporal_feature_up/weights/best.pt",
+      "seed0_sha256": "7285234e15ab4e0d2a6f059c27a06204e0fa36812794507e72d519862cb0773e",
+      "seed0_layout": {
+        "family": "C",
+        "expected_cross_layers": [],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p4",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              8,
+              10
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "new_layout": {
+        "family": "C",
+        "expected_cross_layers": [],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p4",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              8,
+              10
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "strict_state_load": true,
+      "seed0_raw_replay_max_error": 0.0
+    },
+    "E": {
+      "seed0_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/temporal_input_up/weights/best.pt",
+      "seed0_sha256": "2e7233b68af435dea635bc9fa8f5290e73b15d1e2f07b4707651208c6dff2e65",
+      "seed0_layout": {
+        "family": "E",
+        "expected_cross_layers": [],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p4",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": true,
+        "forward_verified": true,
+        "declared_cross_layers": [],
+        "ir_backbone_input": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "new_layout": {
+        "family": "E",
+        "expected_cross_layers": [],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p4",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": true,
+        "forward_verified": true,
+        "declared_cross_layers": [],
+        "ir_backbone_input": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "strict_state_load": true,
+      "seed0_raw_replay_max_error": 0.0
+    },
+    "two_three_five": {
+      "seed0_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/two_three_five/weights/best.pt",
+      "seed0_sha256": "36df7aff36fdf6c6f8f3f241077dc2b16b10f1f60fb3a54c3a3a0fe49de2f2d7",
+      "seed0_layout": {
+        "family": "two_three_five",
+        "expected_cross_layers": [
+          "p2",
+          "p3",
+          "p5"
+        ],
+        "actual_sources": {
+          "p2": "p1",
+          "p3": "p2",
+          "p4": "p4",
+          "p5": "p4"
+        },
+        "module_types": {
+          "p2": "CrossLayerConcatFusion",
+          "p3": "CrossLayerConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "CrossLayerConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [
+          "p2",
+          "p5"
+        ],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              16,
+              120,
+              160
+            ],
+            "ir_fusion_input": [
+              1,
+              16,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "new_layout": {
+        "family": "two_three_five",
+        "expected_cross_layers": [
+          "p2",
+          "p3",
+          "p5"
+        ],
+        "actual_sources": {
+          "p2": "p1",
+          "p3": "p2",
+          "p4": "p4",
+          "p5": "p4"
+        },
+        "module_types": {
+          "p2": "CrossLayerConcatFusion",
+          "p3": "CrossLayerConcatFusion",
+          "p4": "DirectConcatFusion",
+          "p5": "CrossLayerConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [
+          "p2",
+          "p3",
+          "p5"
+        ],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              16,
+              120,
+              160
+            ],
+            "ir_fusion_input": [
+              1,
+              16,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              128,
+              15,
+              20
+            ],
+            "ir_fusion_input": [
+              1,
+              128,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "strict_state_load": true,
+      "seed0_raw_replay_max_error": 0.0
+    },
+    "four": {
+      "seed0_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/four/weights/best.pt",
+      "seed0_sha256": "afb7ef747cab0d8a074bd8feebe8fbafd57845a868fbb4e5251e36297a6db6e2",
+      "seed0_layout": {
+        "family": "four",
+        "expected_cross_layers": [
+          "p4"
+        ],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p3",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "CrossLayerConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [
+          "p4"
+        ],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              8,
+              10
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "new_layout": {
+        "family": "four",
+        "expected_cross_layers": [
+          "p4"
+        ],
+        "actual_sources": {
+          "p2": "p2",
+          "p3": "p3",
+          "p4": "p3",
+          "p5": "p5"
+        },
+        "module_types": {
+          "p2": "DirectConcatFusion",
+          "p3": "DirectConcatFusion",
+          "p4": "CrossLayerConcatFusion",
+          "p5": "DirectConcatFusion"
+        },
+        "upsample_ir_input": false,
+        "forward_verified": true,
+        "declared_cross_layers": [
+          "p4"
+        ],
+        "ir_backbone_input": [
+          1,
+          3,
+          240,
+          320
+        ],
+        "shapes": {
+          "p2": {
+            "rgb": [
+              1,
+              32,
+              120,
+              160
+            ],
+            "ir_source": [
+              1,
+              32,
+              60,
+              80
+            ],
+            "ir_fusion_input": [
+              1,
+              32,
+              120,
+              160
+            ]
+          },
+          "p3": {
+            "rgb": [
+              1,
+              64,
+              60,
+              80
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              60,
+              80
+            ]
+          },
+          "p4": {
+            "rgb": [
+              1,
+              128,
+              30,
+              40
+            ],
+            "ir_source": [
+              1,
+              64,
+              30,
+              40
+            ],
+            "ir_fusion_input": [
+              1,
+              64,
+              30,
+              40
+            ]
+          },
+          "p5": {
+            "rgb": [
+              1,
+              256,
+              15,
+              20
+            ],
+            "ir_source": [
+              1,
+              256,
+              8,
+              10
+            ],
+            "ir_fusion_input": [
+              1,
+              256,
+              15,
+              20
+            ]
+          }
+        }
+      },
+      "strict_state_load": true,
+      "seed0_raw_replay_max_error": 0.0
+    }
+  },
+  "recipe_differences": {
+    "C_s1": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal_feature_up.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/C_s1.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/configs/yolov8n_dual_concat_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_C_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        1
+      ],
+      "name": [
+        "temporal_feature_up",
+        "C_s1"
+      ]
+    },
+    "C_s2": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal_feature_up.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/C_s2.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/configs/yolov8n_dual_concat_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_C_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        2
+      ],
+      "name": [
+        "temporal_feature_up",
+        "C_s2"
+      ]
+    },
+    "E_s1": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal_input_up.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/E_s1.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/configs/yolov8n_dual_input_up_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_E_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        1
+      ],
+      "name": [
+        "temporal_input_up",
+        "E_s1"
+      ]
+    },
+    "E_s2": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal_input_up.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/E_s2.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/configs/yolov8n_dual_input_up_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_E_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        2
+      ],
+      "name": [
+        "temporal_input_up",
+        "E_s2"
+      ]
+    },
+    "two_three_five_s1": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/inputs/two_five.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/two_three_five_s1.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/inputs/yolov8n_dual_two_five_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_two_three_five_ratio2.yaml"
+      ],
+      "cross_layer_stages": [
+        [
+          "p2",
+          "p5"
+        ],
+        [
+          "p2",
+          "p3",
+          "p5"
+        ]
+      ],
+      "seed": [
+        0,
+        1
+      ],
+      "name": [
+        "two_five",
+        "two_three_five_s1"
+      ]
+    },
+    "two_three_five_s2": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/inputs/two_five.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/two_three_five_s2.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/inputs/yolov8n_dual_two_five_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_two_three_five_ratio2.yaml"
+      ],
+      "cross_layer_stages": [
+        [
+          "p2",
+          "p5"
+        ],
+        [
+          "p2",
+          "p3",
+          "p5"
+        ]
+      ],
+      "seed": [
+        0,
+        2
+      ],
+      "name": [
+        "two_five",
+        "two_three_five_s2"
+      ]
+    },
+    "four_s1": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/inputs/four.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/four_s1.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/inputs/yolov8n_dual_four_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_four_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        1
+      ],
+      "name": [
+        "four",
+        "four_s1"
+      ]
+    },
+    "four_s2": {
+      "data": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/inputs/four.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/four_s2.yaml"
+      ],
+      "model": [
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/inputs/yolov8n_dual_four_ratio2.yaml",
+        "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/inputs/yolov8n_dual_four_ratio2.yaml"
+      ],
+      "seed": [
+        0,
+        2
+      ],
+      "name": [
+        "four",
+        "four_s2"
+      ]
+    }
+  }
+}

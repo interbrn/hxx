@@ -1,0 +1,263 @@
+{
+  "jobs": [
+    [
+      "A_P2cross",
+      "p2",
+      "A"
+    ],
+    [
+      "K_P2cross",
+      "p3",
+      "P2P4_cross"
+    ],
+    [
+      "P2P4_cross",
+      "p4",
+      "A_P2cross"
+    ],
+    [
+      "P2P5_cross",
+      "p5",
+      "A_P2cross"
+    ],
+    [
+      "B",
+      "p3",
+      "A"
+    ],
+    [
+      "A_P4cross",
+      "p4",
+      "A"
+    ],
+    [
+      "J_P2cross",
+      "p5",
+      "K_P2cross"
+    ]
+  ],
+  "frames": 40,
+  "targets": 83,
+  "math_checks": [
+    {
+      "shape": [
+        120,
+        160
+      ],
+      "padded_shape": [
+        120,
+        160
+      ],
+      "phase": [
+        0,
+        0
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 4.76837158203125e-07
+    },
+    {
+      "shape": [
+        120,
+        160
+      ],
+      "padded_shape": [
+        120,
+        160
+      ],
+      "phase": [
+        1,
+        1
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 4.76837158203125e-07
+    },
+    {
+      "shape": [
+        60,
+        80
+      ],
+      "padded_shape": [
+        60,
+        80
+      ],
+      "phase": [
+        0,
+        0
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 4.76837158203125e-07
+    },
+    {
+      "shape": [
+        60,
+        80
+      ],
+      "padded_shape": [
+        60,
+        80
+      ],
+      "phase": [
+        1,
+        1
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 4.76837158203125e-07
+    },
+    {
+      "shape": [
+        30,
+        40
+      ],
+      "padded_shape": [
+        32,
+        40
+      ],
+      "phase": [
+        0,
+        0
+      ],
+      "reconstruction_error": 4.76837158203125e-07,
+      "oracle_error": 3.5762786865234375e-07
+    },
+    {
+      "shape": [
+        30,
+        40
+      ],
+      "padded_shape": [
+        32,
+        40
+      ],
+      "phase": [
+        1,
+        1
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 4.76837158203125e-07
+    },
+    {
+      "shape": [
+        15,
+        20
+      ],
+      "padded_shape": [
+        16,
+        20
+      ],
+      "phase": [
+        0,
+        0
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 2.384185791015625e-07
+    },
+    {
+      "shape": [
+        15,
+        20
+      ],
+      "padded_shape": [
+        16,
+        20
+      ],
+      "phase": [
+        1,
+        1
+      ],
+      "reconstruction_error": 7.152557373046875e-07,
+      "oracle_error": 2.384185791015625e-07
+    }
+  ],
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "pywavelets": "1.8.0",
+    "pytorch_wavelets": "1.3.0"
+  },
+  "weights": {
+    "A_P2cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross/weights/best.pt",
+      "weights_sha256": "d68cb6d7cba5fdc62e322a5f92029e023ae1516e690acce6b5e60d105209f986",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "K_P2cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross/weights/best.pt",
+      "weights_sha256": "634057b4ed896dabeaa00d7d0abc395cc89c26f8830841b8eb638b9d39f7b1e9",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "P2P4_cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+      "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "P2P5_cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P5_cross_h203_mew/P2P5_cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P5_cross_h203_mew/P2P5_cross/weights/best.pt",
+      "weights_sha256": "1f802a1497b4abe44d42d3d7cf365f20b081f37a944e6f26f9fc4b441053cffb",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "B": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/B_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/B/weights/best.pt",
+      "weights_sha256": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "A_P4cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P4cross_c6xjx3qh/A_P4cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P4cross_c6xjx3qh/A_P4cross/weights/best.pt",
+      "weights_sha256": "2b287c3e33e472b7d8667810a59b8a5673a76d9975a92a8925edf9cbe9a71cd8",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "J_P2cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_J_P2cross_bdzhoaaj/J_P2cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_J_P2cross_bdzhoaaj/J_P2cross/weights/best.pt",
+      "weights_sha256": "ada416a00c9248e29626ddb34796741f9d20b0853a78204f7238ff138693b259",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    }
+  },
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "pid": 396509,
+  "check": false,
+  "elapsed_seconds": 225.61400628089905,
+  "script_sha256": "7662cdda12efbca94b33d697020e6d5decbab81b791516279a632c048f42336a",
+  "git_head": "8ccdd04f4e711c1595cdb595f2ce910632a2b9cd",
+  "max_head_error": 0.0,
+  "max_reconstruction_error": 1.1444091796875e-05,
+  "max_direct_error": 0.0,
+  "max_control_relative_error": 7.487273582756473e-08,
+  "retained_unmatchable_channels": 0,
+  "scope": "Shared-frame outcome-stratified TEST subset, all GT, two classes, P2-P5 across useful and regressed layouts. Fixed-model dependencies, not full TEST AP or causal architecture gains.",
+  "padding": "Replicate-pad native features to multiples of four, wavelet/phase operations on padded tensor, crop to original size before fusion. Energy and equal-L2 controls are verified on cropped tensors.",
+  "limitations": [
+    "Selection balances detection outcomes, not unbiased population sampling.",
+    "Grid phases are not independent targets.",
+    "Spatial bands do not equal texture or semantics.",
+    "Odd-grid padding may matter near boundaries.",
+    "Two random seeds do not establish a full perturbation distribution.",
+    "Layers correspond to different physical scales.",
+    "Independently trained layouts confound weights and routing; dependency magnitude is not AP contribution."
+  ]
+}

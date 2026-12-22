@@ -1,0 +1,12 @@
+{
+  "images": [
+    "00_六例结果总览.png",
+    "01_video2_frame_00484_target0.png",
+    "02_video3_frame_01111_target0.png",
+    "03_video5_frame_00792_target0.png",
+    "04_video5_frame_00984_target1.png",
+    "05_video5_frame_01560_target0.png",
+    "06_video9_frame_00450_target2.png"
+  ],
+  "scope": "Selected TEST-frame pilot, six previously coarsening-sensitive fires plus video/size-matched comparison cohorts and all same-frame targets. No training or full TEST AP."
+}

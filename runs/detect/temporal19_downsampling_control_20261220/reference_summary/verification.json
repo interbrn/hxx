@@ -1,0 +1,31 @@
+{
+  "A_ratio1": {
+    "weights": "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results/A_ratio1/train_tqpn9oge/A_ratio1/weights/best.pt",
+    "sha256": "7fc199cfafdc8d9c69755db144afeae2d7ef80ea45229de5423369adfb1ee785",
+    "native_route": "H",
+    "max_native_canvas_error": 0.0,
+    "max_low_area_error": 0.0,
+    "max_rgb_error": 0.0,
+    "max_native_replay_error": 0.0,
+    "selected": {
+      "train": 640,
+      "val": 320,
+      "test": 517
+    },
+    "gpu_uuid": "GPU-828607de-8143-5f02-3e39-7dbd10e93655",
+    "regions": {
+      "train": {
+        "n": 2386,
+        "signature": "73351baa9186e39ae7177206553b7d89e73dbee73a05c8dbeb9a039e73db10ce"
+      },
+      "val": {
+        "n": 1238,
+        "signature": "eeb43beaff45aa363bf83c1cb0f3f7a6ab43feadf0d9d6f7df6864927378cd55"
+      },
+      "test": {
+        "n": 1870,
+        "signature": "b65c7ec17ed2b6486780182842394306284f1116c676924bd0967724a6ffa1e9"
+      }
+    }
+  }
+}

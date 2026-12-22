@@ -1,0 +1,6 @@
+{
+  "expected": "cca72e285aed2baae9a555f406a17a99add11f6cdf19847e5cf0dfd767091fb0",
+  "actual": "cca72e285aed2baae9a555f406a17a99add11f6cdf19847e5cf0dfd767091fb0",
+  "projection_sha256": "76edf188ce14cce906dcba4600f4c2fcbaa9911646ec585b48e14ce41f0b0c22",
+  "includes_projection": true
+}

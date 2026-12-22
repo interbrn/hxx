@@ -1,5 +1,4 @@
 * text=auto eol=lf
-
 *.png binary
 *.jpg binary
 *.jpeg binary
@@ -7,3 +6,4 @@
 *.pth binary
 *.onnx binary
 *.mp4 binary
+runs/detect/**/weights/best.pt filter=lfs diff=lfs merge=lfs -text

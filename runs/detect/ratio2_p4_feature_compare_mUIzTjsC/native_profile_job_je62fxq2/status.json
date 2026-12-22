@@ -1,0 +1,1 @@
+{"state": "completed", "pid": 782036, "started": "2026-12-15T16:55:23.187435+08:00", "args": ["/home/huangxinxin/undergraduate/.venv/bin/python", "-u", "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/profile_native_layers.py", "--gpu", "0", "--allow-shared-gpu"], "returncode": 0, "finished": "2026-12-15T17:00:22.584686+08:00"}

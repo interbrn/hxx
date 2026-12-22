@@ -1,0 +1,161 @@
+{
+  "source_batch": "temporal_ab_diagnostics_20261218",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/temporal_ab_diagnostics_20261218/full1/RGB_pred.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed0/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "16898ab55d9fb449fdb31988d731335a723b13c2792dbacbf1e29240a6291adc",
+    "gt_sha256": "03f341993d1a6c81ac3d05a3bff02a087ae23f4a2dcc0a5ab433e537f3db1934",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": "/home/huangxinxin/undergraduate-github/runs/detect/temporal_ab_diagnostics_20261218/full1/RGB_detections.csv",
+  "archived_overall_AP": 35.6012715173402,
+  "replay_difference_pp": -7.105427357601002e-15,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 27.484811333575585,
+      "AP50": 65.95653616609492,
+      "AP75": 18.55498532861299
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 43.717731701104825,
+      "AP50": 87.17697016961743,
+      "AP75": 37.23903090368754
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 35.601271517340194,
+      "AP50": 76.56675316785618,
+      "AP75": 27.897008116150268
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 28.350836828776494,
+      "AP50": 63.89966125790525,
+      "AP75": 23.732294929240027
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 28.666886642498778,
+      "AP50": 70.72905667208185,
+      "AP75": 15.802069951315248
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 28.50886173563763,
+      "AP50": 67.31435896499356,
+      "AP75": 19.767182440277637
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 29.375865942655942,
+      "AP50": 70.01175953777283,
+      "AP75": 19.038604279753336
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 41.647210949474534,
+      "AP50": 89.57065691488583,
+      "AP75": 28.40355406886778
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 35.51153844606523,
+      "AP50": 79.79120822632933,
+      "AP75": 23.721079174310557
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 28.9566417499108,
+      "AP50": 67.82036358661547,
+      "AP75": 20.450498013862916
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 36.09231068153332,
+      "AP50": 82.2769591486123,
+      "AP75": 22.39604445196529
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 32.52447621572207,
+      "AP50": 75.04866136761389,
+      "AP75": 21.423271232914104
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 26.11258555540819,
+      "AP50": 63.77031928211194,
+      "AP75": 16.946389733210413
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 56.79219031058166,
+      "AP50": 94.78126256651505,
+      "AP75": 61.901022581051734
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 41.452387932994924,
+      "AP50": 79.2757909243135,
+      "AP75": 39.42370615713107
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 0.0,
+      "AP50": 0.0,
+      "AP75": 0.0
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 83.96223931623933,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 41.98111965811967,
+      "AP50": 49.75,
+      "AP75": 49.75
+    }
+  ]
+}

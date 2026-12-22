@@ -1,0 +1,18 @@
+{
+  "expected_cross_layers": [
+    "p2"
+  ],
+  "actual_sources": {
+    "p2": "p1",
+    "p3": "p3",
+    "p4": "p4",
+    "p5": "p5"
+  },
+  "module_types": {
+    "p2": "CrossLayerConcatFusion",
+    "p3": "DirectConcatFusion",
+    "p4": "DirectConcatFusion",
+    "p5": "DirectConcatFusion"
+  },
+  "forward_verified": false
+}

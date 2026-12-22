@@ -1,0 +1,47 @@
+{
+  "checkpoints": {
+    "epoch0.pt": {
+      "epoch": 1,
+      "base_state_sha": "5fca8e556e3df488584fc47c86a814f4800a048737281ddf1038fa08a5b283af",
+      "adapter_state_sha": "bf87ee7ab7544b1590f45fc703a403125a24367d556e7f63ad57018ffe3b0f55"
+    },
+    "best.pt": {
+      "epoch": 51,
+      "base_state_sha": "5fca8e556e3df488584fc47c86a814f4800a048737281ddf1038fa08a5b283af",
+      "adapter_state_sha": "9c81b66aba5c091f1e38e90df22288e59274ae3b535d4d68dab69212efd12548"
+    },
+    "last.pt": {
+      "epoch": 100,
+      "base_state_sha": "5fca8e556e3df488584fc47c86a814f4800a048737281ddf1038fa08a5b283af",
+      "adapter_state_sha": "131319e7e68ce3e02add180c45860b77ca2310970b7f879fd18a059690febe0c"
+    }
+  },
+  "VAL": {
+    "images": 2799,
+    "targets": 4211,
+    "split_sha256": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "batch": 1
+  },
+  "layouts": {
+    "SS": [],
+    "XS": [
+      "p3"
+    ],
+    "SX": [
+      "p4"
+    ],
+    "XX": [
+      "p3",
+      "p4"
+    ]
+  },
+  "frozen_reference_replay_error": 0.0,
+  "identity_same_replay_error": 0.0,
+  "paired_regions_verified": true,
+  "fixed_threshold_reconstruction_verified": true,
+  "routes_per_epoch": 102,
+  "split_used_for_target_analysis": "val",
+  "threshold": 0.25,
+  "iou": 0.5,
+  "score_improvement_tolerance": 1e-06
+}

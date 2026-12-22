@@ -1,0 +1,9 @@
+{
+  "model": "ratio2_adapter",
+  "small_fire_boxes": 2447,
+  "small_fire_AP50": 0.884233163091524,
+  "small_fire_AP75": 0.4740207857171762,
+  "small_fire_AP50-95": 0.47834795707703626,
+  "small_fire_AR100": 0.5461381283203923,
+  "full_Ultralytics_mAP50-95": 0.5320756674988462
+}

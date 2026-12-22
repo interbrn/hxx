@@ -1,0 +1,161 @@
+{
+  "source_batch": "temporal19_downsampling_control_20261220",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_downsampling_control_20261220/full_E/E_L_feature_pred.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed0/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "c71db689e53a791bee05a0b9012bd64e859aa794c805fbe8ba984315cf961797",
+    "gt_sha256": "03f341993d1a6c81ac3d05a3bff02a087ae23f4a2dcc0a5ab433e537f3db1934",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_downsampling_control_20261220/full_E/E_L_feature_targets.csv",
+  "archived_overall_AP": null,
+  "replay_difference_pp": null,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 20.332608376813173,
+      "AP50": 54.239409907582825,
+      "AP75": 9.970758362270042
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 39.38213171369566,
+      "AP50": 78.43871708298056,
+      "AP75": 32.28949344418003
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 29.857370045254417,
+      "AP50": 66.33906349528169,
+      "AP75": 21.13012590322504
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 15.22353108036577,
+      "AP50": 45.342938295475044,
+      "AP75": 4.193530528210484
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 20.59388613901648,
+      "AP50": 49.05442775919743,
+      "AP75": 9.913957275626847
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 17.908708609691125,
+      "AP50": 47.198683027336244,
+      "AP75": 7.053743901918666
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 22.67701742168611,
+      "AP50": 57.25223247069948,
+      "AP75": 13.040485923532815
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 36.5742199755114,
+      "AP50": 80.38230306680485,
+      "AP75": 22.687802773610223
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 29.625618698598753,
+      "AP50": 68.81726776875216,
+      "AP75": 17.86414434857152
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 20.1226546027543,
+      "AP50": 53.09639792634256,
+      "AP75": 9.785292600850124
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 29.827780333943483,
+      "AP50": 67.27634367482858,
+      "AP75": 17.277269699071983
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 24.97521746834889,
+      "AP50": 60.18637080058558,
+      "AP75": 13.531281149961053
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 22.58359966175849,
+      "AP50": 60.850773798383216,
+      "AP75": 11.828695301513745
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 54.35798477321766,
+      "AP50": 96.16430613958454,
+      "AP75": 54.58729616781043
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 38.47079221748808,
+      "AP50": 78.50753996898388,
+      "AP75": 33.20799573466209
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 0.11878571935391685,
+      "AP50": 0.3131590508425162,
+      "AP75": 0.08279334700387334
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 79.72728174603175,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 39.92303373269283,
+      "AP50": 49.90657952542126,
+      "AP75": 49.791396673501936
+    }
+  ]
+}

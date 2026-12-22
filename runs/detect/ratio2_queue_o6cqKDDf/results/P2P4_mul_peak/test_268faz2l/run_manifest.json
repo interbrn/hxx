@@ -1,0 +1,64 @@
+{
+  "number": 24,
+  "group": "P2P4_mul_peak",
+  "kind": "train",
+  "changes": {
+    "interaction": {
+      "p3": "multiply"
+    },
+    "peak": {
+      "stage": "p2",
+      "mode": "max",
+      "local": false
+    }
+  },
+  "reference": {
+    "group": "P2P4_cross",
+    "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+    "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+    "training_manifest": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/experiment_manifest.json",
+    "split_sha256": {
+      "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+      "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+    },
+    "initialization_sha256": "ec786b00476e473d8173d4dbaee000c3102972fd0093bf766e4900ffd04da14d"
+  },
+  "git_head": "8ccdd04f4e711c1595cdb595f2ce910632a2b9cd",
+  "git_status": [
+    " M tools/ratio2_lab/fusion.py",
+    "?? tests/test_ratio2_lab_amp.py",
+    "?? tests/test_ratio2_night7_queue.py",
+    "?? tests/test_ratio2_night_queue.py",
+    "?? tests/test_ratio2_pause_window.py",
+    "?? tests/test_ratio2_resume_now.py",
+    "?? tools/ratio2_lab/night7_queue.py",
+    "?? tools/ratio2_lab/night_queue.py",
+    "?? tools/ratio2_lab/night_resume.py",
+    "?? tools/ratio2_lab/pause_window.py",
+    "?? tools/ratio2_lab/resume_now.py"
+  ],
+  "lab_source_sha256": {
+    "__main__.py": "25f2241c66815751e444b6af9886f7744d01166334c0ca779ec9d6948f5c8501",
+    "archive.py": "b53f5b3f5aa6f45bc3b6650e3527a90a29046f15feaddcd19e76e9572bd6c054",
+    "catalog.py": "3f1307e7e5f9c2b07e11282e10ffbe785032040fc8fd67c0048228bd213794c6",
+    "evaluate.py": "30a8c26f3c4baf373525f26f3424fed31f07bb1851d9d30bad1592f2d01564c4",
+    "fusion.py": "3985b6afcec75ddf5588e76f1cf000e6c795f7497aa12e88224c7da89e417bdf",
+    "model.py": "fe9dfd732fda1cc9968b902c0f201d6a7e862c0f7982c4d5cc916435b81b6647",
+    "night7_queue.py": "e6152907aa32a3183ef7238383a86fda9f1b58071366a223af798dbaccb182c9",
+    "night_queue.py": "b9effe75d2be5b86cffb09679891966bb3b8f7bbb0562d6e3244ee614bba2fa7",
+    "night_resume.py": "d6600266831ca341fdcb867f2161fcf15582e6203bbc1494781f2382b36bbb0c",
+    "output.py": "b64b27d71e41f6b80dd79e0323195c2752c300970a4d32fa4f849717619436c9",
+    "pause_window.py": "7321a6b5fa07f1f1ea8fc2f1da792c3f4ff0167708bb8177d41363b0c5cd931d",
+    "probe.py": "c864660ce8a281b264bb82539f2b99fa400f638759aba1646cbd0d0a11e3c524",
+    "resume_now.py": "02c8459741753418619325673dd46a17b580b20b32b4fa562114db52ea9f7756",
+    "score.py": "28c8800107709a52d4288571964eb1f152634daf9326c3933dc3a56cc35ee13a",
+    "train.py": "03d27430117b7b795769e264bb9b00ec1f54309444c89fcc3ad99e15e2fcb1d0"
+  },
+  "test_list_sha256": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425",
+  "phase": "eval",
+  "split": "test",
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results/P2P4_mul_peak/train_5t6n1ucm/P2P4_mul_peak/weights/best.pt",
+  "weights_sha256": "207e777175a9daa5945b688bd8767a415fd8e03e3779c608c713d0b29f006e22",
+  "smoke_images": null
+}

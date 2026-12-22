@@ -1,0 +1,24 @@
+{
+  "groups": [
+    "A",
+    "P2P4_cross"
+  ],
+  "video_ids": [
+    "video1",
+    "video10",
+    "video2",
+    "video3",
+    "video4",
+    "video5",
+    "video8",
+    "video9"
+  ],
+  "dimensions": [
+    8,
+    16
+  ],
+  "exploratory": true,
+  "motivation": "Check scene-origin information and nuisance-conditioned class readability after the main model's deep-layer class scores were not monotone.",
+  "methods": "Same TRAIN-only16D PCA. For class residual probes remove TRAIN-fitted video identity, log ROI size and input mean brightness. For video-origin residual probes remove GT category, log ROI size and brightness. Penalties choose VAL macro accuracy.",
+  "limits": "Video identity is source/scene information including camera/background/illumination, not general scene semantics. Residualization may remove valid correlated task signal; diagnostic only. Current TRAIN/VAL/TEST share video identities by design for this readability question, not a new cross-video generalization test."
+}

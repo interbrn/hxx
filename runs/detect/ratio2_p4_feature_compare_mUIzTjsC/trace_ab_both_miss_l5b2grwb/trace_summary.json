@@ -1,0 +1,93 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b",
+  "split": "internal_val",
+  "frames": 108,
+  "targets": 136,
+  "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "shared_gpu": true,
+  "matching_iou": 0.5,
+  "frozen_group_thresholds": {
+    "A": 0.32272666692733765,
+    "B": 0.25001582503318787
+  },
+  "checkpoint_sha256": {
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+    "B": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c"
+  },
+  "by_group": {
+    "A": {
+      "no_raw_box_iou_ge_050": 69,
+      "raw_box_but_low_fire_score": 67
+    },
+    "B": {
+      "no_raw_box_iou_ge_050": 67,
+      "raw_box_but_low_fire_score": 66,
+      "raw_candidate_absent_after_filtering": 3
+    }
+  },
+  "by_video": {
+    "video3": {
+      "A": {
+        "raw_box_but_low_fire_score": 32,
+        "no_raw_box_iou_ge_050": 17
+      },
+      "B": {
+        "raw_box_but_low_fire_score": 34,
+        "raw_candidate_absent_after_filtering": 3,
+        "no_raw_box_iou_ge_050": 12
+      }
+    },
+    "video4": {
+      "A": {
+        "no_raw_box_iou_ge_050": 1,
+        "raw_box_but_low_fire_score": 15
+      },
+      "B": {
+        "raw_box_but_low_fire_score": 14,
+        "no_raw_box_iou_ge_050": 2
+      }
+    },
+    "video5": {
+      "A": {
+        "no_raw_box_iou_ge_050": 51,
+        "raw_box_but_low_fire_score": 20
+      },
+      "B": {
+        "no_raw_box_iou_ge_050": 53,
+        "raw_box_but_low_fire_score": 18
+      }
+    }
+  },
+  "paired_reason_transitions": [
+    {
+      "A": "no_raw_box_iou_ge_050",
+      "B": "no_raw_box_iou_ge_050",
+      "targets": 54
+    },
+    {
+      "A": "raw_box_but_low_fire_score",
+      "B": "raw_box_but_low_fire_score",
+      "targets": 52
+    },
+    {
+      "A": "no_raw_box_iou_ge_050",
+      "B": "raw_box_but_low_fire_score",
+      "targets": 14
+    },
+    {
+      "A": "raw_box_but_low_fire_score",
+      "B": "no_raw_box_iou_ge_050",
+      "targets": 13
+    },
+    {
+      "A": "raw_box_but_low_fire_score",
+      "B": "raw_candidate_absent_after_filtering",
+      "targets": 2
+    },
+    {
+      "A": "no_raw_box_iou_ge_050",
+      "B": "raw_candidate_absent_after_filtering",
+      "targets": 1
+    }
+  ]
+}

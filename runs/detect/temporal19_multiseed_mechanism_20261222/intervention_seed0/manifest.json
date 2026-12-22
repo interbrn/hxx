@@ -1,0 +1,32 @@
+{
+  "seed": 0,
+  "gpu": 1,
+  "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/two_three_five/weights/best.pt",
+  "weights_sha256": "36df7aff36fdf6c6f8f3f241077dc2b16b10f1f60fb3a54c3a3a0fe49de2f2d7",
+  "frames": 1713,
+  "targets": 2749,
+  "baseline_replay": {
+    "hit_mismatches": 0,
+    "max_score_error": 1.1102230246251565e-16,
+    "max_iou_error": 1.1102230246251565e-16
+  },
+  "unchanged_branch_max_error": {
+    "P2_coarse": 0.0,
+    "P3_coarse": 0.0,
+    "P5_coarse": 0.0
+  },
+  "moment_error": {
+    "P2_coarse": {
+      "mean_max_error": 3.337860107421875e-06,
+      "std_max_error": 4.76837158203125e-07
+    },
+    "P3_coarse": {
+      "mean_max_error": 7.152557373046875e-07,
+      "std_max_error": 2.384185791015625e-07
+    },
+    "P5_coarse": {
+      "mean_max_error": 3.5762786865234375e-07,
+      "std_max_error": 1.1920928955078125e-07
+    }
+  }
+}

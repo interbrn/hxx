@@ -1,0 +1,4 @@
+group	gpu_index	gpu_uuid	cross_layer_stages
+two_fixed	0	GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8	p2
+two_five_fixed	1	GPU-828607de-8143-5f02-3e39-7dbd10e93655	p2,p5
+two_four_fixed	2	GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c	p2,p4

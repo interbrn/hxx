@@ -1,0 +1,49 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/native_profile__ut0brnd",
+  "smoke_test": false,
+  "groups": [
+    "A",
+    "P2P4_cross"
+  ],
+  "dimensions": [
+    8,
+    16
+  ],
+  "neighbor_control": true,
+  "rows": {
+    "train": 2246,
+    "val": 856,
+    "test": 1750
+  },
+  "counts": {
+    "train": {
+      "0": 574,
+      "1": 484,
+      "2": 1188
+    },
+    "val": {
+      "0": 208,
+      "1": 194,
+      "2": 454
+    },
+    "test": {
+      "0": 431,
+      "1": 394,
+      "2": 925
+    }
+  },
+  "class_rows": 108,
+  "spatial_rows": 216,
+  "descriptor_rows": 144,
+  "pair_rows": 880,
+  "analysis_script_sha256": "461c85ee6458a22277ad3cd507f60e742cd0e8e45071ac98258ad5da40708bad",
+  "methods": "TRAIN-only z-score/PCA. Fixed 8/16 dimensions. Ridge penalties .001/.01/.1/1 picked on VAL. Native RF coordinates. Spatial ROI zero-mean per channel, reconstruct input fine/coarse Gaussian bands. Test cell shuffle preserves each channel distribution. Local-statistic decoder controls GT category, video, log width/height and image mean brightness. Joint PCA matches solo readout dimensions. CKA is auxiliary.",
+  "limits": [
+    "Given-GT-region probes do not evaluate image search or detector AP.",
+    "Class readability is not total or dominant semantics. Gradient/band statistics are not pure texture or shape.",
+    "Readability reflects these linear probes and PCA; low/negative R2 does not prove information absent.",
+    "Bootstrap resamples 8 TEST videos, not training seeds; TEST already used for exploratory analysis.",
+    "Native layers within one model are primary; comparison of A and P2P4 also includes independent training.",
+    "No detection-best pair or universal fusion rule inferred from CKA or probe ranking."
+  ]
+}

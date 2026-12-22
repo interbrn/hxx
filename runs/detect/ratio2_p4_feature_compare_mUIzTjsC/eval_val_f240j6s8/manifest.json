@@ -1,0 +1,43 @@
+{
+  "weights": {
+    "A_P2cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_A_P2cross_vwq_u7_6/A_P2cross/weights/best.pt",
+      "weights_sha256": "d68cb6d7cba5fdc62e322a5f92029e023ae1516e690acce6b5e60d105209f986",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "P2P4_cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+      "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    }
+  },
+  "gpu_uuid": null,
+  "images": 1200,
+  "images_requested": 1200,
+  "checkpoint_surgery": false,
+  "feature_source": "before fusion",
+  "feature_grids": {
+    "RGB_P4": [
+      40,
+      30
+    ],
+    "IR_P4_native": [
+      20,
+      15
+    ],
+    "IR_P3_native": [
+      40,
+      30
+    ]
+  },
+  "local_contrast": "weighted probability that a target grid cell has higher channel RMS than a nearby background grid cell; 0.5 credit for ties",
+  "display": "per-map p25 to p95 response range; normalized heatmaps are illustrative"
+}

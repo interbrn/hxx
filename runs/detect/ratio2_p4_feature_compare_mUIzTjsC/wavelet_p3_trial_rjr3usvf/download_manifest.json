@@ -1,0 +1,18 @@
+{
+  "00_六例结果总览.png": "8dff1070ac51dab6010fdc2e8fe68b843ac5289fcde93156d550037ba060b7b2",
+  "01_video2_frame_00484_target0.png": "9bcf45f67aa751f46d9bf4d1b519ff85752746c5b5b566a1a5e1074ac81d8409",
+  "02_video3_frame_01111_target0.png": "269ebd249e46d8951a79eb0159f211d48220390bed07d70867dd0f0afd7e92fe",
+  "03_video5_frame_00792_target0.png": "84ac7b30e2dfe31f0e3f8149630ba0706917d9deb57cd40936a6a86cf913b5ed",
+  "04_video5_frame_00984_target1.png": "ebbddc3f4872db7e14c495c04d513470c86ccb966b1166a3c2fe7f1639f0efdd",
+  "05_video5_frame_01560_target0.png": "74a1a81473516f4cc4186359e604e831062e22d09960a93b2ac909c66c18329c",
+  "06_video9_frame_00450_target2.png": "fc46e2816321684a27742048f5b5bf891bd06fb408c640a9eba836430b205a1c",
+  "checks.csv": "b3e49a4e615b60236e75b76b2d8eba003fc2638d2bd94acc8143eb576eb9b10b",
+  "cohort_summary.csv": "60549aff8bfc8bcc30d0099f1041934614ad982b4b22380d9b7a9ff4a0a639dc",
+  "examples.json": "fb2bd017ba75bbdfefff262d7895e009b732e034f9201e122937565a9f708da9",
+  "figure_manifest.json": "7779c41d49610634c1e1e45dabcf88ca344927f43b7e8a2205f84cf2a3f46daa",
+  "frame_effects.csv": "e09ce2ea57b58eb41c82f2ce3647801b00868637b33812fefeb59e4016121da4",
+  "frequency_energy.csv": "a45ce525de01f8bd2b71ef25e0dc95aeb9c0f51d25ef57526206ee15961d8570",
+  "numeric_controls_audit.json": "91a7f34e104b034657ba673d6770b967f04e684c1aa50f566f0e2f30cd723519",
+  "summary.json": "ede44e58475e6940dd4aedfecab7fa2c78ab2e3a4b49b826d592aafe3d77c451",
+  "target_effects.csv": "340dc6782aaa4271c8db9c4761f89fe0fec058b49b14353d4bd933b48d349e3e"
+}

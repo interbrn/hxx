@@ -1,0 +1,204 @@
+{
+  "selection": "Within each specified class/video/outcome, nearest to median A/B qualified raw score difference among low-score misses",
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/ab_cocoeval_val_test_h4twpktl/official_test/short_edge_raw_g5j0qqia",
+  "examples": [
+    {
+      "image": "person_lost_video2_frame_00683.png",
+      "selected_target": {
+        "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00683.jpg",
+        "image_id": "932",
+        "target_index": "0",
+        "class": "person",
+        "video": "video2",
+        "x1": "273.9996643066406",
+        "y1": "158.00015258789062",
+        "x2": "287.0",
+        "y2": "176.0001678466797",
+        "short_edge_px": "13.000335693359375",
+        "A_post_max_iou": "0.5707657933235168",
+        "A_post_qualified_score": "0.408823162317276",
+        "B_post_max_iou": "0.6629652976989746",
+        "B_post_qualified_score": "0.03806586191058159",
+        "outcome": "lost",
+        "A_matched_score": "0.408823162317276",
+        "A_matched_iou": "0.5707657933235168",
+        "A_reason": "matched_at_budget",
+        "B_matched_score": "",
+        "B_matched_iou": "",
+        "B_reason": "post_box_but_low_score",
+        "A_raw_best_qualified_score": "0.408823162317276",
+        "A_raw_max_iou": "0.6335983872413635",
+        "A_raw_reason": "replay_matched_at_budget",
+        "A_replay_matched": "True",
+        "B_raw_best_qualified_score": "0.03806586191058159",
+        "B_raw_max_iou": "0.7161732912063599",
+        "B_raw_reason": "raw_box_but_low_person_score",
+        "B_replay_matched": "False"
+      },
+      "candidates": {
+        "A": [
+          [
+            272.3547058105469,
+            156.99600219726562,
+            290.0721740722656,
+            180.13632202148438
+          ],
+          0.40841686725616455,
+          0.5707637667655945
+        ],
+        "B": [
+          [
+            273.31170654296875,
+            158.59918212890625,
+            288.0899658203125,
+            181.15127563476562
+          ],
+          0.03827127441763878,
+          0.66326504945755
+        ],
+        "coarse": [
+          [
+            272.52764892578125,
+            159.6488037109375,
+            286.98773193359375,
+            178.16693115234375
+          ],
+          0.004468700382858515,
+          0.7338191866874695
+        ]
+      }
+    },
+    {
+      "image": "fire_recovered_video3_frame_01122.png",
+      "selected_target": {
+        "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01122.jpg",
+        "image_id": "1308",
+        "target_index": "0",
+        "class": "fire",
+        "video": "video3",
+        "x1": "316.0003356933594",
+        "y1": "202.00009155273438",
+        "x2": "326.0003356933594",
+        "y2": "213.000244140625",
+        "short_edge_px": "10.0",
+        "A_post_max_iou": "0.7913107872009277",
+        "A_post_qualified_score": "0.20256556570529938",
+        "B_post_max_iou": "0.834139347076416",
+        "B_post_qualified_score": "0.45534640550613403",
+        "outcome": "recovered",
+        "A_matched_score": "",
+        "A_matched_iou": "",
+        "A_reason": "post_box_but_low_score",
+        "B_matched_score": "0.45534640550613403",
+        "B_matched_iou": "0.834139347076416",
+        "B_reason": "matched_at_budget",
+        "A_raw_best_qualified_score": "0.20256556570529938",
+        "A_raw_max_iou": "0.7913107872009277",
+        "A_raw_reason": "raw_box_but_low_fire_score",
+        "A_replay_matched": "False",
+        "B_raw_best_qualified_score": "0.45534640550613403",
+        "B_raw_max_iou": "0.8354910612106323",
+        "B_raw_reason": "replay_matched_at_budget",
+        "B_replay_matched": "True"
+      },
+      "candidates": {
+        "A": [
+          [
+            315.0303955078125,
+            202.75985717773438,
+            325.36810302734375,
+            213.12997436523438
+          ],
+          0.20327462255954742,
+          0.7910072207450867
+        ],
+        "B": [
+          [
+            315.60992431640625,
+            201.79896545410156,
+            324.8701171875,
+            212.9272918701172
+          ],
+          0.4560387134552002,
+          0.8345975279808044
+        ],
+        "coarse": [
+          [
+            315.5036315917969,
+            202.37106323242188,
+            325.1300354003906,
+            213.78335571289062
+          ],
+          0.5409338474273682,
+          0.7901116609573364
+        ]
+      }
+    },
+    {
+      "image": "fire_lost_video4_frame_02364.png",
+      "selected_target": {
+        "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video4_frame_02364.jpg",
+        "image_id": "2235",
+        "target_index": "0",
+        "class": "fire",
+        "video": "video4",
+        "x1": "259.9996643066406",
+        "y1": "94.00007629394531",
+        "x2": "273.0",
+        "y2": "106.99991607666016",
+        "short_edge_px": "12.999839782714844",
+        "A_post_max_iou": "0.7091639637947083",
+        "A_post_qualified_score": "0.2933720350265503",
+        "B_post_max_iou": "0.6432971954345703",
+        "B_post_qualified_score": "0.02553238905966282",
+        "outcome": "lost",
+        "A_matched_score": "0.2933720350265503",
+        "A_matched_iou": "0.6279651522636414",
+        "A_reason": "matched_at_budget",
+        "B_matched_score": "",
+        "B_matched_iou": "",
+        "B_reason": "post_box_but_low_score",
+        "A_raw_best_qualified_score": "0.2933720350265503",
+        "A_raw_max_iou": "0.7304248809814453",
+        "A_raw_reason": "replay_matched_at_budget",
+        "A_replay_matched": "True",
+        "B_raw_best_qualified_score": "0.02553238905966282",
+        "B_raw_max_iou": "0.7544616460800171",
+        "B_raw_reason": "raw_box_but_low_fire_score",
+        "B_replay_matched": "False"
+      },
+      "candidates": {
+        "A": [
+          [
+            262.47955322265625,
+            92.04179382324219,
+            272.24395751953125,
+            106.09925842285156
+          ],
+          0.29297295212745667,
+          0.6279978156089783
+        ],
+        "B": [
+          [
+            258.741943359375,
+            91.69722747802734,
+            272.3692626953125,
+            109.43175506591797
+          ],
+          0.025528622791171074,
+          0.6435367465019226
+        ],
+        "coarse": [
+          [
+            260.02215576171875,
+            91.27084350585938,
+            273.28240966796875,
+            107.36271667480469
+          ],
+          0.013721809722483158,
+          0.789564311504364
+        ]
+      }
+    }
+  ]
+}

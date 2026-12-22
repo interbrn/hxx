@@ -1,0 +1,36 @@
+{
+  "groups": {
+    "B_avg": "ratio2_cross_layer_ir_p2_avg_residual"
+  },
+  "baseline": "B",
+  "reference_run": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b",
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "allow_shared_gpu": false,
+  "training": {
+    "epochs": 100,
+    "batch": 16,
+    "nbs": 64,
+    "workers": 4,
+    "seed": 0,
+    "cls": 0.5,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.0
+  },
+  "box": 7.5,
+  "dfl": 1.5,
+  "coco_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "train_list_sha256": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+  "val_list_sha256": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+  "initialization_file_sha256": "7f3517acff57893d40291f6ca8d34d1998dd78e9080d3f442eafd72641267f5c",
+  "reference_initialization_file_sha256": "4243b98432456e6c25430015cc04962ef1220a4279affe1aaa0f2fb8be24213a",
+  "shared_init_sha256": "3e592b967969f1861f6dad01514b56918178638f502dd69c7f05c7531986d0a0",
+  "shared_init_includes_projection": true,
+  "git_head": "1cc650b05381e52cd8751f38ff45692ddf0e8f79",
+  "git_status": " M \"docs/2026-12-02_\\345\\215\\217\\350\\256\\256A_2\\346\\257\\2241\\350\\236\\215\\345\\220\\210100\\350\\275\\256\\345\\237\\272\\347\\272\\277\\344\\270\\216\\350\\257\\212\\346\\226\\255.md\"\n M tools/experiment_registry.py\n M tools/ratio2_ab_diagnostics.py\n M train.py\n M ultralytics/models/yolo/detect/train.py\n M ultralytics/nn/tasks.py\n M ultralytics/utils/torch_utils.py\n?? configs/yolov8n_dual_cross_layer_ir_gated_alignment_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_ir_p2_avg_residual_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_ir_p2_peak_preserve_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p23_concat_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p345_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p34_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p35_igate_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p35_peak_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p35_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p3_half_centered_mul_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p3_ir_peak_residual_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p3_pointwise_mul_ratio2.yaml\n?? tests/test_ratio2_complement_eval.py\n?? tests/test_ratio2_complement_runtime.py\n?? tests/test_ratio2_extensions.py\n?? tests/test_ratio2_ir_roi.py\n?? tests/test_ratio2_jkl.py\n?? tests/test_ratio2_p4_score.py\n?? tests/test_ratio2_peakbox.py\n?? tools/ratio2_complement_runtime.py\n?? tools/ratio2_ir_roi.py\n?? tools/ratio2_p4_score.py\n?? tools/ratio2_peakbox.py\n?? tools/run_ratio2_complements.py\n?? tools/run_ratio2_extensions.py\n?? tools/run_ratio2_jkl.py\n?? ultralytics/nn/modules/fusion_jkl.py\n?? ultralytics/nn/modules/fusion_ratio2_extensions.py\n",
+  "evaluation_split": "internal_val"
+}

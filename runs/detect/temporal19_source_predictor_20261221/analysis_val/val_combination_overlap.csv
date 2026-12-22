@@ -1,0 +1,4 @@
+﻿category,base_hits,P3_gain,P4_gain,gain_overlap,gain_union,joint_gain,joint_gain_retained,joint_gain_unique,singles_gain_not_retained,P3_loss,P4_loss,loss_overlap,loss_union,joint_loss,joint_loss_retained,joint_loss_unique,singles_loss_restored
+fire,2665,21,12,8,25,14,10,4,15,42,41,15,68,67,43,24,25
+person,1320,6,13,3,16,6,5,1,11,18,12,6,24,20,14,6,10
+all,3985,27,25,11,41,20,15,5,26,60,53,21,92,87,57,30,35

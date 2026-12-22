@@ -1,0 +1,19 @@
+{
+  "weights": {
+    "four": "afb7ef747cab0d8a074bd8feebe8fbafd57845a868fbb4e5251e36297a6db6e2"
+  },
+  "source_sha256": "91365738efbdcab3bdf33e2f059f04f415f3fa663603a0dc0143c953db8fbf9c",
+  "data": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "selected": {
+    "train": 640,
+    "val": 320,
+    "test": 1713
+  },
+  "gpu": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "pid": 3184846,
+  "check": false
+}

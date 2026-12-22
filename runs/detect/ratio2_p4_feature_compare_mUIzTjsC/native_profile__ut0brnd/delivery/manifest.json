@@ -1,0 +1,206 @@
+{
+  "smoke_test": false,
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "pid": 782036,
+  "groups": [
+    "A",
+    "P2P4_cross"
+  ],
+  "git_sha": "001755bd7d3d484289c8ba5abb56d75b8ef840c8",
+  "source_script_sha256": "daa8d54ecb9e42e2688e5acaa73b25d25ed282cb9efa7e3e2ef0d2255c48da32",
+  "source": "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_modal_bmobg0xv",
+  "weights": {
+    "A": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/A_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b/A/weights/best.pt",
+      "weights_sha256": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "P2P4_cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+      "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    }
+  },
+  "shapes": {
+    "A_IR_P1": [
+      16,
+      120,
+      160
+    ],
+    "A_RGB_P2": [
+      32,
+      120,
+      160
+    ],
+    "A_IR_P2": [
+      32,
+      60,
+      80
+    ],
+    "A_RGB_P3": [
+      64,
+      60,
+      80
+    ],
+    "A_IR_P3": [
+      64,
+      30,
+      40
+    ],
+    "A_RGB_P4": [
+      128,
+      30,
+      40
+    ],
+    "A_IR_P4": [
+      128,
+      15,
+      20
+    ],
+    "A_RGB_P5": [
+      256,
+      15,
+      20
+    ],
+    "A_IR_P5": [
+      256,
+      8,
+      10
+    ],
+    "P2P4_cross_IR_P1": [
+      16,
+      120,
+      160
+    ],
+    "P2P4_cross_RGB_P2": [
+      32,
+      120,
+      160
+    ],
+    "P2P4_cross_IR_P2": [
+      32,
+      60,
+      80
+    ],
+    "P2P4_cross_RGB_P3": [
+      64,
+      60,
+      80
+    ],
+    "P2P4_cross_IR_P3": [
+      64,
+      30,
+      40
+    ],
+    "P2P4_cross_RGB_P4": [
+      128,
+      30,
+      40
+    ],
+    "P2P4_cross_IR_P4": [
+      128,
+      15,
+      20
+    ],
+    "P2P4_cross_RGB_P5": [
+      256,
+      15,
+      20
+    ],
+    "P2P4_cross_IR_P5": [
+      256,
+      8,
+      10
+    ]
+  },
+  "checks": {
+    "A": {
+      "legacy_roi_max_abs_error": 1.823902130126953e-05,
+      "legacy_roi_max_tolerance_ratio": 0.01938430219888687,
+      "state_sha256": "b40a9a52d46c2fc5a91b52e592abf9bcf246ebc26d5a8d5ce487cd0a20cffae4",
+      "state_unchanged": true
+    },
+    "P2P4_cross": {
+      "legacy_roi_max_abs_error": 7.009506225585938e-05,
+      "legacy_roi_max_tolerance_ratio": 0.026969337835907936,
+      "state_sha256": "5ea498f059a97bb870c14289873c8ce6ef244ec05cc0e1cd3e0ccac3a7ea7b7b",
+      "state_unchanged": true
+    }
+  },
+  "sample_lists_sha256": {
+    "train": "7bac2bda4d4d49ab8d44f3505a2a0ffa1b869bb89c703facb1ccc2da8872c327",
+    "val": "bfb99a7f083b82c361a66555d70274c6fb776c47e29677f6d3757ac58c7c64b8",
+    "test": "7a93af1b222f18f4140fb61c990d1ea7eddf7ec287066a843b5c7a3cf7af7293"
+  },
+  "rows": {
+    "train": 2246,
+    "val": 856,
+    "test": 2118
+  },
+  "levels": {
+    "RGB_P2": [
+      "rgb",
+      2,
+      2
+    ],
+    "RGB_P3": [
+      "rgb",
+      3,
+      4
+    ],
+    "RGB_P4": [
+      "rgb",
+      4,
+      6
+    ],
+    "RGB_P5": [
+      "rgb",
+      5,
+      8
+    ],
+    "IR_P1": [
+      "ir",
+      1,
+      0
+    ],
+    "IR_P2": [
+      "ir",
+      2,
+      2
+    ],
+    "IR_P3": [
+      "ir",
+      3,
+      4
+    ],
+    "IR_P4": [
+      "ir",
+      4,
+      6
+    ],
+    "IR_P5": [
+      "ir",
+      5,
+      8
+    ]
+  },
+  "coordinate_rule": "RF centre .5 in branch input; IR area x2 origin1 in RGB pixels; jump=scale*2**level; align_corners=False, border.",
+  "target_definition": "Gaussian bands sigma1-4,4-16 in RGB pixels; actual low IR native320x240. Eight-bin gradient histogram and log band energies; local statistics, not pure texture.",
+  "scope": "Frozen native branches; given-location linear readability and spatial reconstruction; no exclusive texture/semantics labels.",
+  "same_batch_replay_max_error": {
+    "A_train": 0.0,
+    "A_val": 0.0,
+    "A_test": 0.0,
+    "P2P4_cross_train": 0.0,
+    "P2P4_cross_val": 0.0,
+    "P2P4_cross_test": 0.0
+  }
+}

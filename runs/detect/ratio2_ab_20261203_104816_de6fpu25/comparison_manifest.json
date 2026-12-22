@@ -1,0 +1,29 @@
+{
+  "groups": {
+    "A": "ratio2_concat",
+    "B": "ratio2_cross_layer_concat"
+  },
+  "gpus": {
+    "A": {
+      "index": 2,
+      "uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c"
+    },
+    "B": {
+      "index": 3,
+      "uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e"
+    }
+  },
+  "epochs": 40,
+  "batch": 16,
+  "seed": 0,
+  "shared_init_sha256": "d30afd8ad9ad4e899fc27739debec31aba1ad09779adcf5bb4db059c2a20d761",
+  "coco_weights": "/mnt/data/home_data/huangxinxin/undergraduate/.protocol_a_launch_RDJNiW/yolov8n.pt",
+  "coco_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "train_list_sha256": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+  "val_list_sha256": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+  "initialization_file_sha256": "4243b98432456e6c25430015cc04962ef1220a4279affe1aaa0f2fb8be24213a",
+  "reference_run": null,
+  "git_head": "59ea28593317926d45198d7e37a36a4bf0b9b249",
+  "evaluation_split": "internal_val",
+  "dry_run": false
+}

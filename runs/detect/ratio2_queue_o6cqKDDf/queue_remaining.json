@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-14T16:35:11+08:00",
+  "train_gpu0": [],
+  "train_gpu1": [],
+  "train_gpu2": [],
+  "train_gpu3": [],
+  "completed_elsewhere": [
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "retained_group31_stages": [
+    "train",
+    "best",
+    "val",
+    "test"
+  ],
+  "status": "all_completed",
+  "completed_last_group": 31,
+  "results_summary": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results_summary_20261214/results_data.json"
+}

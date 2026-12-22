@@ -1,0 +1,112 @@
+{
+  "smoke_test": false,
+  "targets_only": true,
+  "selected_targets": 33,
+  "trace": {
+    "all_33": {
+      "R1_selected_position": {
+        "targets": 33,
+        "R1_score_median": 0.5281267166137695,
+        "A_score_median": 0.13119682669639587,
+        "A_score_lower": 31,
+        "median_logit_A_minus_R1": -2.01635380089283,
+        "median_dot_A_minus_R1": -2.047605037689209,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 33,
+        "A_qualified": 18
+      },
+      "A_selected_position": {
+        "targets": 33,
+        "R1_score_median": 0.2857692539691925,
+        "A_score_median": 0.08096840977668762,
+        "A_score_lower": 27,
+        "median_logit_A_minus_R1": -1.6585129499435425,
+        "median_dot_A_minus_R1": -1.689763069152832,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 32,
+        "A_qualified": 33
+      }
+    },
+    "video2": {
+      "R1_selected_position": {
+        "targets": 24,
+        "R1_score_median": 0.5225925743579865,
+        "A_score_median": 0.11288248747587204,
+        "A_score_lower": 23,
+        "median_logit_A_minus_R1": -2.346182905137539,
+        "median_dot_A_minus_R1": -2.3774335384368896,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 24,
+        "A_qualified": 15
+      },
+      "A_selected_position": {
+        "targets": 24,
+        "R1_score_median": 0.3549293577671051,
+        "A_score_median": 0.09488964825868607,
+        "A_score_lower": 21,
+        "median_logit_A_minus_R1": -1.7075018286705017,
+        "median_dot_A_minus_R1": -1.7387523651123047,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 23,
+        "A_qualified": 24
+      }
+    },
+    "other_videos": {
+      "R1_selected_position": {
+        "targets": 9,
+        "R1_score_median": 0.5772035717964172,
+        "A_score_median": 0.15205945074558258,
+        "A_score_lower": 8,
+        "median_logit_A_minus_R1": -1.119486689567566,
+        "median_dot_A_minus_R1": -1.1507349014282227,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 9,
+        "A_qualified": 3
+      },
+      "A_selected_position": {
+        "targets": 9,
+        "R1_score_median": 0.16288211941719055,
+        "A_score_median": 0.07806835323572159,
+        "A_score_lower": 6,
+        "median_logit_A_minus_R1": -0.9894255995750427,
+        "median_dot_A_minus_R1": -1.0206737518310547,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 9,
+        "A_qualified": 9
+      }
+    }
+  },
+  "stages": [
+    "FUSED_P2",
+    "NECK_P2",
+    "CLS_BLOCK1",
+    "CLS_BLOCK2"
+  ],
+  "threshold": 0.2510126531124115,
+  "point_probe_definition": "TRAIN ROI-center stride-4 cell features; independently fitted per model/stage, VAL selects regularization, TEST evaluates centers and both models' selected P2 positions",
+  "background_definition": "Reuse archived annotation-excluding ROIs; exclude a background sample when its sampled cell center lies inside any GT box",
+  "interpretation": "Ridge readouts diagnose feature readability. Actual personnel probability exists at the final 1x1 classifier followed by sigmoid. R1/A independently trained. Intermediate readout values are not detector probabilities.",
+  "split_samples": {
+    "test": {
+      "person": 36,
+      "background": 36,
+      "excluded_background_centers": 0
+    }
+  },
+  "weights_sha256": {
+    "R1": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470"
+  },
+  "split_sha256": {
+    "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+    "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+    "test": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425"
+  },
+  "reference_region_sha256": {
+    "train": "553ed97a5c7ed623a21ed95b90cfd4cfc49e3bf06aa88c738f361fa0464924ab",
+    "val": "5191f566c47b0414982dfed3f2ddd2c8bf6f3bc35dd76844dfb5d36dd9a5981c",
+    "test": "3e847deb60d50b597dd910e03ea5c232d77248cefb2a877bd4d3e9b67d415d6b"
+  },
+  "script_sha256": "11cc88632e79b4446b032eac65dc84bf46d7007d631aa32dc457d9def85bf030",
+  "gpu_uuid": null
+}

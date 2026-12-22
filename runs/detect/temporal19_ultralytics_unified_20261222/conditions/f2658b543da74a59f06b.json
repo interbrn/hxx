@@ -1,0 +1,161 @@
+{
+  "source_batch": "temporal19_20261215_223002_WyTgo4x7",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/coco_reval/temporal_input_up/predictions.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/coco_reval/temporal_input_up/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "0a4853ef996514a2ed8639d46e2d7f2972d226cc2e794d2ce1119898bdf1fc3c",
+    "gt_sha256": "b5e4a8b1c24524f974b5043b4fcc63e361e0158ad866ec8c6da297226fd25953",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": null,
+  "archived_overall_AP": 45.22188596425053,
+  "replay_difference_pp": -0.0004196616331952896,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 40.34918299427271,
+      "AP50": 78.93942461358617,
+      "AP75": 37.35042450595999
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 50.09374961096198,
+      "AP50": 91.23504348577804,
+      "AP75": 50.15515116837776
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 45.22146630261734,
+      "AP50": 85.08723404968211,
+      "AP75": 43.752787837168874
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 35.37851894304349,
+      "AP50": 70.88362462667894,
+      "AP75": 30.64471988822709
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 32.20307124350242,
+      "AP50": 78.9035900242552,
+      "AP75": 17.475251170933948
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 33.790795093272955,
+      "AP50": 74.89360732546707,
+      "AP75": 24.05998552958052
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 43.852381884490626,
+      "AP50": 83.60900288441852,
+      "AP75": 40.239368616896506
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 48.29663255034706,
+      "AP50": 92.65151640661142,
+      "AP75": 46.08383754557484
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 46.074507217418834,
+      "AP50": 88.13025964551497,
+      "AP75": 43.16160308123567
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 40.745014822970205,
+      "AP50": 79.1480116420501,
+      "AP75": 36.750042167682544
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 41.296146250451784,
+      "AP50": 86.43448178143488,
+      "AP75": 33.772408651719644
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 41.02058053671098,
+      "AP50": 82.79124671174249,
+      "AP75": 35.26122540970109
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 44.1104970601518,
+      "AP50": 81.50415537129405,
+      "AP75": 46.29008419475516
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 63.86856929657666,
+      "AP50": 98.23893494694312,
+      "AP75": 75.79414464325693
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 53.989533178364226,
+      "AP50": 89.87154515911858,
+      "AP75": 61.04211441900604
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 8.9082280088353,
+      "AP50": 23.603550295857982,
+      "AP75": 0.8885456110154906
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 83.90545238095237,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 46.406840194893846,
+      "AP50": 61.551775147928986,
+      "AP75": 50.194272805507744
+    }
+  ]
+}

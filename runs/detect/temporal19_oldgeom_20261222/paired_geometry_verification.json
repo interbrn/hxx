@@ -1,0 +1,12 @@
+{
+  "seeds": 8,
+  "geometric_params": {
+    "degrees": 8.0,
+    "shear": 2.0,
+    "perspective": 0.0003
+  },
+  "max_rgb_ir_pixel_deviation": 0,
+  "max_bbox_corner_error_px": 0.0,
+  "same_matrix_verified": true,
+  "note": "identical synthetic modalities; real RandomPerspective and its box transform; full-size perspective branch"
+}

@@ -1,0 +1,63 @@
+{
+  "group": "C_s1",
+  "checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/C_s1/weights/best.pt",
+  "device": "",
+  "counts": {
+    "images": 1713,
+    "annotations": 2749,
+    "label_counts": {
+      "1": 1805,
+      "2": 944
+    },
+    "test_sha256": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "predictions": 10297,
+  "inference": {
+    "imgsz": [
+      480,
+      640
+    ],
+    "batch": 1,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false
+  },
+  "cocoeval": {
+    "AP50-95": 0.4127348949884301,
+    "AP50": 0.8535589201352454,
+    "AP75": 0.34069947935484896,
+    "AP_small": 0.38054810070332173,
+    "AP_medium": 0.47439781207882326,
+    "AP_large": 0.41613099771515616,
+    "max_dets": [
+      1,
+      10,
+      100
+    ],
+    "per_class": {
+      "fire": {
+        "AP50-95": 0.3533786322192339,
+        "AP_small": 0.3684032965975833
+      },
+      "person": {
+        "AP50-95": 0.4720911577576264,
+        "AP_small": 0.39269290480906005
+      }
+    }
+  },
+  "ultralytics_same_pass": {
+    "metrics/precision(B)": 0.8758774488673954,
+    "metrics/recall(B)": 0.8005280850478012,
+    "metrics/mAP50(B)": 0.8649691988751057,
+    "metrics/mAP50-95(B)": 0.43086297875240326,
+    "fitness": 0.6350278660482935
+  },
+  "ultralytics_original": {
+    "metrics/precision(B)": 0.8758774488673954,
+    "metrics/recall(B)": 0.8005280850478012,
+    "metrics/mAP50(B)": 0.8649691988751057,
+    "metrics/mAP50-95(B)": 0.43086297875240326,
+    "fitness": 0.6350278660482935
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "base_checkpoint": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/temporal_feature_up/weights/best.pt",
+  "base_sha256": "7285234e15ab4e0d2a6f059c27a06204e0fa36812794507e72d519862cb0773e",
+  "base_state_sha256": "5fca8e556e3df488584fc47c86a814f4800a048737281ddf1038fa08a5b283af",
+  "data_sha256": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "latest_args": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross_p4_20261220/four/args.yaml",
+  "routes": {
+    "SS": [],
+    "XS": [
+      "p3"
+    ],
+    "SX": [
+      "p4"
+    ],
+    "XX": [
+      "p3",
+      "p4"
+    ]
+  },
+  "adapter_form": "1x1 bias-free; same grouped 2 identity init; cross dense 32/64 in; equal trainable parameters per position",
+  "frozen": "all C parameters and BN buffers; original detection loss; raw head training flag only",
+  "training_route_schedule": "balanced one route per augmented batch; rotate start each epoch",
+  "selection": "single shared checkpoint selected by mean four-route VAL Ultralytics mAP50-95; final COCO ranking VAL before TEST",
+  "test_policy": "current TEST previously explored; after VAL ranking only retrospective comparison on this batch",
+  "check": true
+}

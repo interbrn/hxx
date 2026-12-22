@@ -1,0 +1,48 @@
+{
+  "number": 13,
+  "group": "K_P2cross_mul",
+  "kind": "train",
+  "changes": {
+    "interaction": {
+      "p3": "multiply"
+    }
+  },
+  "reference": {
+    "group": "K_P2cross",
+    "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross/weights/best.pt",
+    "weights_sha256": "634057b4ed896dabeaa00d7d0abc395cc89c26f8830841b8eb638b9d39f7b1e9",
+    "training_manifest": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross/experiment_manifest.json",
+    "split_sha256": {
+      "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+      "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+    },
+    "initialization_sha256": "0fc3b390bd445f26e33ab57d61096c06478f5567300398122d9f92a743a99398"
+  },
+  "git_head": "8ccdd04f4e711c1595cdb595f2ce910632a2b9cd",
+  "git_status": [
+    "?? tests/test_ratio2_night_queue.py",
+    "?? tools/ratio2_lab/night_queue.py",
+    "?? tools/ratio2_lab/night_resume.py"
+  ],
+  "lab_source_sha256": {
+    "__main__.py": "25f2241c66815751e444b6af9886f7744d01166334c0ca779ec9d6948f5c8501",
+    "archive.py": "b53f5b3f5aa6f45bc3b6650e3527a90a29046f15feaddcd19e76e9572bd6c054",
+    "catalog.py": "3f1307e7e5f9c2b07e11282e10ffbe785032040fc8fd67c0048228bd213794c6",
+    "evaluate.py": "30a8c26f3c4baf373525f26f3424fed31f07bb1851d9d30bad1592f2d01564c4",
+    "fusion.py": "719377dd7eda0a2ab391fe6348b69dca29be3d2204ac0025f292e3618f1bc87c",
+    "model.py": "fe9dfd732fda1cc9968b902c0f201d6a7e862c0f7982c4d5cc916435b81b6647",
+    "night_queue.py": "b9effe75d2be5b86cffb09679891966bb3b8f7bbb0562d6e3244ee614bba2fa7",
+    "night_resume.py": "d6600266831ca341fdcb867f2161fcf15582e6203bbc1494781f2382b36bbb0c",
+    "output.py": "b64b27d71e41f6b80dd79e0323195c2752c300970a4d32fa4f849717619436c9",
+    "probe.py": "c864660ce8a281b264bb82539f2b99fa400f638759aba1646cbd0d0a11e3c524",
+    "score.py": "28c8800107709a52d4288571964eb1f152634daf9326c3933dc3a56cc35ee13a",
+    "train.py": "03d27430117b7b795769e264bb9b00ec1f54309444c89fcc3ad99e15e2fcb1d0"
+  },
+  "test_list_sha256": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425",
+  "phase": "eval",
+  "split": "test",
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results/K_P2cross_mul/train_vlx30x9x/K_P2cross_mul/weights/best.pt",
+  "weights_sha256": "476a1121f26a76c5f66aac26eb2a5c468de55370ac5b9846bf3d215fed4f0c79",
+  "smoke_images": null
+}

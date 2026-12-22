@@ -1,0 +1,7 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate/.protocol_a_launch_RDJNiW/yolov8n.pt",
+  "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "transferred_tensors_elements": {
+    "backbone_with_sppf": 1277707
+  }
+}

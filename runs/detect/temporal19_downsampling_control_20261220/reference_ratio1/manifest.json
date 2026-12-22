@@ -1,0 +1,14 @@
+{
+  "gpu": "GPU-828607de-8143-5f02-3e39-7dbd10e93655",
+  "pid": 2072348,
+  "weights": [
+    "A_ratio1"
+  ],
+  "splits": {
+    "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+    "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+    "test": "c085c512633858eb3df15d9248efc5e95e4a7075b2c6a9aa53e93d93da034e54"
+  },
+  "script_sha256": "19c5286c102896430c27e8018729d396ad93ba0b5fec6a45d1990bcd479a0812",
+  "check": false
+}

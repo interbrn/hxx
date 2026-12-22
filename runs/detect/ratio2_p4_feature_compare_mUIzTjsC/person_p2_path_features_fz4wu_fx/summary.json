@@ -1,0 +1,165 @@
+{
+  "smoke_test": false,
+  "targets_only": false,
+  "selected_targets": 33,
+  "trace": {
+    "all_33": {
+      "R1_selected_position": {
+        "targets": 33,
+        "R1_score_median": 0.5279319286346436,
+        "A_score_median": 0.13155397772789001,
+        "A_score_lower": 31,
+        "median_logit_A_minus_R1": -2.010406970977783,
+        "median_dot_A_minus_R1": -2.041497230529785,
+        "median_operator_response_A_minus_R1": -2.041656970977783,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 33,
+        "A_qualified": 18,
+        "both_qualified_targets": 18,
+        "R1_score_median_both_qualified": 0.522923469543457,
+        "A_score_median_both_qualified": 0.07385814376175404,
+        "A_score_lower_both_qualified": 18,
+        "median_logit_A_minus_R1_both_qualified": -2.780322551727295
+      },
+      "A_selected_position": {
+        "targets": 33,
+        "R1_score_median": 0.2852049171924591,
+        "A_score_median": 0.0806782990694046,
+        "A_score_lower": 27,
+        "median_logit_A_minus_R1": -1.6595282554626465,
+        "median_dot_A_minus_R1": -1.6907238960266113,
+        "median_operator_response_A_minus_R1": -1.6907782554626465,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 32,
+        "A_qualified": 33,
+        "both_qualified_targets": 32,
+        "R1_score_median_both_qualified": 0.28803230822086334,
+        "A_score_median_both_qualified": 0.09466654062271118,
+        "A_score_lower_both_qualified": 26,
+        "median_logit_A_minus_R1_both_qualified": -1.6192185878753662
+      }
+    },
+    "video2": {
+      "R1_selected_position": {
+        "targets": 24,
+        "R1_score_median": 0.5227071046829224,
+        "A_score_median": 0.11290979012846947,
+        "A_score_lower": 23,
+        "median_logit_A_minus_R1": -2.343243360519409,
+        "median_dot_A_minus_R1": -2.3749332427978516,
+        "median_operator_response_A_minus_R1": -2.374493360519409,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 24,
+        "A_qualified": 15,
+        "both_qualified_targets": 15,
+        "R1_score_median_both_qualified": 0.5320571064949036,
+        "A_score_median_both_qualified": 0.052807893604040146,
+        "A_score_lower_both_qualified": 15,
+        "median_logit_A_minus_R1_both_qualified": -2.99428653717041
+      },
+      "A_selected_position": {
+        "targets": 24,
+        "R1_score_median": 0.3547306954860687,
+        "A_score_median": 0.09466654062271118,
+        "A_score_lower": 21,
+        "median_logit_A_minus_R1": -1.7075984477996826,
+        "median_dot_A_minus_R1": -1.7390694618225098,
+        "median_operator_response_A_minus_R1": -1.7388484477996826,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 23,
+        "A_qualified": 24,
+        "both_qualified_targets": 23,
+        "R1_score_median_both_qualified": 0.39582979679107666,
+        "A_score_median_both_qualified": 0.10865478217601776,
+        "A_score_lower_both_qualified": 20,
+        "median_logit_A_minus_R1_both_qualified": -1.6595282554626465
+      }
+    },
+    "other_videos": {
+      "R1_selected_position": {
+        "targets": 9,
+        "R1_score_median": 0.5772186517715454,
+        "A_score_median": 0.15258954465389252,
+        "A_score_lower": 8,
+        "median_logit_A_minus_R1": -1.1171989440917969,
+        "median_dot_A_minus_R1": -1.1490087509155273,
+        "median_operator_response_A_minus_R1": -1.1484489440917969,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 9,
+        "A_qualified": 3,
+        "both_qualified_targets": 3,
+        "R1_score_median_both_qualified": 0.3548527956008911,
+        "A_score_median_both_qualified": 0.09831324964761734,
+        "A_score_lower_both_qualified": 3,
+        "median_logit_A_minus_R1_both_qualified": -1.618332862854004
+      },
+      "A_selected_position": {
+        "targets": 9,
+        "R1_score_median": 0.16318123042583466,
+        "A_score_median": 0.07808537036180496,
+        "A_score_lower": 6,
+        "median_logit_A_minus_R1": -0.9900751113891602,
+        "median_dot_A_minus_R1": -1.0214381217956543,
+        "median_operator_response_A_minus_R1": -1.0213251113891602,
+        "readout_bias_A_minus_R1": 0.03125,
+        "R1_qualified": 9,
+        "A_qualified": 9,
+        "both_qualified_targets": 9,
+        "R1_score_median_both_qualified": 0.16318123042583466,
+        "A_score_median_both_qualified": 0.07808537036180496,
+        "A_score_lower_both_qualified": 6,
+        "median_logit_A_minus_R1_both_qualified": -0.9900751113891602
+      }
+    }
+  },
+  "stages": [
+    "FUSED_P2",
+    "NECK_P2",
+    "CLS_BLOCK1",
+    "CLS_BLOCK2"
+  ],
+  "threshold": 0.2510126531124115,
+  "point_probe_definition": "TRAIN ROI-center stride-4 cell features; independently fitted per model/stage, VAL selects regularization, TEST evaluates centers and both models' selected P2 positions",
+  "background_definition": "Reuse archived annotation-excluding ROIs; exclude a background sample when its sampled cell center lies inside any GT box",
+  "interpretation": "Ridge readouts diagnose feature readability. Actual personnel probability exists at the final 1x1 classifier followed by sigmoid. R1/A independently trained. Intermediate readout values are not detector probabilities.",
+  "split_samples": {
+    "train": {
+      "person": 3451,
+      "background": 7565,
+      "excluded_background_centers": 0
+    },
+    "val": {
+      "person": 633,
+      "background": 1357,
+      "excluded_background_centers": 0
+    },
+    "test": {
+      "person": 1739,
+      "background": 3862,
+      "excluded_background_centers": 0
+    }
+  },
+  "weights_sha256": {
+    "R1": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470"
+  },
+  "split_sha256": {
+    "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+    "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+    "test": "89d629b22385741ae3f295151d831785bfc604718fd22ef113d0684e42d45425"
+  },
+  "reference_region_sha256": {
+    "train": "553ed97a5c7ed623a21ed95b90cfd4cfc49e3bf06aa88c738f361fa0464924ab",
+    "val": "5191f566c47b0414982dfed3f2ddd2c8bf6f3bc35dd76844dfb5d36dd9a5981c",
+    "test": "3e847deb60d50b597dd910e03ea5c232d77248cefb2a877bd4d3e9b67d415d6b"
+  },
+  "script_sha256": "f47234bce957e9b104a7052fa8f7bb6fed95e8ddb4767c09110303411efd2a18",
+  "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "logit_validation": {
+    "method": "Same-shape conv2d using the production backend and precision",
+    "cudnn_allow_tf32": true,
+    "matmul_allow_tf32": false,
+    "point_dot_residual": "CSV logit_reconstruction_abs_error measures the separate FP32 dot versus the actual operator logit; operator_weighted_response equals actual logit minus bias"
+  },
+  "probe_results": "stage_probes.json"
+}

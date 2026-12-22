@@ -1,0 +1,161 @@
+{
+  "source_batch": "temporal19_multiseed_mechanism_20261222",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed1/E_pred.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed1/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "ea0499c2c95f09a38cd8e0218a75cd934bf463fb25069d4898dc2b0c3baf7708",
+    "gt_sha256": "03f341993d1a6c81ac3d05a3bff02a087ae23f4a2dcc0a5ab433e537f3db1934",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed1/E_targets.csv",
+  "archived_overall_AP": null,
+  "replay_difference_pp": null,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 40.283444597439974,
+      "AP50": 78.86406927047263,
+      "AP75": 35.98481547548353
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 51.351292082594235,
+      "AP50": 92.02627016952498,
+      "AP75": 53.6902240838871
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 45.817368340017104,
+      "AP50": 85.4451697199988,
+      "AP75": 44.83751977968532
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 35.1794234563941,
+      "AP50": 70.38589326145997,
+      "AP75": 30.382386346211387
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 27.96164884424751,
+      "AP50": 76.95226925194613,
+      "AP75": 12.611577168249827
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 31.570536150320805,
+      "AP50": 73.66908125670305,
+      "AP75": 21.496981757230607
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 44.08982547490326,
+      "AP50": 82.91393103379554,
+      "AP75": 41.97920071469953
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 49.057759810883454,
+      "AP50": 92.07699108268962,
+      "AP75": 48.82666801759738
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 46.57379264289335,
+      "AP50": 87.49546105824257,
+      "AP75": 45.40293436614845
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 40.76669711256615,
+      "AP50": 78.81797868587086,
+      "AP75": 37.45572515306922
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 40.949517516223686,
+      "AP50": 86.74412468876527,
+      "AP75": 34.246918136180085
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 40.85810731439491,
+      "AP50": 82.78105168731807,
+      "AP75": 35.85132164462465
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 45.295760446115395,
+      "AP50": 83.64579158856411,
+      "AP75": 42.00015565673031
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 67.23440764114852,
+      "AP50": 98.7520526073142,
+      "AP75": 82.74671954786588
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 56.26508404363195,
+      "AP50": 91.19892209793916,
+      "AP75": 62.37343760229809
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 0.0,
+      "AP50": 0.0,
+      "AP75": 0.0
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 82.29547973238883,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 41.147739866194414,
+      "AP50": 49.75,
+      "AP75": 49.75
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "updated_utc": "2026-12-22T11:27:51.090253+00:00",
+  "completed_conditions": 160,
+  "source_batches": [
+    "p5_neck_intervention_20261219",
+    "source_pair_local_intervention",
+    "temporal19_20261215_223002_WyTgo4x7",
+    "temporal19_cross3_fixed_20261219",
+    "temporal19_cross6_20261218",
+    "temporal19_cross_p34_20261220",
+    "temporal19_cross_p4_20261220",
+    "temporal19_deep_layer_contribution_20261220",
+    "temporal19_downsampling_control_20261220",
+    "temporal19_multiseed_20261221",
+    "temporal19_multiseed_mechanism_20261222",
+    "temporal19_old_new_common_test_20261221",
+    "temporal19_oldgeom_20261222",
+    "temporal19_p2_restoration_20261220",
+    "temporal19_p34_lost_analysis_20261221",
+    "temporal19_p34_p4_diagnostics_20261220",
+    "temporal19_source_predictor_20261221",
+    "temporal_ab_diagnostics_20261218",
+    "temporal_cde_diagnostics_20261218",
+    "temporal_cross3_fixed_diagnostics",
+    "temporal_cross6_diagnostics_20261219"
+  ],
+  "errors": [],
+  "main_models": 26,
+  "archived_comparisons": 53,
+  "max_abs_replay_difference_pp": 0.010920785471363104,
+  "evaluator": "Repository Ultralytics 8.3.63 matching and compute_ap",
+  "area_extension": "Global matching, ignore matches to out-of-bin GT and unmatched out-of-bin predictions; upper area bounds exclusive",
+  "sizes_rgb_pixels_squared": {
+    "tiny": [
+      0,
+      256
+    ],
+    "small": [
+      256,
+      1024
+    ],
+    "medium": [
+      1024,
+      9216
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+name: RGBT-3M
+protocol: rgbt3m_temporal
+path: /path/to/RGBT-3M
+train: /home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal19_20261215_223002_WyTgo4x7_temporal_feature_up_train.txt
+val: /home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal19_20261215_223002_WyTgo4x7_temporal_feature_up_val.txt
+test: /home/huangxinxin/undergraduate-github/runs/detect/temporal19_20261215_223002_WyTgo4x7/inputs/temporal19_20261215_223002_WyTgo4x7_temporal_feature_up_test.txt
+nc: 2
+names:
+  0: fire
+  1: person
+input_channels: 6
+input_mode: dual_input
+rgb_dir: RGB
+thermal_dir: IR
+label_dir: labels_fire_person
+image_ext: .jpg
+img_size:
+- 480
+- 640
+format: yolo
+resolution_ratio: 2
+rgb_size:
+- 480
+- 640
+ir_size:
+- 240
+- 320
+ir_interpolation: area
+ir_antialias: true

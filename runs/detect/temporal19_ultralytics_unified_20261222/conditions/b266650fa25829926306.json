@@ -1,0 +1,161 @@
+{
+  "source_batch": "source_pair_local_intervention",
+  "prediction": "/home/huangxinxin/undergraduate-github/runs/detect/source_pair_local_intervention/source_full/C_pred.json",
+  "ground_truth": "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_mechanism_20261222/seed0/ground_truth.json",
+  "images": 1713,
+  "annotations": 2749,
+  "signature": {
+    "pred_sha256": "17f603406ad50d7c82cc48b58d499a0d30773ae1c12779fa0fbdbd13d3c9f236",
+    "gt_sha256": "03f341993d1a6c81ac3d05a3bff02a087ae23f4a2dcc0a5ab433e537f3db1934",
+    "evaluator_sha256": "b066ca0a6a8ae553234172c7672c071bf49dee1c3e764a190912294fc0519313"
+  },
+  "frame_order_check": "/home/huangxinxin/undergraduate-github/runs/detect/source_pair_local_intervention/source_full/C_detections.csv",
+  "archived_overall_AP": 44.59260020423705,
+  "replay_difference_pp": 7.105427357601002e-15,
+  "metrics": [
+    {
+      "class": "fire",
+      "area": "all",
+      "n": 1805,
+      "AP": 39.018584228830434,
+      "AP50": 79.76340034384923,
+      "AP75": 32.31056078107892
+    },
+    {
+      "class": "person",
+      "area": "all",
+      "n": 944,
+      "AP": 50.16661617964366,
+      "AP50": 91.71978379780768,
+      "AP75": 49.90691531486156
+    },
+    {
+      "class": "overall",
+      "area": "all",
+      "n": 2749,
+      "AP": 44.59260020423706,
+      "AP50": 85.74159207082846,
+      "AP75": 41.10873804797024
+    },
+    {
+      "class": "fire",
+      "area": "tiny",
+      "n": 490,
+      "AP": 35.095848845159004,
+      "AP50": 71.96542935202889,
+      "AP75": 31.001962829520664
+    },
+    {
+      "class": "person",
+      "area": "tiny",
+      "n": 266,
+      "AP": 29.357664527941314,
+      "AP50": 78.72541554459092,
+      "AP75": 14.500543888140772
+    },
+    {
+      "class": "overall",
+      "area": "tiny",
+      "n": 756,
+      "AP": 32.22675668655016,
+      "AP50": 75.3454224483099,
+      "AP75": 22.751253358830716
+    },
+    {
+      "class": "fire",
+      "area": "small",
+      "n": 905,
+      "AP": 43.34712173186115,
+      "AP50": 84.43907897333334,
+      "AP75": 37.270683834237715
+    },
+    {
+      "class": "person",
+      "area": "small",
+      "n": 348,
+      "AP": 49.16805799020367,
+      "AP50": 94.3087748260677,
+      "AP75": 46.48610103222207
+    },
+    {
+      "class": "overall",
+      "area": "small",
+      "n": 1253,
+      "AP": 46.257589861032415,
+      "AP50": 89.37392689970052,
+      "AP75": 41.87839243322989
+    },
+    {
+      "class": "fire",
+      "area": "small_combined",
+      "n": 1395,
+      "AP": 40.37276260809611,
+      "AP50": 80.16270323765681,
+      "AP75": 34.644441754292274
+    },
+    {
+      "class": "person",
+      "area": "small_combined",
+      "n": 614,
+      "AP": 41.08290243605198,
+      "AP50": 87.88993288494292,
+      "AP75": 33.123507625740444
+    },
+    {
+      "class": "overall",
+      "area": "small_combined",
+      "n": 2009,
+      "AP": 40.727832522074046,
+      "AP50": 84.02631806129988,
+      "AP75": 33.88397469001636
+    },
+    {
+      "class": "fire",
+      "area": "medium",
+      "n": 402,
+      "AP": 39.595617485858654,
+      "AP50": 81.50150636185315,
+      "AP75": 32.483163063769645
+    },
+    {
+      "class": "person",
+      "area": "medium",
+      "n": 317,
+      "AP": 64.75008901839534,
+      "AP50": 97.15560624067659,
+      "AP75": 76.16560499188762
+    },
+    {
+      "class": "overall",
+      "area": "medium",
+      "n": 719,
+      "AP": 52.17285325212699,
+      "AP50": 89.32855630126485,
+      "AP75": 54.32438402782863
+    },
+    {
+      "class": "fire",
+      "area": "large",
+      "n": 8,
+      "AP": 0.0,
+      "AP50": 0.0,
+      "AP75": 0.0
+    },
+    {
+      "class": "person",
+      "area": "large",
+      "n": 13,
+      "AP": 82.96848268398269,
+      "AP50": 99.5,
+      "AP75": 99.5
+    },
+    {
+      "class": "overall",
+      "area": "large",
+      "n": 21,
+      "AP": 41.48424134199134,
+      "AP50": 49.75,
+      "AP75": 49.75
+    }
+  ]
+}

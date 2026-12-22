@@ -1,0 +1,4194 @@
+{
+  "split": "official_test",
+  "threshold": 0.2510126531124115,
+  "raised_A_threshold": 0.329995334148407,
+  "low_overlap_cutoff": 0.1,
+  "counts": {
+    "R1": {
+      "near_person": 34,
+      "duplicate": 26,
+      "low_overlap_with_all_labels": 210
+    },
+    "A": {
+      "near_person": 52,
+      "duplicate": 14,
+      "low_overlap_with_all_labels": 245
+    }
+  },
+  "candidates": [
+    {
+      "id": 0,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01030.jpg",
+      "image_id": 139,
+      "video": "video10",
+      "box": [
+        0.09127616882324219,
+        230.6864013671875,
+        30.193134307861328,
+        263.9542236328125
+      ],
+      "score": 0.7253949046134949,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.609705924987793
+    },
+    {
+      "id": 1,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01032.jpg",
+      "image_id": 140,
+      "video": "video10",
+      "box": [
+        0.0,
+        233.58505249023438,
+        36.3587646484375,
+        266.2461242675781
+      ],
+      "score": 0.8098355531692505,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7560558915138245
+    },
+    {
+      "id": 2,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01034.jpg",
+      "image_id": 141,
+      "video": "video10",
+      "box": [
+        0.0,
+        233.54229736328125,
+        35.462181091308594,
+        266.329345703125
+      ],
+      "score": 0.7999542355537415,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7883952856063843
+    },
+    {
+      "id": 3,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01354.jpg",
+      "image_id": 189,
+      "video": "video10",
+      "box": [
+        86.81884765625,
+        241.5977020263672,
+        125.88345336914062,
+        281.77178955078125
+      ],
+      "score": 0.8585566282272339,
+      "max_gt_iou": 0.05169468745589256,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.8412941694259644
+    },
+    {
+      "id": 4,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01552.jpg",
+      "image_id": 218,
+      "video": "video10",
+      "box": [
+        132.986572265625,
+        0.3061408996582031,
+        160.84625244140625,
+        50.00502014160156
+      ],
+      "score": 0.323829710483551,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.05597108229994774
+    },
+    {
+      "id": 5,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_01694.jpg",
+      "image_id": 240,
+      "video": "video10",
+      "box": [
+        0.24112319946289062,
+        251.10418701171875,
+        36.798553466796875,
+        285.46856689453125
+      ],
+      "score": 0.5865656733512878,
+      "max_gt_iou": 0.06270509958267212,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.24407167732715607
+    },
+    {
+      "id": 6,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00394.jpg",
+      "image_id": 262,
+      "video": "video1",
+      "box": [
+        333.44122314453125,
+        0.18045997619628906,
+        376.877685546875,
+        16.905702590942383
+      ],
+      "score": 0.593867838382721,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7400903701782227
+    },
+    {
+      "id": 7,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00396.jpg",
+      "image_id": 263,
+      "video": "video1",
+      "box": [
+        337.33050537109375,
+        0.0002384185791015625,
+        375.54364013671875,
+        21.979188919067383
+      ],
+      "score": 0.7618846893310547,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7867716550827026
+    },
+    {
+      "id": 8,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00734.jpg",
+      "image_id": 313,
+      "video": "video1",
+      "box": [
+        326.29254150390625,
+        0.0,
+        364.15899658203125,
+        27.81280517578125
+      ],
+      "score": 0.773551344871521,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.41378918290138245
+    },
+    {
+      "id": 9,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00736.jpg",
+      "image_id": 314,
+      "video": "video1",
+      "box": [
+        326.30352783203125,
+        0.0,
+        363.50714111328125,
+        28.732284545898438
+      ],
+      "score": 0.7707326412200928,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5597525835037231
+    },
+    {
+      "id": 10,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00738.jpg",
+      "image_id": 315,
+      "video": "video1",
+      "box": [
+        326.125732421875,
+        0.0,
+        362.711181640625,
+        28.57213592529297
+      ],
+      "score": 0.7696758508682251,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6485093832015991
+    },
+    {
+      "id": 11,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00756.jpg",
+      "image_id": 317,
+      "video": "video1",
+      "box": [
+        328.6068115234375,
+        0.0474090576171875,
+        365.324951171875,
+        24.34129524230957
+      ],
+      "score": 0.2956589162349701,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.15033896267414093
+    },
+    {
+      "id": 12,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00758.jpg",
+      "image_id": 318,
+      "video": "video1",
+      "box": [
+        329.12860107421875,
+        0.0,
+        364.810791015625,
+        24.376523971557617
+      ],
+      "score": 0.4883982837200165,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.30814021825790405
+    },
+    {
+      "id": 13,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00774.jpg",
+      "image_id": 319,
+      "video": "video1",
+      "box": [
+        325.8936767578125,
+        0.0,
+        362.40106201171875,
+        28.776660919189453
+      ],
+      "score": 0.7447027564048767,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6614542603492737
+    },
+    {
+      "id": 14,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00776.jpg",
+      "image_id": 320,
+      "video": "video1",
+      "box": [
+        326.3856201171875,
+        0.0,
+        362.235107421875,
+        28.82204246520996
+      ],
+      "score": 0.6726232171058655,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.354810893535614
+    },
+    {
+      "id": 15,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00676.jpg",
+      "image_id": 305,
+      "video": "video1",
+      "box": [
+        329.455078125,
+        0.18613052368164062,
+        364.2393798828125,
+        22.867773056030273
+      ],
+      "score": 0.6100220084190369,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.11363577097654343
+    },
+    {
+      "id": 16,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00678.jpg",
+      "image_id": 306,
+      "video": "video1",
+      "box": [
+        328.733154296875,
+        0.03285408020019531,
+        364.667724609375,
+        23.353599548339844
+      ],
+      "score": 0.6677492260932922,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.12434098869562149
+    },
+    {
+      "id": 17,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00694.jpg",
+      "image_id": 307,
+      "video": "video1",
+      "box": [
+        328.73199462890625,
+        0.0,
+        364.98876953125,
+        26.6495361328125
+      ],
+      "score": 0.7407426834106445,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3841005265712738
+    },
+    {
+      "id": 18,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00696.jpg",
+      "image_id": 308,
+      "video": "video1",
+      "box": [
+        328.4674987792969,
+        0.0,
+        364.9532775878906,
+        27.948633193969727
+      ],
+      "score": 0.7796618342399597,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.26736631989479065
+    },
+    {
+      "id": 19,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00698.jpg",
+      "image_id": 309,
+      "video": "video1",
+      "box": [
+        328.58245849609375,
+        0.0,
+        364.72174072265625,
+        28.583829879760742
+      ],
+      "score": 0.7850494384765625,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.4870336353778839
+    },
+    {
+      "id": 20,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00714.jpg",
+      "image_id": 310,
+      "video": "video1",
+      "box": [
+        329.95037841796875,
+        0.0,
+        362.98297119140625,
+        29.108657836914062
+      ],
+      "score": 0.6225187182426453,
+      "max_gt_iou": 0.01351217646151781,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3926551938056946
+    },
+    {
+      "id": 21,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00716.jpg",
+      "image_id": 311,
+      "video": "video1",
+      "box": [
+        330.01727294921875,
+        0.0,
+        367.03289794921875,
+        29.601205825805664
+      ],
+      "score": 0.40599575638771057,
+      "max_gt_iou": 0.0001769081864040345,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.19115576148033142
+    },
+    {
+      "id": 22,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00618.jpg",
+      "image_id": 297,
+      "video": "video1",
+      "box": [
+        338.13201904296875,
+        0.030233383178710938,
+        374.53265380859375,
+        26.725980758666992
+      ],
+      "score": 0.732481062412262,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5329604744911194
+    },
+    {
+      "id": 23,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00654.jpg",
+      "image_id": 301,
+      "video": "video1",
+      "box": [
+        327.7392578125,
+        0.0,
+        363.78253173828125,
+        27.331401824951172
+      ],
+      "score": 0.7604954242706299,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.15184828639030457
+    },
+    {
+      "id": 24,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00656.jpg",
+      "image_id": 302,
+      "video": "video1",
+      "box": [
+        329.391845703125,
+        0.0,
+        365.3480224609375,
+        26.85377311706543
+      ],
+      "score": 0.7061737775802612,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.12373971194028854
+    },
+    {
+      "id": 25,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00658.jpg",
+      "image_id": 303,
+      "video": "video1",
+      "box": [
+        328.17779541015625,
+        0.17367935180664062,
+        363.62481689453125,
+        23.22538185119629
+      ],
+      "score": 0.5498197674751282,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.09460918605327606
+    },
+    {
+      "id": 26,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00674.jpg",
+      "image_id": 304,
+      "video": "video1",
+      "box": [
+        327.8965148925781,
+        0.23383331298828125,
+        367.3621520996094,
+        22.68471908569336
+      ],
+      "score": 0.5786441564559937,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3258171081542969
+    },
+    {
+      "id": 27,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00614.jpg",
+      "image_id": 295,
+      "video": "video1",
+      "box": [
+        342.7109375,
+        0.0,
+        376.9527587890625,
+        27.622512817382812
+      ],
+      "score": 0.6608006358146667,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.713796079158783
+    },
+    {
+      "id": 28,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00616.jpg",
+      "image_id": 296,
+      "video": "video1",
+      "box": [
+        342.7825927734375,
+        0.0,
+        376.7864990234375,
+        27.091930389404297
+      ],
+      "score": 0.723268985748291,
+      "max_gt_iou": 0.0030118876602500677,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.363288551568985
+    },
+    {
+      "id": 29,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00974.jpg",
+      "image_id": 349,
+      "video": "video1",
+      "box": [
+        376.5915832519531,
+        0.0,
+        421.8622741699219,
+        40.25231170654297
+      ],
+      "score": 0.6588442325592041,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.42586660385131836
+    },
+    {
+      "id": 30,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00976.jpg",
+      "image_id": 350,
+      "video": "video1",
+      "box": [
+        375.913818359375,
+        0.0,
+        421.83935546875,
+        40.49967956542969
+      ],
+      "score": 0.6488597393035889,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6175562739372253
+    },
+    {
+      "id": 31,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00994.jpg",
+      "image_id": 352,
+      "video": "video1",
+      "box": [
+        376.5748291015625,
+        0.0,
+        421.943603515625,
+        39.45429992675781
+      ],
+      "score": 0.7091145515441895,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.24034132063388824
+    },
+    {
+      "id": 32,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00894.jpg",
+      "image_id": 337,
+      "video": "video1",
+      "box": [
+        373.55462646484375,
+        0.0,
+        421.98333740234375,
+        48.131980895996094
+      ],
+      "score": 0.4652807414531708,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.0851537436246872
+    },
+    {
+      "id": 33,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00896.jpg",
+      "image_id": 338,
+      "video": "video1",
+      "box": [
+        374.65032958984375,
+        0.0,
+        419.65765380859375,
+        47.47612380981445
+      ],
+      "score": 0.5487290024757385,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.291448175907135
+    },
+    {
+      "id": 34,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00898.jpg",
+      "image_id": 339,
+      "video": "video1",
+      "box": [
+        372.66375732421875,
+        0.0,
+        417.61871337890625,
+        44.15306854248047
+      ],
+      "score": 0.7756527662277222,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6121896505355835
+    },
+    {
+      "id": 35,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00914.jpg",
+      "image_id": 340,
+      "video": "video1",
+      "box": [
+        374.39349365234375,
+        0.017242431640625,
+        417.87127685546875,
+        42.97412109375
+      ],
+      "score": 0.8022136688232422,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7404463291168213
+    },
+    {
+      "id": 36,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00916.jpg",
+      "image_id": 341,
+      "video": "video1",
+      "box": [
+        373.21881103515625,
+        0.2042999267578125,
+        418.19354248046875,
+        44.207672119140625
+      ],
+      "score": 0.8154700994491577,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7488004565238953
+    },
+    {
+      "id": 37,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00918.jpg",
+      "image_id": 342,
+      "video": "video1",
+      "box": [
+        373.344482421875,
+        0.2932853698730469,
+        416.65625,
+        46.189735412597656
+      ],
+      "score": 0.8145713210105896,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7460779547691345
+    },
+    {
+      "id": 38,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00836.jpg",
+      "image_id": 329,
+      "video": "video1",
+      "box": [
+        325.5115966796875,
+        0.0,
+        364.2177734375,
+        28.03685760498047
+      ],
+      "score": 0.7040649652481079,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7872492671012878
+    },
+    {
+      "id": 39,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00838.jpg",
+      "image_id": 330,
+      "video": "video1",
+      "box": [
+        324.3185729980469,
+        0.0,
+        363.2539978027344,
+        37.15465545654297
+      ],
+      "score": 0.716621994972229,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.39175379276275635
+    },
+    {
+      "id": 40,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00854.jpg",
+      "image_id": 331,
+      "video": "video1",
+      "box": [
+        320.0830993652344,
+        0.0,
+        359.4613342285156,
+        25.699634552001953
+      ],
+      "score": 0.6557535529136658,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.556867241859436
+    },
+    {
+      "id": 41,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00856.jpg",
+      "image_id": 332,
+      "video": "video1",
+      "box": [
+        323.7765808105469,
+        0.0,
+        359.6280822753906,
+        28.568408966064453
+      ],
+      "score": 0.6536824107170105,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7011362314224243
+    },
+    {
+      "id": 42,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00858.jpg",
+      "image_id": 333,
+      "video": "video1",
+      "box": [
+        324.5791015625,
+        0.0,
+        359.985107421875,
+        29.221975326538086
+      ],
+      "score": 0.6103536486625671,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.553951621055603
+    },
+    {
+      "id": 43,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00874.jpg",
+      "image_id": 334,
+      "video": "video1",
+      "box": [
+        325.98468017578125,
+        0.0,
+        360.71234130859375,
+        27.54081153869629
+      ],
+      "score": 0.7264364361763,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7212223410606384
+    },
+    {
+      "id": 44,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00876.jpg",
+      "image_id": 335,
+      "video": "video1",
+      "box": [
+        326.162109375,
+        0.0,
+        363.1929931640625,
+        28.087583541870117
+      ],
+      "score": 0.7418259978294373,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6068024635314941
+    },
+    {
+      "id": 45,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00878.jpg",
+      "image_id": 336,
+      "video": "video1",
+      "box": [
+        327.2021484375,
+        0.0,
+        363.6241455078125,
+        28.48158836364746
+      ],
+      "score": 0.6616460680961609,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.49557411670684814
+    },
+    {
+      "id": 46,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00778.jpg",
+      "image_id": 321,
+      "video": "video1",
+      "box": [
+        326.353759765625,
+        0.0,
+        362.91156005859375,
+        27.05072593688965
+      ],
+      "score": 0.7386690378189087,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6273168921470642
+    },
+    {
+      "id": 47,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00794.jpg",
+      "image_id": 322,
+      "video": "video1",
+      "box": [
+        330.10699462890625,
+        0.004863739013671875,
+        367.19586181640625,
+        25.912063598632812
+      ],
+      "score": 0.38844266533851624,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.011946769431233406
+    },
+    {
+      "id": 48,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00796.jpg",
+      "image_id": 323,
+      "video": "video1",
+      "box": [
+        329.32708740234375,
+        0.05670928955078125,
+        367.15631103515625,
+        26.233776092529297
+      ],
+      "score": 0.4278864562511444,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.289259135723114
+    },
+    {
+      "id": 49,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00816.jpg",
+      "image_id": 326,
+      "video": "video1",
+      "box": [
+        325.83013916015625,
+        0.0,
+        360.650390625,
+        27.71062469482422
+      ],
+      "score": 0.5507352948188782,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5567563772201538
+    },
+    {
+      "id": 50,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00818.jpg",
+      "image_id": 327,
+      "video": "video1",
+      "box": [
+        326.3066711425781,
+        0.0,
+        360.0091247558594,
+        27.263273239135742
+      ],
+      "score": 0.5894548892974854,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5123749375343323
+    },
+    {
+      "id": 51,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00834.jpg",
+      "image_id": 328,
+      "video": "video1",
+      "box": [
+        325.2476806640625,
+        0.0,
+        363.4444580078125,
+        28.87480354309082
+      ],
+      "score": 0.7637537121772766,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7649948000907898
+    },
+    {
+      "id": 52,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01156.jpg",
+      "image_id": 377,
+      "video": "video1",
+      "box": [
+        377.20648193359375,
+        0.0,
+        422.790771484375,
+        36.6126708984375
+      ],
+      "score": 0.7606937289237976,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.45885685086250305
+    },
+    {
+      "id": 53,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01158.jpg",
+      "image_id": 378,
+      "video": "video1",
+      "box": [
+        380.5622253417969,
+        0.0,
+        421.3202209472656,
+        37.131134033203125
+      ],
+      "score": 0.8216075301170349,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.24892786145210266
+    },
+    {
+      "id": 54,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01174.jpg",
+      "image_id": 379,
+      "video": "video1",
+      "box": [
+        378.5307922363281,
+        0.0,
+        426.1142883300781,
+        31.338659286499023
+      ],
+      "score": 0.5341758728027344,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 55,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01176.jpg",
+      "image_id": 380,
+      "video": "video1",
+      "box": [
+        378.938720703125,
+        0.0,
+        425.380615234375,
+        31.209932327270508
+      ],
+      "score": 0.5345956683158875,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 56,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01178.jpg",
+      "image_id": 381,
+      "video": "video1",
+      "box": [
+        378.85394287109375,
+        0.0,
+        424.759033203125,
+        31.069501876831055
+      ],
+      "score": 0.7069249749183655,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 57,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01196.jpg",
+      "image_id": 383,
+      "video": "video1",
+      "box": [
+        373.0992736816406,
+        0.0,
+        419.8163757324219,
+        30.69143295288086
+      ],
+      "score": 0.2536771595478058,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 58,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01198.jpg",
+      "image_id": 384,
+      "video": "video1",
+      "box": [
+        373.1628723144531,
+        0.018983840942382812,
+        419.3410339355469,
+        30.92962074279785
+      ],
+      "score": 0.6467182040214539,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 59,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01098.jpg",
+      "image_id": 369,
+      "video": "video1",
+      "box": [
+        375.45538330078125,
+        0.0,
+        416.67095947265625,
+        35.5954704284668
+      ],
+      "score": 0.544792652130127,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.030245915055274963
+    },
+    {
+      "id": 60,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01134.jpg",
+      "image_id": 373,
+      "video": "video1",
+      "box": [
+        375.16278076171875,
+        0.0,
+        423.169921875,
+        36.051334381103516
+      ],
+      "score": 0.396342396736145,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 61,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01136.jpg",
+      "image_id": 374,
+      "video": "video1",
+      "box": [
+        376.2998046875,
+        0.0,
+        420.4364013671875,
+        34.757362365722656
+      ],
+      "score": 0.33331775665283203,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.001475147670134902
+    },
+    {
+      "id": 62,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01138.jpg",
+      "image_id": 375,
+      "video": "video1",
+      "box": [
+        377.92279052734375,
+        0.0,
+        420.48846435546875,
+        35.21742630004883
+      ],
+      "score": 0.4665178060531616,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.00934869796037674
+    },
+    {
+      "id": 63,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01154.jpg",
+      "image_id": 376,
+      "video": "video1",
+      "box": [
+        380.49981689453125,
+        0.0,
+        421.34429931640625,
+        35.98371124267578
+      ],
+      "score": 0.8167169094085693,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5505337119102478
+    },
+    {
+      "id": 64,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01096.jpg",
+      "image_id": 368,
+      "video": "video1",
+      "box": [
+        377.0230407714844,
+        0.0,
+        415.4460754394531,
+        37.40631866455078
+      ],
+      "score": 0.5491719841957092,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2823076844215393
+    },
+    {
+      "id": 65,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00996.jpg",
+      "image_id": 353,
+      "video": "video1",
+      "box": [
+        377.10107421875,
+        0.0,
+        422.1602783203125,
+        38.71691131591797
+      ],
+      "score": 0.7869769930839539,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.48459136486053467
+    },
+    {
+      "id": 66,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_00998.jpg",
+      "image_id": 354,
+      "video": "video1",
+      "box": [
+        376.76959228515625,
+        0.0,
+        422.06768798828125,
+        38.84843444824219
+      ],
+      "score": 0.7311182022094727,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5663675665855408
+    },
+    {
+      "id": 67,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01034.jpg",
+      "image_id": 358,
+      "video": "video1",
+      "box": [
+        373.6069030761719,
+        0.0,
+        421.6816101074219,
+        35.286407470703125
+      ],
+      "score": 0.2519400119781494,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.0690290704369545
+    },
+    {
+      "id": 68,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01316.jpg",
+      "image_id": 401,
+      "video": "video1",
+      "box": [
+        367.39959716796875,
+        0.0,
+        420.61724853515625,
+        30.47054100036621
+      ],
+      "score": 0.43622589111328125,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.006613831967115402
+    },
+    {
+      "id": 69,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01318.jpg",
+      "image_id": 402,
+      "video": "video1",
+      "box": [
+        367.54559326171875,
+        0.0,
+        420.14532470703125,
+        29.723718643188477
+      ],
+      "score": 0.3772020936012268,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3446340560913086
+    },
+    {
+      "id": 70,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01258.jpg",
+      "image_id": 393,
+      "video": "video1",
+      "box": [
+        369.63079833984375,
+        0.32500457763671875,
+        420.45428466796875,
+        35.5433235168457
+      ],
+      "score": 0.6084736585617065,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.4405903220176697
+    },
+    {
+      "id": 71,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01274.jpg",
+      "image_id": 394,
+      "video": "video1",
+      "box": [
+        368.5223388671875,
+        0.0,
+        421.3818359375,
+        31.665267944335938
+      ],
+      "score": 0.7314527034759521,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5574227571487427
+    },
+    {
+      "id": 72,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01276.jpg",
+      "image_id": 395,
+      "video": "video1",
+      "box": [
+        369.3439025878906,
+        0.0,
+        422.0287780761719,
+        31.797954559326172
+      ],
+      "score": 0.7418336868286133,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.334811806678772
+    },
+    {
+      "id": 73,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01278.jpg",
+      "image_id": 396,
+      "video": "video1",
+      "box": [
+        369.07476806640625,
+        0.0,
+        421.81396484375,
+        30.937719345092773
+      ],
+      "score": 0.7549552321434021,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2859177887439728
+    },
+    {
+      "id": 74,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01294.jpg",
+      "image_id": 397,
+      "video": "video1",
+      "box": [
+        367.2271728515625,
+        0.0,
+        422.509521484375,
+        30.69278335571289
+      ],
+      "score": 0.36853283643722534,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2735990285873413
+    },
+    {
+      "id": 75,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01296.jpg",
+      "image_id": 398,
+      "video": "video1",
+      "box": [
+        367.79010009765625,
+        0.0,
+        421.82110595703125,
+        29.569149017333984
+      ],
+      "score": 0.41551893949508667,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.03275624290108681
+    },
+    {
+      "id": 76,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01298.jpg",
+      "image_id": 399,
+      "video": "video1",
+      "box": [
+        367.9267578125,
+        0.0,
+        421.12939453125,
+        30.459487915039062
+      ],
+      "score": 0.6669542789459229,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.04999223351478577
+    },
+    {
+      "id": 77,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01314.jpg",
+      "image_id": 400,
+      "video": "video1",
+      "box": [
+        367.73956298828125,
+        0.0,
+        421.1395263671875,
+        30.283926010131836
+      ],
+      "score": 0.3131844401359558,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.003973407670855522
+    },
+    {
+      "id": 78,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01236.jpg",
+      "image_id": 389,
+      "video": "video1",
+      "box": [
+        368.3122863769531,
+        0.2419891357421875,
+        420.0190734863281,
+        34.19097137451172
+      ],
+      "score": 0.4741846024990082,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5899773240089417
+    },
+    {
+      "id": 79,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01254.jpg",
+      "image_id": 391,
+      "video": "video1",
+      "box": [
+        369.13458251953125,
+        0.36843109130859375,
+        421.13372802734375,
+        34.9878044128418
+      ],
+      "score": 0.6590900421142578,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.605104923248291
+    },
+    {
+      "id": 80,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01256.jpg",
+      "image_id": 392,
+      "video": "video1",
+      "box": [
+        369.26922607421875,
+        0.15588760375976562,
+        421.02374267578125,
+        36.32577896118164
+      ],
+      "score": 0.6485437154769897,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5163316130638123
+    },
+    {
+      "id": 81,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_01714.jpg",
+      "image_id": 460,
+      "video": "video1",
+      "box": [
+        0.0,
+        84.593994140625,
+        46.436912536621094,
+        137.57534790039062
+      ],
+      "score": 0.6596480011940002,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.21855974197387695
+    },
+    {
+      "id": 82,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02254.jpg",
+      "image_id": 541,
+      "video": "video1",
+      "box": [
+        0.20284271240234375,
+        272.531494140625,
+        22.679492950439453,
+        307.24371337890625
+      ],
+      "score": 0.572925329208374,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5416768193244934
+    },
+    {
+      "id": 83,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02256.jpg",
+      "image_id": 542,
+      "video": "video1",
+      "box": [
+        0.0,
+        267.5443115234375,
+        23.65156364440918,
+        304.27142333984375
+      ],
+      "score": 0.7803855538368225,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7438076734542847
+    },
+    {
+      "id": 84,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02258.jpg",
+      "image_id": 543,
+      "video": "video1",
+      "box": [
+        0.24890899658203125,
+        265.28619384765625,
+        32.57395935058594,
+        303.06048583984375
+      ],
+      "score": 0.7885340452194214,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6976436972618103
+    },
+    {
+      "id": 85,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02294.jpg",
+      "image_id": 547,
+      "video": "video1",
+      "box": [
+        1.8144588470458984,
+        239.22305297851562,
+        30.889863967895508,
+        268.9770202636719
+      ],
+      "score": 0.7595521807670593,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.8098884224891663
+    },
+    {
+      "id": 86,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02658.jpg",
+      "image_id": 603,
+      "video": "video1",
+      "box": [
+        16.108858108520508,
+        0.17617416381835938,
+        55.83497619628906,
+        37.280738830566406
+      ],
+      "score": 0.5439368486404419,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6299117803573608
+    },
+    {
+      "id": 87,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02596.jpg",
+      "image_id": 593,
+      "video": "video1",
+      "box": [
+        0.8638401031494141,
+        243.37701416015625,
+        29.727922439575195,
+        273.41259765625
+      ],
+      "score": 0.622624933719635,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3855115473270416
+    },
+    {
+      "id": 88,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02598.jpg",
+      "image_id": 594,
+      "video": "video1",
+      "box": [
+        1.5579681396484375,
+        244.86859130859375,
+        25.136415481567383,
+        268.6947021484375
+      ],
+      "score": 0.3722667396068573,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3061521351337433
+    },
+    {
+      "id": 89,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02618.jpg",
+      "image_id": 597,
+      "video": "video1",
+      "box": [
+        0.6774997711181641,
+        150.93002319335938,
+        24.200332641601562,
+        171.39398193359375
+      ],
+      "score": 0.29492542147636414,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.03545945882797241
+    },
+    {
+      "id": 90,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02638.jpg",
+      "image_id": 600,
+      "video": "video1",
+      "box": [
+        0.25258636474609375,
+        122.01941680908203,
+        32.55650329589844,
+        154.6522216796875
+      ],
+      "score": 0.3562692701816559,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.42058447003364563
+    },
+    {
+      "id": 91,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02594.jpg",
+      "image_id": 592,
+      "video": "video1",
+      "box": [
+        1.3258171081542969,
+        256.133544921875,
+        34.849491119384766,
+        281.9287109375
+      ],
+      "score": 0.7691818475723267,
+      "max_gt_iou": 0.03599352017045021,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7583440542221069
+    },
+    {
+      "id": 92,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02874.jpg",
+      "image_id": 634,
+      "video": "video1",
+      "box": [
+        302.1501770019531,
+        0.0,
+        317.5979309082031,
+        9.989200592041016
+      ],
+      "score": 0.409637451171875,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.4476960599422455
+    },
+    {
+      "id": 93,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02876.jpg",
+      "image_id": 635,
+      "video": "video1",
+      "box": [
+        300.20550537109375,
+        0.0,
+        317.51873779296875,
+        9.227649688720703
+      ],
+      "score": 0.30774348974227905,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.32423415780067444
+    },
+    {
+      "id": 94,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02878.jpg",
+      "image_id": 636,
+      "video": "video1",
+      "box": [
+        301.35296630859375,
+        0.0,
+        317.7677001953125,
+        9.106561660766602
+      ],
+      "score": 0.31595954298973083,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.37387314438819885
+    },
+    {
+      "id": 95,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02914.jpg",
+      "image_id": 640,
+      "video": "video1",
+      "box": [
+        301.9811706542969,
+        0.21967029571533203,
+        317.1738586425781,
+        13.355237007141113
+      ],
+      "score": 0.2824143171310425,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.44584617018699646
+    },
+    {
+      "id": 96,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02836.jpg",
+      "image_id": 629,
+      "video": "video1",
+      "box": [
+        269.9112548828125,
+        0.0,
+        282.98565673828125,
+        13.653969764709473
+      ],
+      "score": 0.29502615332603455,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.012865351513028145
+    },
+    {
+      "id": 97,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02838.jpg",
+      "image_id": 630,
+      "video": "video1",
+      "box": [
+        269.40728759765625,
+        0.0,
+        282.638427734375,
+        11.56089973449707
+      ],
+      "score": 0.27979907393455505,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.05408274382352829
+    },
+    {
+      "id": 98,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02778.jpg",
+      "image_id": 621,
+      "video": "video1",
+      "box": [
+        310.753662109375,
+        1.4378433227539062,
+        339.757080078125,
+        28.159589767456055
+      ],
+      "score": 0.5263631939888,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.006659079808741808
+    },
+    {
+      "id": 99,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03034.jpg",
+      "image_id": 658,
+      "video": "video1",
+      "box": [
+        383.3504638671875,
+        0.0,
+        402.0430908203125,
+        11.576397895812988
+      ],
+      "score": 0.4014006555080414,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.10228943079710007
+    },
+    {
+      "id": 100,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02974.jpg",
+      "image_id": 649,
+      "video": "video1",
+      "box": [
+        306.84002685546875,
+        0.0,
+        323.88995361328125,
+        13.550576210021973
+      ],
+      "score": 0.537192165851593,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.679018497467041
+    },
+    {
+      "id": 101,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02976.jpg",
+      "image_id": 650,
+      "video": "video1",
+      "box": [
+        307.11602783203125,
+        0.020562171936035156,
+        323.79071044921875,
+        15.297728538513184
+      ],
+      "score": 0.5485827922821045,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7161222696304321
+    },
+    {
+      "id": 102,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02978.jpg",
+      "image_id": 651,
+      "video": "video1",
+      "box": [
+        309.0940246582031,
+        0.5371708869934082,
+        322.8175354003906,
+        16.367652893066406
+      ],
+      "score": 0.5216549038887024,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6954901218414307
+    },
+    {
+      "id": 103,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02916.jpg",
+      "image_id": 641,
+      "video": "video1",
+      "box": [
+        302.2110595703125,
+        0.11049365997314453,
+        317.3275146484375,
+        12.850780487060547
+      ],
+      "score": 0.37214526534080505,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2693832218647003
+    },
+    {
+      "id": 104,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02918.jpg",
+      "image_id": 642,
+      "video": "video1",
+      "box": [
+        301.9993896484375,
+        0.05925464630126953,
+        317.24810791015625,
+        11.853373527526855
+      ],
+      "score": 0.32852354645729065,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.25254082679748535
+    },
+    {
+      "id": 105,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02934.jpg",
+      "image_id": 643,
+      "video": "video1",
+      "box": [
+        306.60418701171875,
+        0.0,
+        324.04046630859375,
+        13.090307235717773
+      ],
+      "score": 0.5250763297080994,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.609626054763794
+    },
+    {
+      "id": 106,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02936.jpg",
+      "image_id": 644,
+      "video": "video1",
+      "box": [
+        306.12713623046875,
+        0.0826873779296875,
+        323.98455810546875,
+        12.952757835388184
+      ],
+      "score": 0.5395320057868958,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6572437286376953
+    },
+    {
+      "id": 107,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02938.jpg",
+      "image_id": 645,
+      "video": "video1",
+      "box": [
+        305.4342041015625,
+        0.02823925018310547,
+        322.7938232421875,
+        13.030128479003906
+      ],
+      "score": 0.47742760181427,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5096747875213623
+    },
+    {
+      "id": 108,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02954.jpg",
+      "image_id": 646,
+      "video": "video1",
+      "box": [
+        305.11737060546875,
+        0.26923561096191406,
+        322.96331787109375,
+        14.230247497558594
+      ],
+      "score": 0.5734955072402954,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.691163182258606
+    },
+    {
+      "id": 109,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02956.jpg",
+      "image_id": 647,
+      "video": "video1",
+      "box": [
+        306.14471435546875,
+        0.0,
+        323.8577880859375,
+        14.704235076904297
+      ],
+      "score": 0.6154283285140991,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7049992084503174
+    },
+    {
+      "id": 110,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_02958.jpg",
+      "image_id": 648,
+      "video": "video1",
+      "box": [
+        305.872802734375,
+        0.0,
+        324.568115234375,
+        13.129169464111328
+      ],
+      "score": 0.5664954781532288,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6726981997489929
+    },
+    {
+      "id": 111,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03296.jpg",
+      "image_id": 698,
+      "video": "video1",
+      "box": [
+        114.478271484375,
+        10.58633041381836,
+        128.50274658203125,
+        23.872772216796875
+      ],
+      "score": 0.32723942399024963,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.21116365492343903
+    },
+    {
+      "id": 112,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03298.jpg",
+      "image_id": 699,
+      "video": "video1",
+      "box": [
+        91.76046752929688,
+        5.861711502075195,
+        108.02127075195312,
+        24.858642578125
+      ],
+      "score": 0.36788615584373474,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5386289358139038
+    },
+    {
+      "id": 113,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03314.jpg",
+      "image_id": 700,
+      "video": "video1",
+      "box": [
+        298.153564453125,
+        0.30713844299316406,
+        318.9859619140625,
+        18.128509521484375
+      ],
+      "score": 0.7250663638114929,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7393715381622314
+    },
+    {
+      "id": 114,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03316.jpg",
+      "image_id": 701,
+      "video": "video1",
+      "box": [
+        295.6560363769531,
+        0.002826690673828125,
+        318.4209899902344,
+        18.429195404052734
+      ],
+      "score": 0.6731744408607483,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7247588038444519
+    },
+    {
+      "id": 115,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03318.jpg",
+      "image_id": 702,
+      "video": "video1",
+      "box": [
+        295.5566101074219,
+        0.8069057464599609,
+        317.2139587402344,
+        18.648744583129883
+      ],
+      "score": 0.665126621723175,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7177029252052307
+    },
+    {
+      "id": 116,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03178.jpg",
+      "image_id": 681,
+      "video": "video1",
+      "box": [
+        291.13128662109375,
+        0.3074636459350586,
+        308.65350341796875,
+        14.283242225646973
+      ],
+      "score": 0.28271323442459106,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5041710138320923
+    },
+    {
+      "id": 117,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03194.jpg",
+      "image_id": 682,
+      "video": "video1",
+      "box": [
+        288.9720764160156,
+        0.10827255249023438,
+        303.9692687988281,
+        14.357450485229492
+      ],
+      "score": 0.5466119647026062,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6427809596061707
+    },
+    {
+      "id": 118,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03196.jpg",
+      "image_id": 683,
+      "video": "video1",
+      "box": [
+        286.8256530761719,
+        0.0,
+        304.2090759277344,
+        14.155233383178711
+      ],
+      "score": 0.5285450220108032,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6669167876243591
+    },
+    {
+      "id": 119,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03198.jpg",
+      "image_id": 684,
+      "video": "video1",
+      "box": [
+        288.996337890625,
+        0.0,
+        305.8807373046875,
+        14.596443176269531
+      ],
+      "score": 0.7055277228355408,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7361172437667847
+    },
+    {
+      "id": 120,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03174.jpg",
+      "image_id": 679,
+      "video": "video1",
+      "box": [
+        293.57781982421875,
+        0.4787158966064453,
+        309.99066162109375,
+        11.729438781738281
+      ],
+      "score": 0.33735957741737366,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5003983974456787
+    },
+    {
+      "id": 121,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03176.jpg",
+      "image_id": 680,
+      "video": "video1",
+      "box": [
+        291.6315612792969,
+        0.0,
+        309.2516784667969,
+        13.470965385437012
+      ],
+      "score": 0.5829112529754639,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6647131443023682
+    },
+    {
+      "id": 122,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03354.jpg",
+      "image_id": 706,
+      "video": "video1",
+      "box": [
+        302.335205078125,
+        0.0,
+        323.7825927734375,
+        12.307439804077148
+      ],
+      "score": 0.4236864149570465,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.4903491139411926
+    },
+    {
+      "id": 123,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03356.jpg",
+      "image_id": 707,
+      "video": "video1",
+      "box": [
+        303.5672607421875,
+        0.0,
+        322.7393798828125,
+        11.094022750854492
+      ],
+      "score": 0.4486827254295349,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.4715554714202881
+    },
+    {
+      "id": 124,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03358.jpg",
+      "image_id": 708,
+      "video": "video1",
+      "box": [
+        302.6044921875,
+        0.0,
+        323.21844482421875,
+        10.587621688842773
+      ],
+      "score": 0.42039692401885986,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3609541654586792
+    },
+    {
+      "id": 125,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video1_frame_03374.jpg",
+      "image_id": 709,
+      "video": "video1",
+      "box": [
+        283.59796142578125,
+        0.0,
+        306.88116455078125,
+        14.262775421142578
+      ],
+      "score": 0.43872132897377014,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.09334373474121094
+    },
+    {
+      "id": 126,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00344.jpg",
+      "image_id": 831,
+      "video": "video2",
+      "box": [
+        344.27117919921875,
+        109.9124755859375,
+        354.07720947265625,
+        124.55828857421875
+      ],
+      "score": 0.32687315344810486,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 127,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00622.jpg",
+      "image_id": 913,
+      "video": "video2",
+      "box": [
+        352.388916015625,
+        184.08401489257812,
+        369.32373046875,
+        204.73995971679688
+      ],
+      "score": 0.5404700636863708,
+      "max_gt_iou": 0.01055693905800581,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.11190112680196762
+    },
+    {
+      "id": 128,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00593.jpg",
+      "image_id": 905,
+      "video": "video2",
+      "box": [
+        314.63677978515625,
+        181.58554077148438,
+        331.94061279296875,
+        203.76126098632812
+      ],
+      "score": 0.5864011645317078,
+      "max_gt_iou": 0.0020690278615802526,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6653468608856201
+    },
+    {
+      "id": 129,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00612.jpg",
+      "image_id": 910,
+      "video": "video2",
+      "box": [
+        310.34814453125,
+        181.3004913330078,
+        326.06298828125,
+        201.6023406982422
+      ],
+      "score": 0.4868432879447937,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.642985463142395
+    },
+    {
+      "id": 130,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00613.jpg",
+      "image_id": 911,
+      "video": "video2",
+      "box": [
+        310.1939697265625,
+        182.30892944335938,
+        325.56219482421875,
+        204.66262817382812
+      ],
+      "score": 0.3606526255607605,
+      "max_gt_iou": 0.004043807741254568,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6647813320159912
+    },
+    {
+      "id": 131,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00572.jpg",
+      "image_id": 898,
+      "video": "video2",
+      "box": [
+        308.04046630859375,
+        181.27587890625,
+        321.92041015625,
+        202.30941772460938
+      ],
+      "score": 0.41500207781791687,
+      "max_gt_iou": 0.017794573679566383,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.0763959065079689
+    },
+    {
+      "id": 132,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00574.jpg",
+      "image_id": 900,
+      "video": "video2",
+      "box": [
+        305.7471923828125,
+        182.70968627929688,
+        318.93548583984375,
+        204.39044189453125
+      ],
+      "score": 0.4236733913421631,
+      "max_gt_iou": 0.07205531746149063,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.014075329527258873
+    },
+    {
+      "id": 133,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00703.jpg",
+      "image_id": 938,
+      "video": "video2",
+      "box": [
+        272.7757568359375,
+        129.92559814453125,
+        286.91314697265625,
+        153.40283203125
+      ],
+      "score": 0.43450161814689636,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.577666163444519
+    },
+    {
+      "id": 134,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00704.jpg",
+      "image_id": 939,
+      "video": "video2",
+      "box": [
+        270.12115478515625,
+        128.1942138671875,
+        286.07647705078125,
+        152.74270629882812
+      ],
+      "score": 0.37681928277015686,
+      "max_gt_iou": 0.03338903561234474,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5615984797477722
+    },
+    {
+      "id": 135,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00674.jpg",
+      "image_id": 930,
+      "video": "video2",
+      "box": [
+        270.0740966796875,
+        167.67132568359375,
+        289.0211181640625,
+        192.59671020507812
+      ],
+      "score": 0.3979119062423706,
+      "max_gt_iou": 0.019519198685884476,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5023529529571533
+    },
+    {
+      "id": 136,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00694.jpg",
+      "image_id": 936,
+      "video": "video2",
+      "box": [
+        272.72711181640625,
+        129.17059326171875,
+        288.00775146484375,
+        152.508544921875
+      ],
+      "score": 0.4622561037540436,
+      "max_gt_iou": 0.009315029717981815,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5678734183311462
+    },
+    {
+      "id": 137,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01961.jpg",
+      "image_id": 1559,
+      "video": "video3",
+      "box": [
+        269.66741943359375,
+        155.84738159179688,
+        282.70758056640625,
+        173.64199829101562
+      ],
+      "score": 0.2947568893432617,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.025709042325615883
+    },
+    {
+      "id": 138,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01930.jpg",
+      "image_id": 1549,
+      "video": "video3",
+      "box": [
+        269.0966491699219,
+        156.11624145507812,
+        284.7846984863281,
+        173.5572509765625
+      ],
+      "score": 0.6037974953651428,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6872884035110474
+    },
+    {
+      "id": 139,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01931.jpg",
+      "image_id": 1550,
+      "video": "video3",
+      "box": [
+        268.3377685546875,
+        156.83953857421875,
+        282.77685546875,
+        174.654541015625
+      ],
+      "score": 0.474414587020874,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.616651177406311
+    },
+    {
+      "id": 140,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01932.jpg",
+      "image_id": 1551,
+      "video": "video3",
+      "box": [
+        268.1912536621094,
+        156.51905822753906,
+        283.6340026855469,
+        173.8146209716797
+      ],
+      "score": 0.3171713352203369,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6216959357261658
+    },
+    {
+      "id": 141,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02072.jpg",
+      "image_id": 1593,
+      "video": "video3",
+      "box": [
+        272.65631103515625,
+        397.93316650390625,
+        284.61175537109375,
+        414.36029052734375
+      ],
+      "score": 0.7019699215888977,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6745137572288513
+    },
+    {
+      "id": 142,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02080.jpg",
+      "image_id": 1594,
+      "video": "video3",
+      "box": [
+        274.3868103027344,
+        374.6810302734375,
+        285.0549621582031,
+        390.2384033203125
+      ],
+      "score": 0.696617603302002,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7068044543266296
+    },
+    {
+      "id": 143,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02081.jpg",
+      "image_id": 1595,
+      "video": "video3",
+      "box": [
+        274.614501953125,
+        363.76531982421875,
+        285.08575439453125,
+        379.86761474609375
+      ],
+      "score": 0.6755200624465942,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6976069211959839
+    },
+    {
+      "id": 144,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02082.jpg",
+      "image_id": 1596,
+      "video": "video3",
+      "box": [
+        274.4136962890625,
+        354.69781494140625,
+        285.0986328125,
+        370.92572021484375
+      ],
+      "score": 0.6625218391418457,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6745374202728271
+    },
+    {
+      "id": 145,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02090.jpg",
+      "image_id": 1597,
+      "video": "video3",
+      "box": [
+        271.25341796875,
+        271.99859619140625,
+        281.780517578125,
+        288.06390380859375
+      ],
+      "score": 0.6830246448516846,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6319570541381836
+    },
+    {
+      "id": 146,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02091.jpg",
+      "image_id": 1598,
+      "video": "video3",
+      "box": [
+        270.689208984375,
+        271.3844299316406,
+        280.9044189453125,
+        287.5948791503906
+      ],
+      "score": 0.7111098766326904,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6795987486839294
+    },
+    {
+      "id": 147,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02092.jpg",
+      "image_id": 1599,
+      "video": "video3",
+      "box": [
+        270.9454345703125,
+        272.08599853515625,
+        281.13507080078125,
+        287.28369140625
+      ],
+      "score": 0.6658337712287903,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6915732026100159
+    },
+    {
+      "id": 148,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02060.jpg",
+      "image_id": 1588,
+      "video": "video3",
+      "box": [
+        271.59478759765625,
+        357.79962158203125,
+        282.76373291015625,
+        373.7884521484375
+      ],
+      "score": 0.7084254026412964,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.675154983997345
+    },
+    {
+      "id": 149,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02061.jpg",
+      "image_id": 1589,
+      "video": "video3",
+      "box": [
+        271.68072509765625,
+        360.335205078125,
+        285.11187744140625,
+        377.3895263671875
+      ],
+      "score": 0.7110683917999268,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7188849449157715
+    },
+    {
+      "id": 150,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02062.jpg",
+      "image_id": 1590,
+      "video": "video3",
+      "box": [
+        271.91156005859375,
+        364.7259826660156,
+        284.90008544921875,
+        380.6615905761719
+      ],
+      "score": 0.6931681632995605,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6856661438941956
+    },
+    {
+      "id": 151,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02070.jpg",
+      "image_id": 1591,
+      "video": "video3",
+      "box": [
+        271.31634521484375,
+        391.8122253417969,
+        283.04638671875,
+        409.7490539550781
+      ],
+      "score": 0.6901407241821289,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6536725163459778
+    },
+    {
+      "id": 152,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02071.jpg",
+      "image_id": 1592,
+      "video": "video3",
+      "box": [
+        271.60894775390625,
+        394.4971923828125,
+        283.28265380859375,
+        412.7840576171875
+      ],
+      "score": 0.6770663261413574,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6705160140991211
+    },
+    {
+      "id": 153,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02290.jpg",
+      "image_id": 1657,
+      "video": "video3",
+      "box": [
+        292.0860900878906,
+        272.21435546875,
+        300.3804626464844,
+        282.177490234375
+      ],
+      "score": 0.6153384447097778,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6923006176948547
+    },
+    {
+      "id": 154,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02291.jpg",
+      "image_id": 1658,
+      "video": "video3",
+      "box": [
+        292.845458984375,
+        271.7921142578125,
+        301.4425048828125,
+        281.55242919921875
+      ],
+      "score": 0.5687456130981445,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6928470134735107
+    },
+    {
+      "id": 155,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02292.jpg",
+      "image_id": 1659,
+      "video": "video3",
+      "box": [
+        293.4588623046875,
+        270.166748046875,
+        301.76025390625,
+        280.687744140625
+      ],
+      "score": 0.6940829753875732,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6771246790885925
+    },
+    {
+      "id": 156,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02300.jpg",
+      "image_id": 1660,
+      "video": "video3",
+      "box": [
+        293.6862487792969,
+        268.044921875,
+        301.9700012207031,
+        278.099853515625
+      ],
+      "score": 0.6651939749717712,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6849250197410583
+    },
+    {
+      "id": 157,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02301.jpg",
+      "image_id": 1661,
+      "video": "video3",
+      "box": [
+        293.78472900390625,
+        267.59710693359375,
+        302.03582763671875,
+        277.62664794921875
+      ],
+      "score": 0.6244207620620728,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6612855195999146
+    },
+    {
+      "id": 158,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02302.jpg",
+      "image_id": 1662,
+      "video": "video3",
+      "box": [
+        293.93280029296875,
+        267.93365478515625,
+        301.97845458984375,
+        277.87030029296875
+      ],
+      "score": 0.627292811870575,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6604799628257751
+    },
+    {
+      "id": 159,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02310.jpg",
+      "image_id": 1663,
+      "video": "video3",
+      "box": [
+        295.03857421875,
+        270.40386962890625,
+        302.443603515625,
+        280.7408447265625
+      ],
+      "score": 0.5727970004081726,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6847288608551025
+    },
+    {
+      "id": 160,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02311.jpg",
+      "image_id": 1664,
+      "video": "video3",
+      "box": [
+        294.8414306640625,
+        270.8265075683594,
+        302.0601806640625,
+        280.6155090332031
+      ],
+      "score": 0.43737027049064636,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6777702569961548
+    },
+    {
+      "id": 161,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02261.jpg",
+      "image_id": 1649,
+      "video": "video3",
+      "box": [
+        292.4031677246094,
+        309.47723388671875,
+        301.7106628417969,
+        320.63311767578125
+      ],
+      "score": 0.5878846049308777,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6682378053665161
+    },
+    {
+      "id": 162,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02262.jpg",
+      "image_id": 1650,
+      "video": "video3",
+      "box": [
+        291.98968505859375,
+        308.2734375,
+        301.313232421875,
+        319.8428955078125
+      ],
+      "score": 0.6332707405090332,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7008056044578552
+    },
+    {
+      "id": 163,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02270.jpg",
+      "image_id": 1651,
+      "video": "video3",
+      "box": [
+        287.561279296875,
+        294.321044921875,
+        296.83837890625,
+        305.72308349609375
+      ],
+      "score": 0.6877208948135376,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6162941455841064
+    },
+    {
+      "id": 164,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02271.jpg",
+      "image_id": 1652,
+      "video": "video3",
+      "box": [
+        287.37628173828125,
+        293.0303955078125,
+        295.89508056640625,
+        303.67724609375
+      ],
+      "score": 0.506894588470459,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.594795823097229
+    },
+    {
+      "id": 165,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02272.jpg",
+      "image_id": 1653,
+      "video": "video3",
+      "box": [
+        286.9766845703125,
+        290.9862060546875,
+        295.94940185546875,
+        301.8736572265625
+      ],
+      "score": 0.6987919211387634,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6483480930328369
+    },
+    {
+      "id": 166,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02280.jpg",
+      "image_id": 1654,
+      "video": "video3",
+      "box": [
+        290.1687316894531,
+        282.5479736328125,
+        299.2320251464844,
+        292.9765625
+      ],
+      "score": 0.7270625233650208,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7063227891921997
+    },
+    {
+      "id": 167,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02281.jpg",
+      "image_id": 1655,
+      "video": "video3",
+      "box": [
+        291.10357666015625,
+        282.11053466796875,
+        299.68682861328125,
+        292.5181884765625
+      ],
+      "score": 0.6909072399139404,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6846456527709961
+    },
+    {
+      "id": 168,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02282.jpg",
+      "image_id": 1656,
+      "video": "video3",
+      "box": [
+        290.81573486328125,
+        280.77679443359375,
+        300.47015380859375,
+        291.13433837890625
+      ],
+      "score": 0.6820785999298096,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6733695864677429
+    },
+    {
+      "id": 169,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02260.jpg",
+      "image_id": 1648,
+      "video": "video3",
+      "box": [
+        292.2757568359375,
+        309.9971923828125,
+        301.3128662109375,
+        321.06036376953125
+      ],
+      "score": 0.6578282713890076,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6912145018577576
+    },
+    {
+      "id": 170,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02410.jpg",
+      "image_id": 1693,
+      "video": "video3",
+      "box": [
+        305.988525390625,
+        259.86480712890625,
+        315.7315673828125,
+        271.18463134765625
+      ],
+      "score": 0.6955490708351135,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6564813256263733
+    },
+    {
+      "id": 171,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02411.jpg",
+      "image_id": 1694,
+      "video": "video3",
+      "box": [
+        305.49444580078125,
+        262.42266845703125,
+        315.59661865234375,
+        273.89935302734375
+      ],
+      "score": 0.6951666474342346,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6666640043258667
+    },
+    {
+      "id": 172,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02412.jpg",
+      "image_id": 1695,
+      "video": "video3",
+      "box": [
+        306.45806884765625,
+        266.08685302734375,
+        316.05218505859375,
+        276.97601318359375
+      ],
+      "score": 0.7134552001953125,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7044067978858948
+    },
+    {
+      "id": 173,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02420.jpg",
+      "image_id": 1696,
+      "video": "video3",
+      "box": [
+        310.8403015136719,
+        286.4555358886719,
+        319.4145202636719,
+        298.6112365722656
+      ],
+      "score": 0.5453195571899414,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6739316582679749
+    },
+    {
+      "id": 174,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02312.jpg",
+      "image_id": 1665,
+      "video": "video3",
+      "box": [
+        295.5048828125,
+        270.89227294921875,
+        302.771728515625,
+        280.75604248046875
+      ],
+      "score": 0.5205610394477844,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6692519187927246
+    },
+    {
+      "id": 175,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02320.jpg",
+      "image_id": 1666,
+      "video": "video3",
+      "box": [
+        296.57989501953125,
+        253.118408203125,
+        305.25396728515625,
+        265.1436767578125
+      ],
+      "score": 0.6951327323913574,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.630876362323761
+    },
+    {
+      "id": 176,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02501.jpg",
+      "image_id": 1721,
+      "video": "video3",
+      "box": [
+        311.28472900390625,
+        208.123779296875,
+        319.56756591796875,
+        219.5797119140625
+      ],
+      "score": 0.5892208814620972,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6635131239891052
+    },
+    {
+      "id": 177,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02502.jpg",
+      "image_id": 1722,
+      "video": "video3",
+      "box": [
+        311.1607360839844,
+        208.36135864257812,
+        319.6409606933594,
+        220.29452514648438
+      ],
+      "score": 0.5993360280990601,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6880264282226562
+    },
+    {
+      "id": 178,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02510.jpg",
+      "image_id": 1723,
+      "video": "video3",
+      "box": [
+        310.4775695800781,
+        214.09762573242188,
+        318.4275817871094,
+        225.60342407226562
+      ],
+      "score": 0.5614428520202637,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6472262144088745
+    },
+    {
+      "id": 179,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02511.jpg",
+      "image_id": 1724,
+      "video": "video3",
+      "box": [
+        310.3954162597656,
+        214.7466583251953,
+        318.2321472167969,
+        225.90867614746094
+      ],
+      "score": 0.5461496114730835,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6548371315002441
+    },
+    {
+      "id": 180,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02512.jpg",
+      "image_id": 1725,
+      "video": "video3",
+      "box": [
+        311.196533203125,
+        215.1526641845703,
+        318.7205810546875,
+        226.03208923339844
+      ],
+      "score": 0.5717390775680542,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6469130516052246
+    },
+    {
+      "id": 181,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02520.jpg",
+      "image_id": 1726,
+      "video": "video3",
+      "box": [
+        311.3245544433594,
+        224.54287719726562,
+        318.6645812988281,
+        234.89871215820312
+      ],
+      "score": 0.4875500202178955,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6338816285133362
+    },
+    {
+      "id": 182,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02521.jpg",
+      "image_id": 1727,
+      "video": "video3",
+      "box": [
+        310.983154296875,
+        224.75643920898438,
+        318.5404052734375,
+        235.40377807617188
+      ],
+      "score": 0.5065892338752747,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6249858140945435
+    },
+    {
+      "id": 183,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02522.jpg",
+      "image_id": 1728,
+      "video": "video3",
+      "box": [
+        311.0595397949219,
+        226.8897705078125,
+        318.5707092285156,
+        237.37640380859375
+      ],
+      "score": 0.43095704913139343,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6024801135063171
+    },
+    {
+      "id": 184,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02522.jpg",
+      "image_id": 1728,
+      "video": "video3",
+      "box": [
+        312.1630554199219,
+        228.02703857421875,
+        319.4078063964844,
+        238.8492431640625
+      ],
+      "score": 0.29079949855804443,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6024801135063171
+    },
+    {
+      "id": 185,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02472.jpg",
+      "image_id": 1713,
+      "video": "video3",
+      "box": [
+        302.46881103515625,
+        210.79690551757812,
+        311.18853759765625,
+        222.04244995117188
+      ],
+      "score": 0.7395842671394348,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6551108360290527
+    },
+    {
+      "id": 186,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02480.jpg",
+      "image_id": 1714,
+      "video": "video3",
+      "box": [
+        305.895751953125,
+        206.25927734375,
+        314.18212890625,
+        217.69317626953125
+      ],
+      "score": 0.608313262462616,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6544244885444641
+    },
+    {
+      "id": 187,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02481.jpg",
+      "image_id": 1715,
+      "video": "video3",
+      "box": [
+        305.371826171875,
+        205.91265869140625,
+        313.67333984375,
+        217.40545654296875
+      ],
+      "score": 0.6087719202041626,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6630890369415283
+    },
+    {
+      "id": 188,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02481.jpg",
+      "image_id": 1715,
+      "video": "video3",
+      "box": [
+        304.3893127441406,
+        204.6385498046875,
+        313.0099792480469,
+        216.42529296875
+      ],
+      "score": 0.3708016872406006,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6630890369415283
+    },
+    {
+      "id": 189,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02482.jpg",
+      "image_id": 1716,
+      "video": "video3",
+      "box": [
+        305.51446533203125,
+        205.11859130859375,
+        313.88201904296875,
+        217.0174560546875
+      ],
+      "score": 0.5753440856933594,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6305890083312988
+    },
+    {
+      "id": 190,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02482.jpg",
+      "image_id": 1716,
+      "video": "video3",
+      "box": [
+        304.556640625,
+        203.92474365234375,
+        313.29437255859375,
+        215.82568359375
+      ],
+      "score": 0.3150321841239929,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6305890083312988
+    },
+    {
+      "id": 191,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02490.jpg",
+      "image_id": 1717,
+      "video": "video3",
+      "box": [
+        308.6055908203125,
+        206.29815673828125,
+        316.5391845703125,
+        218.1226806640625
+      ],
+      "score": 0.5441930294036865,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6534402966499329
+    },
+    {
+      "id": 192,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02491.jpg",
+      "image_id": 1718,
+      "video": "video3",
+      "box": [
+        309.17877197265625,
+        207.11416625976562,
+        317.17877197265625,
+        218.89987182617188
+      ],
+      "score": 0.5333635210990906,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6596584916114807
+    },
+    {
+      "id": 193,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02492.jpg",
+      "image_id": 1719,
+      "video": "video3",
+      "box": [
+        309.69830322265625,
+        207.24932861328125,
+        317.49346923828125,
+        218.93182373046875
+      ],
+      "score": 0.4909391701221466,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5688906908035278
+    },
+    {
+      "id": 194,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02492.jpg",
+      "image_id": 1719,
+      "video": "video3",
+      "box": [
+        308.28570556640625,
+        206.4371795654297,
+        316.43316650390625,
+        218.11708068847656
+      ],
+      "score": 0.2946220934391022,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2678816616535187
+    },
+    {
+      "id": 195,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02500.jpg",
+      "image_id": 1720,
+      "video": "video3",
+      "box": [
+        311.84588623046875,
+        207.56396484375,
+        320.17047119140625,
+        219.05694580078125
+      ],
+      "score": 0.5850474238395691,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6962502598762512
+    },
+    {
+      "id": 196,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02450.jpg",
+      "image_id": 1705,
+      "video": "video3",
+      "box": [
+        309.79803466796875,
+        290.020751953125,
+        318.91644287109375,
+        302.89459228515625
+      ],
+      "score": 0.6084861159324646,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6252727508544922
+    },
+    {
+      "id": 197,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02451.jpg",
+      "image_id": 1706,
+      "video": "video3",
+      "box": [
+        309.5123291015625,
+        288.162841796875,
+        318.2645263671875,
+        301.1558837890625
+      ],
+      "score": 0.5980859398841858,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6440812349319458
+    },
+    {
+      "id": 198,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02452.jpg",
+      "image_id": 1707,
+      "video": "video3",
+      "box": [
+        309.5867919921875,
+        286.30706787109375,
+        318.7542724609375,
+        299.9061279296875
+      ],
+      "score": 0.6331788301467896,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6455104351043701
+    },
+    {
+      "id": 199,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02460.jpg",
+      "image_id": 1708,
+      "video": "video3",
+      "box": [
+        307.0002746582031,
+        269.1168518066406,
+        315.0984191894531,
+        280.7950134277344
+      ],
+      "score": 0.2908693253993988,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.014309422113001347
+    },
+    {
+      "id": 200,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02470.jpg",
+      "image_id": 1711,
+      "video": "video3",
+      "box": [
+        302.7382507324219,
+        220.0840606689453,
+        311.4950866699219,
+        231.74253845214844
+      ],
+      "score": 0.6784765720367432,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6942961812019348
+    },
+    {
+      "id": 201,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02471.jpg",
+      "image_id": 1712,
+      "video": "video3",
+      "box": [
+        302.69842529296875,
+        215.24362182617188,
+        311.19000244140625,
+        226.70086669921875
+      ],
+      "score": 0.6531331539154053,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6349632143974304
+    },
+    {
+      "id": 202,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02421.jpg",
+      "image_id": 1697,
+      "video": "video3",
+      "box": [
+        312.159912109375,
+        289.5386047363281,
+        320.8101806640625,
+        301.6965637207031
+      ],
+      "score": 0.4881037175655365,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5254641771316528
+    },
+    {
+      "id": 203,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02421.jpg",
+      "image_id": 1697,
+      "video": "video3",
+      "box": [
+        311.1493835449219,
+        288.0435791015625,
+        319.3929748535156,
+        299.4671630859375
+      ],
+      "score": 0.2589186131954193,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5254641771316528
+    },
+    {
+      "id": 204,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02422.jpg",
+      "image_id": 1698,
+      "video": "video3",
+      "box": [
+        310.4248046875,
+        290.4820251464844,
+        319.1517333984375,
+        302.6827087402344
+      ],
+      "score": 0.5300882458686829,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6139001846313477
+    },
+    {
+      "id": 205,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02422.jpg",
+      "image_id": 1698,
+      "video": "video3",
+      "box": [
+        311.0514221191406,
+        291.322509765625,
+        320.0213317871094,
+        304.4173583984375
+      ],
+      "score": 0.3014298975467682,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6139001846313477
+    },
+    {
+      "id": 206,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02430.jpg",
+      "image_id": 1699,
+      "video": "video3",
+      "box": [
+        311.8207092285156,
+        296.6953125,
+        319.8230895996094,
+        307.4822998046875
+      ],
+      "score": 0.40995416045188904,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6089097857475281
+    },
+    {
+      "id": 207,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02430.jpg",
+      "image_id": 1699,
+      "video": "video3",
+      "box": [
+        311.05047607421875,
+        295.50677490234375,
+        319.025390625,
+        306.32928466796875
+      ],
+      "score": 0.3483125567436218,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.167746439576149
+    },
+    {
+      "id": 208,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02430.jpg",
+      "image_id": 1699,
+      "video": "video3",
+      "box": [
+        310.3771667480469,
+        294.45416259765625,
+        318.1980285644531,
+        305.064453125
+      ],
+      "score": 0.3319607079029083,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.167746439576149
+    },
+    {
+      "id": 209,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02431.jpg",
+      "image_id": 1700,
+      "video": "video3",
+      "box": [
+        311.61212158203125,
+        296.58209228515625,
+        319.38787841796875,
+        308.20465087890625
+      ],
+      "score": 0.4758274555206299,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5634790658950806
+    },
+    {
+      "id": 210,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02431.jpg",
+      "image_id": 1700,
+      "video": "video3",
+      "box": [
+        310.7452392578125,
+        294.6895751953125,
+        318.5587158203125,
+        305.88916015625
+      ],
+      "score": 0.3547910153865814,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.3727256953716278
+    },
+    {
+      "id": 211,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02432.jpg",
+      "image_id": 1701,
+      "video": "video3",
+      "box": [
+        311.7880859375,
+        296.1634521484375,
+        319.8809814453125,
+        308.65185546875
+      ],
+      "score": 0.5415539741516113,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5785660743713379
+    },
+    {
+      "id": 212,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02432.jpg",
+      "image_id": 1701,
+      "video": "video3",
+      "box": [
+        310.99969482421875,
+        294.91143798828125,
+        319.02606201171875,
+        306.98333740234375
+      ],
+      "score": 0.3667914867401123,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5785660743713379
+    },
+    {
+      "id": 213,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02440.jpg",
+      "image_id": 1702,
+      "video": "video3",
+      "box": [
+        312.1297302246094,
+        291.8260498046875,
+        321.3537292480469,
+        305.2457275390625
+      ],
+      "score": 0.5878922939300537,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6283503770828247
+    },
+    {
+      "id": 214,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02441.jpg",
+      "image_id": 1703,
+      "video": "video3",
+      "box": [
+        312.10589599609375,
+        291.35723876953125,
+        321.23785400390625,
+        304.49530029296875
+      ],
+      "score": 0.586529552936554,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6528464555740356
+    },
+    {
+      "id": 215,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02442.jpg",
+      "image_id": 1704,
+      "video": "video3",
+      "box": [
+        311.772216796875,
+        291.57275390625,
+        321.1622314453125,
+        304.56793212890625
+      ],
+      "score": 0.5766968131065369,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6431979537010193
+    },
+    {
+      "id": 216,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02530.jpg",
+      "image_id": 1729,
+      "video": "video3",
+      "box": [
+        313.644287109375,
+        243.45437622070312,
+        320.7008056640625,
+        253.52908325195312
+      ],
+      "score": 0.5809444189071655,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7128096222877502
+    },
+    {
+      "id": 217,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02531.jpg",
+      "image_id": 1730,
+      "video": "video3",
+      "box": [
+        314.7457580566406,
+        245.66464233398438,
+        321.9559020996094,
+        255.53314208984375
+      ],
+      "score": 0.6315523386001587,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7013886570930481
+    },
+    {
+      "id": 218,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_02532.jpg",
+      "image_id": 1731,
+      "video": "video3",
+      "box": [
+        314.4331970214844,
+        247.36019897460938,
+        321.5435485839844,
+        256.7058410644531
+      ],
+      "score": 0.6297877430915833,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7142434120178223
+    },
+    {
+      "id": 219,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00054.jpg",
+      "image_id": 3037,
+      "video": "video8",
+      "box": [
+        294.3792724609375,
+        0.498565673828125,
+        368.483642578125,
+        57.0533561706543
+      ],
+      "score": 0.408504843711853,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.701209545135498
+    },
+    {
+      "id": 220,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00055.jpg",
+      "image_id": 3038,
+      "video": "video8",
+      "box": [
+        295.77532958984375,
+        0.21317291259765625,
+        365.88983154296875,
+        56.06101989746094
+      ],
+      "score": 0.4178452491760254,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.692175030708313
+    },
+    {
+      "id": 221,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00056.jpg",
+      "image_id": 3039,
+      "video": "video8",
+      "box": [
+        293.9853515625,
+        0.36818695068359375,
+        365.9644775390625,
+        56.31390380859375
+      ],
+      "score": 0.33161163330078125,
+      "max_gt_iou": 0.007774922531098127,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.700623631477356
+    },
+    {
+      "id": 222,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00064.jpg",
+      "image_id": 3040,
+      "video": "video8",
+      "box": [
+        288.6235046386719,
+        1.3856983184814453,
+        372.1138610839844,
+        65.13845825195312
+      ],
+      "score": 0.6937878727912903,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.2549755275249481
+    },
+    {
+      "id": 223,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00014.jpg",
+      "image_id": 3025,
+      "video": "video8",
+      "box": [
+        304.43768310546875,
+        0.0,
+        393.53436279296875,
+        149.9616241455078
+      ],
+      "score": 0.7377204298973083,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.39870142936706543
+    },
+    {
+      "id": 224,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00015.jpg",
+      "image_id": 3026,
+      "video": "video8",
+      "box": [
+        285.88360595703125,
+        2.4140472412109375,
+        386.44189453125,
+        142.85763549804688
+      ],
+      "score": 0.5498476624488831,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6807279586791992
+    },
+    {
+      "id": 225,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00016.jpg",
+      "image_id": 3027,
+      "video": "video8",
+      "box": [
+        303.0048828125,
+        0.0,
+        390.39111328125,
+        155.90618896484375
+      ],
+      "score": 0.5644016265869141,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5955793857574463
+    },
+    {
+      "id": 226,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00024.jpg",
+      "image_id": 3028,
+      "video": "video8",
+      "box": [
+        302.05633544921875,
+        0.3816070556640625,
+        375.2191162109375,
+        70.37744140625
+      ],
+      "score": 0.4342024028301239,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.11327117681503296
+    },
+    {
+      "id": 227,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00025.jpg",
+      "image_id": 3029,
+      "video": "video8",
+      "box": [
+        305.56646728515625,
+        0.0,
+        385.0029296875,
+        56.37513732910156
+      ],
+      "score": 0.28707244992256165,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.13735462725162506
+    },
+    {
+      "id": 228,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00004.jpg",
+      "image_id": 3022,
+      "video": "video8",
+      "box": [
+        308.06298828125,
+        0.0,
+        405.866455078125,
+        163.7716827392578
+      ],
+      "score": 0.6746992468833923,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6376447081565857
+    },
+    {
+      "id": 229,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00005.jpg",
+      "image_id": 3023,
+      "video": "video8",
+      "box": [
+        302.46063232421875,
+        0.0,
+        400.80462646484375,
+        160.43035888671875
+      ],
+      "score": 0.6813094615936279,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7279893755912781
+    },
+    {
+      "id": 230,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00006.jpg",
+      "image_id": 3024,
+      "video": "video8",
+      "box": [
+        304.95477294921875,
+        0.0,
+        398.53533935546875,
+        158.4264373779297
+      ],
+      "score": 0.7766490578651428,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6891127228736877
+    },
+    {
+      "id": 231,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00065.jpg",
+      "image_id": 3041,
+      "video": "video8",
+      "box": [
+        296.331787109375,
+        0.2314910888671875,
+        366.123779296875,
+        65.47462463378906
+      ],
+      "score": 0.6332565546035767,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.18348456919193268
+    },
+    {
+      "id": 232,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00066.jpg",
+      "image_id": 3042,
+      "video": "video8",
+      "box": [
+        295.1260986328125,
+        0.16721343994140625,
+        366.667236328125,
+        66.98849487304688
+      ],
+      "score": 0.7113020420074463,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.13614937663078308
+    },
+    {
+      "id": 233,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00074.jpg",
+      "image_id": 3043,
+      "video": "video8",
+      "box": [
+        306.3663330078125,
+        0.0,
+        366.4029541015625,
+        85.29670715332031
+      ],
+      "score": 0.5519935488700867,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.45167720317840576
+    },
+    {
+      "id": 234,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00075.jpg",
+      "image_id": 3044,
+      "video": "video8",
+      "box": [
+        301.69207763671875,
+        0.26377105712890625,
+        369.34539794921875,
+        122.91548919677734
+      ],
+      "score": 0.7949736714363098,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.8956542611122131
+    },
+    {
+      "id": 235,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00356.jpg",
+      "image_id": 3129,
+      "video": "video8",
+      "box": [
+        551.321044921875,
+        385.29052734375,
+        614.375,
+        436.85394287109375
+      ],
+      "score": 0.7021442651748657,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.5985340476036072
+    },
+    {
+      "id": 236,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00364.jpg",
+      "image_id": 3130,
+      "video": "video8",
+      "box": [
+        548.1356201171875,
+        374.32806396484375,
+        609.8792724609375,
+        452.9798583984375
+      ],
+      "score": 0.5704019069671631,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.0074935005977749825
+    },
+    {
+      "id": 237,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00365.jpg",
+      "image_id": 3131,
+      "video": "video8",
+      "box": [
+        549.0197143554688,
+        372.1961669921875,
+        610.5026245117188,
+        442.8653564453125
+      ],
+      "score": 0.6125441789627075,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.06604757159948349
+    },
+    {
+      "id": 238,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00366.jpg",
+      "image_id": 3132,
+      "video": "video8",
+      "box": [
+        549.824951171875,
+        367.8468017578125,
+        609.82666015625,
+        437.731201171875
+      ],
+      "score": 0.6558857560157776,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.012877494096755981
+    },
+    {
+      "id": 239,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00354.jpg",
+      "image_id": 3127,
+      "video": "video8",
+      "box": [
+        550.8966064453125,
+        386.55572509765625,
+        616.3970947265625,
+        437.34124755859375
+      ],
+      "score": 0.7598590850830078,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7716025710105896
+    },
+    {
+      "id": 240,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video8_frame_00355.jpg",
+      "image_id": 3128,
+      "video": "video8",
+      "box": [
+        551.334228515625,
+        385.74359130859375,
+        616.366455078125,
+        436.26580810546875
+      ],
+      "score": 0.7223841547966003,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.7580841183662415
+    },
+    {
+      "id": 241,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video9_frame_00249.jpg",
+      "image_id": 3172,
+      "video": "video9",
+      "box": [
+        271.296630859375,
+        264.0858154296875,
+        313.8924560546875,
+        319.91162109375
+      ],
+      "score": 0.28049007058143616,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": null
+    },
+    {
+      "id": 242,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video9_frame_00260.jpg",
+      "image_id": 3176,
+      "video": "video9",
+      "box": [
+        270.9383544921875,
+        323.65325927734375,
+        313.6800537109375,
+        383.7496337890625
+      ],
+      "score": 0.38070836663246155,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.009738169610500336
+    },
+    {
+      "id": 243,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video9_frame_00889.jpg",
+      "image_id": 3364,
+      "video": "video9",
+      "box": [
+        34.069725036621094,
+        464.3914794921875,
+        78.09344482421875,
+        479.938720703125
+      ],
+      "score": 0.27336105704307556,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": false,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.002487407298758626
+    },
+    {
+      "id": 244,
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video10_frame_00110.jpg",
+      "image_id": 1,
+      "video": "video10",
+      "box": [
+        516.890380859375,
+        0.0,
+        570.1767578125,
+        31.48503303527832
+      ],
+      "score": 0.5970511436462402,
+      "max_gt_iou": 0.0,
+      "survives_raised_A_threshold": true,
+      "annotation_review": "unreviewed",
+      "R1_overlapping_post_score": 0.6055960655212402
+    }
+  ],
+  "examples": [
+    96,
+    87,
+    137,
+    138,
+    227,
+    238
+  ],
+  "example_selection": "For video1/3/8, nearest median A score in each raised-threshold survival group"
+}

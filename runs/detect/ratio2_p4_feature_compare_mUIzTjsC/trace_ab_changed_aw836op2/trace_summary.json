@@ -1,0 +1,146 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b",
+  "split": "internal_val",
+  "frames": 58,
+  "targets": 59,
+  "gpu_uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "shared_gpu": true,
+  "matching_iou": 0.5,
+  "frozen_group_thresholds": {
+    "A": 0.32272666692733765,
+    "B": 0.25001582503318787
+  },
+  "checkpoint_sha256": {
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470",
+    "B": "198219e5ae1194489287d30a968e6505f3d2acb8c3df2cc64b2c722a1a5eae2c"
+  },
+  "by_group": {
+    "A": {
+      "raw_box_but_low_fire_score": 43,
+      "no_raw_box_iou_ge_050": 4,
+      "replay_matched_at_budget": 9,
+      "raw_candidate_absent_after_filtering": 3
+    },
+    "B": {
+      "replay_matched_at_budget": 50,
+      "raw_candidate_absent_after_filtering": 2,
+      "no_raw_box_iou_ge_050": 3,
+      "raw_box_but_low_fire_score": 4
+    }
+  },
+  "by_video": {
+    "video3": {
+      "A": {
+        "raw_box_but_low_fire_score": 39,
+        "no_raw_box_iou_ge_050": 4,
+        "replay_matched_at_budget": 3,
+        "raw_candidate_absent_after_filtering": 3
+      },
+      "B": {
+        "replay_matched_at_budget": 46,
+        "raw_candidate_absent_after_filtering": 2,
+        "no_raw_box_iou_ge_050": 1
+      }
+    },
+    "video4": {
+      "A": {
+        "raw_box_but_low_fire_score": 2,
+        "replay_matched_at_budget": 6
+      },
+      "B": {
+        "replay_matched_at_budget": 2,
+        "raw_box_but_low_fire_score": 4,
+        "no_raw_box_iou_ge_050": 2
+      }
+    },
+    "video5": {
+      "A": {
+        "raw_box_but_low_fire_score": 1
+      },
+      "B": {
+        "replay_matched_at_budget": 1
+      }
+    },
+    "video9": {
+      "A": {
+        "raw_box_but_low_fire_score": 1
+      },
+      "B": {
+        "replay_matched_at_budget": 1
+      }
+    }
+  },
+  "paired_reason_transitions": [
+    {
+      "A": "raw_box_but_low_fire_score",
+      "B": "replay_matched_at_budget",
+      "targets": 43
+    },
+    {
+      "A": "no_raw_box_iou_ge_050",
+      "B": "replay_matched_at_budget",
+      "targets": 4
+    },
+    {
+      "A": "replay_matched_at_budget",
+      "B": "raw_box_but_low_fire_score",
+      "targets": 4
+    },
+    {
+      "A": "raw_candidate_absent_after_filtering",
+      "B": "replay_matched_at_budget",
+      "targets": 3
+    },
+    {
+      "A": "replay_matched_at_budget",
+      "B": "no_raw_box_iou_ge_050",
+      "targets": 3
+    },
+    {
+      "A": "replay_matched_at_budget",
+      "B": "raw_candidate_absent_after_filtering",
+      "targets": 2
+    }
+  ],
+  "by_outcome": {
+    "recovered": {
+      "archived_targets": 50,
+      "reproduced_targets": 50,
+      "replay_disagreements": 0,
+      "archived_targets_by_video": {
+        "video3": 46,
+        "video4": 2,
+        "video5": 1,
+        "video9": 1
+      },
+      "missed_group": "A",
+      "miss_reasons": {
+        "raw_box_but_low_fire_score": 43,
+        "no_raw_box_iou_ge_050": 4,
+        "raw_candidate_absent_after_filtering": 3
+      },
+      "fire_score_comparison_when_both_have_qualified_raw_boxes": {
+        "higher_on_detected_side": 45,
+        "same_or_lower_on_detected_side": 1
+      }
+    },
+    "lost": {
+      "archived_targets": 9,
+      "reproduced_targets": 9,
+      "replay_disagreements": 0,
+      "archived_targets_by_video": {
+        "video3": 3,
+        "video4": 6
+      },
+      "missed_group": "B",
+      "miss_reasons": {
+        "raw_candidate_absent_after_filtering": 2,
+        "no_raw_box_iou_ge_050": 3,
+        "raw_box_but_low_fire_score": 4
+      },
+      "fire_score_comparison_when_both_have_qualified_raw_boxes": {
+        "higher_on_detected_side": 6
+      }
+    }
+  }
+}

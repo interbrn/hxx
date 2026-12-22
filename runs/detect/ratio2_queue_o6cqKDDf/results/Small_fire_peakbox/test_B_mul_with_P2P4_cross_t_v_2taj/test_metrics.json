@@ -1,0 +1,29 @@
+{
+  "split": "official_test",
+  "images": 3366,
+  "mAP50-95": 0.5397380597778071,
+  "mAP75": 0.5625078948994027,
+  "fire_AP75": 0.5536316845131909,
+  "small_fire_area_px2_lt": 1024,
+  "error_confidence_min": 0.25,
+  "error_match_iou_min": 0.5,
+  "small_fire_boxes": 2447,
+  "small_fire_missed": 282,
+  "small_fire_recall": 0.8847568451164691,
+  "fire_false_positive_candidates": 379,
+  "inference_ms_per_image": 54.94812522271667,
+  "small_fire_evaluator": "COCOeval",
+  "small_fire_AP75": 0.49396551169067476,
+  "small_fire_AP50-95": 0.4867850713816158,
+  "group": "Small_fire_peakbox",
+  "mAP50": 0.9364390339664217,
+  "pipeline_ms_per_image": 55.798132789326225,
+  "inference_scope": "whole_predictor",
+  "box_replacement": {
+    "frames": 1269,
+    "boxes": 1356
+  },
+  "fire_AP50-95": 0.5282421590104857,
+  "person_AP50-95": 0.5512339605451284,
+  "person_AP75": 0.5713841052856145
+}

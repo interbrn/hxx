@@ -1,0 +1,9 @@
+{
+  "model": "ratio2_simple",
+  "small_fire_boxes": 2447,
+  "small_fire_AP50": 0.8878037780737783,
+  "small_fire_AP75": 0.4750503444743265,
+  "small_fire_AP50-95": 0.4729303969088169,
+  "small_fire_AR100": 0.5406620351450757,
+  "full_Ultralytics_mAP50-95": 0.5254855819501515
+}

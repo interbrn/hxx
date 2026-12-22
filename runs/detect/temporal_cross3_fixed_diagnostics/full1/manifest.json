@@ -1,0 +1,19 @@
+{
+  "weights": {
+    "two_five_fixed": "adc3a363e0a4d8bdc324760f0a6bd16e9b4cd0aec9f1faf4bf1ec3b3674c07f0"
+  },
+  "source_sha256": "818a0d36d09d524c98a3a819aa33ac3040b817f4d80a77a82a20c2fc664bdd8c",
+  "data": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "selected": {
+    "train": 640,
+    "val": 320,
+    "test": 1713
+  },
+  "gpu": "GPU-828607de-8143-5f02-3e39-7dbd10e93655",
+  "pid": 1502166,
+  "check": false
+}

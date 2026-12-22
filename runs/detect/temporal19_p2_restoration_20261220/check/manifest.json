@@ -1,0 +1,115 @@
+{
+  "weights": "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_queue_o6cqKDDf/results/A_ratio1/train_tqpn9oge/A_ratio1/weights/best.pt",
+  "weight_sha256": "7fc199cfafdc8d9c69755db144afeae2d7ef80ea45229de5423369adfb1ee785",
+  "parameters_unchanged": true,
+  "physical_gpu": 3,
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "frames": 21,
+  "n_targets": 35,
+  "test_sha256": "2f123e4d5fc0d985c7da14954c6b039814929d4df9dffbe2a003858c21f4abb7",
+  "shapes_native_and_aligned": {
+    "H": [
+      [
+        32,
+        120,
+        160
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ],
+    "L_input": [
+      [
+        32,
+        120,
+        160
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ],
+    "L_feature": [
+      [
+        32,
+        60,
+        80
+      ],
+      [
+        32,
+        120,
+        160
+      ]
+    ]
+  },
+  "max_verification_errors": {
+    "original_canvas": 0.0,
+    "P2_high_p2_rgb": 0.0,
+    "P2_high_p2_ir_before_hook": 0.0,
+    "P2_high_p3_rgb": 0.0,
+    "P2_high_p3_ir_before_hook": 0.0,
+    "P2_high_p3_ir_used": 0.0,
+    "P2_high_p3_fused": 0.0,
+    "P2_high_p4_rgb": 0.0,
+    "P2_high_p4_ir_before_hook": 0.0,
+    "P2_high_p4_ir_used": 0.0,
+    "P2_high_p4_fused": 0.0,
+    "P2_high_p5_rgb": 0.0,
+    "P2_high_p5_ir_before_hook": 0.0,
+    "P2_high_p5_ir_used": 0.0,
+    "P2_high_p5_fused": 0.0,
+    "P2_high_p2_source": 0.0,
+    "P2_high_p2_native": 0.0,
+    "P2_low_fine_p2_rgb": 0.0,
+    "P2_low_fine_p2_ir_before_hook": 0.0,
+    "P2_low_fine_p3_rgb": 0.0,
+    "P2_low_fine_p3_ir_before_hook": 0.0,
+    "P2_low_fine_p3_ir_used": 0.0,
+    "P2_low_fine_p3_fused": 0.0,
+    "P2_low_fine_p4_rgb": 0.0,
+    "P2_low_fine_p4_ir_before_hook": 0.0,
+    "P2_low_fine_p4_ir_used": 0.0,
+    "P2_low_fine_p4_fused": 0.0,
+    "P2_low_fine_p5_rgb": 0.0,
+    "P2_low_fine_p5_ir_before_hook": 0.0,
+    "P2_low_fine_p5_ir_used": 0.0,
+    "P2_low_fine_p5_fused": 0.0,
+    "P2_low_fine_p2_source": 0.0,
+    "P2_low_fine_p2_native": 0.0,
+    "all_high_sources_reproduce_H": 0.0,
+    "identity_hook_reproduces_L_feature": 0.0
+  },
+  "baseline_replay": {
+    "H": {
+      "n": 35,
+      "hit_mismatch": 0,
+      "score_max_error": 0.00016444921493530273,
+      "iou_max_error": 0.00023406744003295898
+    },
+    "L_input": {
+      "n": 35,
+      "hit_mismatch": 0,
+      "score_max_error": 0.0004799962043762207,
+      "iou_max_error": 0.0001914501190186657
+    },
+    "L_feature": {
+      "n": 35,
+      "hit_mismatch": 0,
+      "score_max_error": 0.00033016502857199925,
+      "iou_max_error": 0.0001704692840576172
+    }
+  },
+  "injected_p2_rms_difference": {
+    "P2_high": {
+      "median": 0.46962666511535645,
+      "min": 0.4223014712333679
+    },
+    "P2_low_fine": {
+      "median": 0.4861096739768982,
+      "min": 0.37879467010498047
+    }
+  }
+}

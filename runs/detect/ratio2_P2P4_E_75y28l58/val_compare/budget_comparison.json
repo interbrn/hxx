@@ -1,0 +1,84 @@
+{
+  "split": "internal_val",
+  "image_pairs": 1200,
+  "matching_iou": 0.5,
+  "baseline_budget_confidence": 0.25,
+  "fp_budgets": {
+    "small_fire": 138,
+    "person": 48
+  },
+  "baseline_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+  "candidate_checkpoint": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_E_75y28l58/P2P4_E/weights/best.pt",
+  "baseline": {
+    "mAP50-95": 0.3886955126306665,
+    "fire_AP50-95": 0.32922062169894367,
+    "person_AP50-95": 0.44817040356238913,
+    "person_AP75": 0.3818695209364392,
+    "inference_ms_per_image": 22.438529531160988,
+    "small_fire_evaluator": "COCOeval",
+    "small_fire_AP75": 0.24521854347544003,
+    "small_fire_AP50-95": 0.3082286314643018,
+    "small_fire": {
+      "labels": 894,
+      "at_confidence_025": {
+        "confidence": 0.25,
+        "false_positive_candidates": 138,
+        "missed": 346
+      },
+      "under_same_budget": {
+        "confidence": 0.25476887822151184,
+        "false_positive_candidates": 132,
+        "missed": 346
+      }
+    },
+    "person": {
+      "labels": 633,
+      "at_confidence_025": {
+        "confidence": 0.25,
+        "false_positive_candidates": 48,
+        "missed": 97
+      },
+      "under_same_budget": {
+        "confidence": 0.2485181838274002,
+        "false_positive_candidates": 48,
+        "missed": 96
+      }
+    }
+  },
+  "candidate": {
+    "mAP50-95": 0.3911884241948226,
+    "fire_AP50-95": 0.33785739271559223,
+    "person_AP50-95": 0.44451945567405293,
+    "person_AP75": 0.3532108268134951,
+    "inference_ms_per_image": 22.74297535419464,
+    "small_fire_evaluator": "COCOeval",
+    "small_fire_AP75": 0.2407118906235945,
+    "small_fire_AP50-95": 0.29628422945265415,
+    "small_fire": {
+      "labels": 894,
+      "at_confidence_025": {
+        "confidence": 0.25,
+        "false_positive_candidates": 136,
+        "missed": 333
+      },
+      "under_same_budget": {
+        "confidence": 0.2512809634208679,
+        "false_positive_candidates": 135,
+        "missed": 333
+      }
+    },
+    "person": {
+      "labels": 633,
+      "at_confidence_025": {
+        "confidence": 0.25,
+        "false_positive_candidates": 65,
+        "missed": 95
+      },
+      "under_same_budget": {
+        "confidence": 0.42252811789512634,
+        "false_positive_candidates": 44,
+        "missed": 103
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "groups": {
+    "J_P2cross": "ratio2_cross_layer_p2345"
+  },
+  "baseline": "J",
+  "reference_run": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b",
+  "initialization_reference_group": "B",
+  "native_cross_layer_stages": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+  ],
+  "ir_backbone_layers": 7,
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "allow_shared_gpu": true,
+  "training": {
+    "epochs": 100,
+    "batch": 16,
+    "nbs": 64,
+    "workers": 4,
+    "seed": 0,
+    "cls": 0.5,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.0
+  },
+  "box": 7.5,
+  "dfl": 1.5,
+  "coco_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "train_list_sha256": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+  "val_list_sha256": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+  "initialization_file_sha256": "fae4d1fc39575a45ea2c52fcf56e1de1789ceccd138a4d0e36d0cdf2d46f203c",
+  "reference_initialization_file_sha256": "4243b98432456e6c25430015cc04962ef1220a4279affe1aaa0f2fb8be24213a",
+  "shared_init_sha256": "c621850a74ed4ed4e0483d60a3cff5ec15bb35e835bb4528ed6807301dcddd9b",
+  "shared_init_includes_projection": true,
+  "git_head": "7e54321050949904ea14e50080f3098d40e547e6",
+  "git_status": " M tools/experiment_registry.py\n M tools/run_ratio2_extensions.py\n M ultralytics/nn/tasks.py\n?? configs/yolov8n_dual_cross_layer_p2345_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p234_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p235_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p245_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p24_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p25_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p2_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p45_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p4_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p5_ratio2.yaml\n?? tests/test_ratio2_stage_ablations.py\n",
+  "evaluation_split": "internal_val"
+}

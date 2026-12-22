@@ -1,0 +1,79 @@
+{
+  "split": "internal_val",
+  "images": 1200,
+  "minimum_budget_search_confidence": 0.25,
+  "nms_iou": 0.7,
+  "matching_iou": 0.5,
+  "fp_budgets": {
+    "fire": 138,
+    "person": 48
+  },
+  "fp_candidates_at_025": {
+    "A_P2cross": {
+      "fire": 295,
+      "person": 60
+    },
+    "P2P4_cross": {
+      "fire": 138,
+      "person": 48
+    }
+  },
+  "working_points": {
+    "A_P2cross": {
+      "fire": {
+        "confidence": 0.45788463950157166,
+        "fp_candidates": 138,
+        "matched": 696
+      },
+      "person": {
+        "confidence": 0.42917880415916443,
+        "fp_candidates": 48,
+        "matched": 553
+      }
+    },
+    "P2P4_cross": {
+      "fire": {
+        "confidence": 0.25088411569595337,
+        "fp_candidates": 138,
+        "matched": 761
+      },
+      "person": {
+        "confidence": 0.25236839056015015,
+        "fp_candidates": 48,
+        "matched": 536
+      }
+    }
+  },
+  "outcomes": {
+    "fire": {
+      "both_hit": 672,
+      "both_miss": 424,
+      "recovered": 89,
+      "lost": 24
+    },
+    "person": {
+      "both_hit": 527,
+      "recovered": 9,
+      "lost": 26,
+      "both_miss": 71
+    }
+  },
+  "examples": [
+    "examples/fire_recovered_video3_frame_01093_0.png",
+    "examples/fire_recovered_video4_frame_02367_0.png",
+    "examples/fire_lost_video4_frame_02370_0.png",
+    "examples/fire_lost_video3_frame_01308_0.png",
+    "examples/fire_both_hit_video3_frame_01224_0.png",
+    "examples/fire_both_hit_video1_frame_02462_1.png",
+    "examples/fire_both_miss_video5_frame_00156_1.png",
+    "examples/fire_both_miss_video3_frame_01316_0.png",
+    "examples/person_recovered_video2_frame_00451_0.png",
+    "examples/person_recovered_video3_frame_01359_1.png",
+    "examples/person_lost_video3_frame_01303_1.png",
+    "examples/person_lost_video2_frame_00386_0.png",
+    "examples/person_both_hit_video9_frame_00217_0.png",
+    "examples/person_both_hit_video2_frame_00349_0.png",
+    "examples/person_both_miss_video2_frame_00425_0.png",
+    "examples/person_both_miss_video3_frame_01283_1.png"
+  ]
+}

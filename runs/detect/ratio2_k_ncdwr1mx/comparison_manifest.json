@@ -1,0 +1,25 @@
+{
+  "groups": {
+    "K": "ratio2_cross_layer_p34"
+  },
+  "reference_run": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_ab_20261203_170823_4ydl4l5b",
+  "native_cross_layer_stages": [
+    "p3",
+    "p4"
+  ],
+  "ir_backbone_layers": 9,
+  "gpu_uuid": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "epochs": 100,
+  "batch": 16,
+  "seed": 0,
+  "box": 7.5,
+  "dfl": 1.5,
+  "coco_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "train_list_sha256": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+  "val_list_sha256": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+  "initialization_file_sha256": "95bd40833b515b751f24e5caae5e2731e30c401a361a829bb1370832be0d91d9",
+  "shared_init_sha256": "548e18968af98cc8ea9b30e0aa7cd1a702bfa8fccdbb7fbdb076e816e6df90c5",
+  "git_head": "1cc650b05381e52cd8751f38ff45692ddf0e8f79",
+  "git_status": " M \"docs/2026-12-02_\\345\\215\\217\\350\\256\\256A_2\\346\\257\\2241\\350\\236\\215\\345\\220\\210100\\350\\275\\256\\345\\237\\272\\347\\272\\277\\344\\270\\216\\350\\257\\212\\346\\226\\255.md\"\n M tools/experiment_registry.py\n M ultralytics/models/yolo/detect/train.py\n M ultralytics/nn/tasks.py\n?? configs/yolov8n_dual_cross_layer_p345_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p34_ratio2.yaml\n?? configs/yolov8n_dual_cross_layer_p35_ratio2.yaml\n?? tests/test_ratio2_jkl.py\n?? tools/run_ratio2_jkl.py\n?? ultralytics/nn/modules/fusion_jkl.py\n",
+  "evaluation_split": "internal_val"
+}

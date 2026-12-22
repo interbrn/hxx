@@ -1,0 +1,9 @@
+﻿mode,class,budget,actual_fp,hits,tiny_hits,small_combined_hits,threshold,fixed_hits,fixed_FP
+C,fire,332,332,1360,327,1048,0.25045,1360,332
+C,person,126,126,828,180,505,0.2502,828,126
+three,fire,332,332,1321,314,1008,0.2946,1348,367
+three,person,126,126,852,212,529,0.28985,853,144
+four,fire,332,332,1360,320,1029,0.28435,1372,356
+four,person,126,126,849,211,525,0.26427,852,131
+three_four,fire,332,332,1319,308,1008,0.28731,1328,361
+three_four,person,126,126,841,213,517,0.2042,830,112

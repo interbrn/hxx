@@ -1,0 +1,16 @@
+{
+  "original_name": "three",
+  "current_name": "three",
+  "requested_cross_layer_stages": [
+    "p3"
+  ],
+  "actual_cross_layer_stages": [
+    "p3"
+  ],
+  "sources": {
+    "p2": "p2",
+    "p3": "p2",
+    "p4": "p4",
+    "p5": "p5"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/native_profile__ut0brnd",
+  "rows": 320,
+  "dimensions": 32,
+  "single_dimensions": 16,
+  "exploratory": true,
+  "reason": "Separate accessible two-modality information from loss caused by PCA compressing a32D concatenation back to16D.",
+  "limits": "Joint32 has extra readout capacity; net gains are accessibility potential, not proof of matched-budget synergy, trained fusion gains, or detector AP. Four-band mean score is an explicitly post-hoc multi-target coverage summary."
+}

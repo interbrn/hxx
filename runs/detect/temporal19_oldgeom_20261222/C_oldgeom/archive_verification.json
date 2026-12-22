@@ -1,0 +1,24 @@
+{
+  "group": "C_oldgeom",
+  "epochs": 100,
+  "epoch_weights": 100,
+  "best_val_epoch": 100,
+  "best_val_AP": 56.838,
+  "actual_sources": {
+    "p2": "p2",
+    "p3": "p3",
+    "p4": "p4",
+    "p5": "p5"
+  },
+  "geometry": {
+    "degrees": 8.0,
+    "shear": 2.0,
+    "perspective": 0.0003
+  },
+  "data_sha256": {
+    "train": "60349997fecdb2a4d664a21713ffe58440923b02c61e1f33f0ebf030c45eb70a",
+    "val": "0fd62eca90bdaa7e7f0cc72a4144b80ec0306727c3ddabc7ddcb5491d972ef24",
+    "test": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e"
+  },
+  "best_and_last_present": true
+}

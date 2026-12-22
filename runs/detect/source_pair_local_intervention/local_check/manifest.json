@@ -1,0 +1,29 @@
+{
+  "gpu": "GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e",
+  "test_sha256": "6a24d42cf28d13adcac70965a978ee7ffb2a3928659beb12da976f463a31cf5e",
+  "selected": 24,
+  "models": [
+    [
+      "P2",
+      "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/two_fixed"
+    ],
+    [
+      "P3",
+      "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/three"
+    ],
+    [
+      "P4",
+      "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross3_fixed_20261219/two_four_fixed"
+    ],
+    [
+      "P5",
+      "/home/huangxinxin/undergraduate-github/runs/detect/temporal19_cross6_20261218/two_three_five"
+    ]
+  ],
+  "conditions": [
+    "baseline",
+    "target",
+    "background"
+  ],
+  "selection": "deterministic per-video class-balanced one annotated GT per frame; nearest equally sized nonoverlapping unannotated rectangle; pair-matched perturbation L2 dose"
+}

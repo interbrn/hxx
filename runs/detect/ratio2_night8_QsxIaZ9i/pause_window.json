@@ -1,0 +1,21 @@
+{
+  "pause": "2026-12-12T14:00:00+08:00",
+  "resume": "2026-12-12T23:00:00+08:00",
+  "status": "resumed",
+  "controller_pid": 43206,
+  "pause_requested_at": 1797055200.1635756,
+  "stopped": {
+    "50": "saved_and_stopped",
+    "48": "saved_and_stopped",
+    "53": "saved_and_stopped",
+    "46": "saved_and_stopped",
+    "47": "saved_and_stopped",
+    "49": "saved_and_stopped",
+    "52": "saved_and_stopped",
+    "51": "saved_and_stopped"
+  },
+  "paused_at": "2026-12-12T14:09:52.885957+08:00",
+  "resume_requested_at": "2026-12-12T18:07:03.564408+08:00",
+  "resume_mode": "immediate",
+  "scheduler_pid": 1155700
+}

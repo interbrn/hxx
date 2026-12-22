@@ -1,0 +1,87 @@
+{
+  "seed": 1,
+  "gpu": 2,
+  "uuid": "GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c",
+  "weights": {
+    "C": {
+      "path": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/C_s1/weights/best.pt",
+      "sha256": "1eca0b9516fb36c6e051da3daa5bdede8df772cb12afed95d5dcd8ded298a8ee"
+    },
+    "E": {
+      "path": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/E_s1/weights/best.pt",
+      "sha256": "d815e008a733a08484b29e5d6269c707e5f6baa4c398f5769e905c0cac1fba3b"
+    },
+    "P235": {
+      "path": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/temporal19_multiseed_20261221/two_three_five_s1/weights/best.pt",
+      "sha256": "bd94dc2d0e336985839c11b65cdc7bc48a663ff9e93b495ec4beb87af8246815"
+    }
+  },
+  "sources": {
+    "C": [
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "E": [
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "P235": [
+      "p1",
+      "p2",
+      "p4",
+      "p4"
+    ]
+  },
+  "regions": {
+    "train": {
+      "n": 2378,
+      "counts": {
+        "person": 463,
+        "fire": 635,
+        "unannotated_background": 1280
+      },
+      "signature": "f24213b6e66cd2a25b89d926eb1745df02e07058923032baa31de710d4f688fb"
+    },
+    "val": {
+      "n": 1214,
+      "counts": {
+        "person": 225,
+        "fire": 335,
+        "unannotated_background": 654
+      },
+      "signature": "f7e2d16d939bf12e12e5a7bb7adc43697da6efa496e2ef8d5a6825fdc1941f0d"
+    },
+    "test": {
+      "n": 6242,
+      "counts": {
+        "person": 944,
+        "fire": 1805,
+        "unannotated_background": 3493
+      },
+      "signature": "cb755edc271f5cfd82463b15d0b8f29981c4fa7016d095136e7885afd278b103"
+    }
+  },
+  "grid_shapes": [
+    [
+      120,
+      160
+    ],
+    [
+      60,
+      80
+    ],
+    [
+      30,
+      40
+    ],
+    [
+      15,
+      20
+    ]
+  ],
+  "check": false
+}

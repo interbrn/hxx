@@ -1,0 +1,9 @@
+group	gpu_index	gpu_uuid	family	seed
+C_s1	3	GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e	C	1
+C_s2	3	GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e	C	2
+E_s1	1	GPU-828607de-8143-5f02-3e39-7dbd10e93655	E	1
+E_s2	1	GPU-828607de-8143-5f02-3e39-7dbd10e93655	E	2
+two_three_five_s1	2	GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c	two_three_five	1
+two_three_five_s2	2	GPU-58d97da2-4e76-e94c-f0ce-e0c9f9b1c57c	two_three_five	2
+four_s1	3	GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e	four	1
+four_s2	3	GPU-28a7c129-e97c-9cee-3e58-d090dc992a4e	four	2

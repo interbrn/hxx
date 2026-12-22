@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "C": {
+      "P2": "P2",
+      "P3": "P3",
+      "P4": "P4",
+      "P5": "P5"
+    },
+    "three": {
+      "P2": "P2",
+      "P3": "P2",
+      "P4": "P4",
+      "P5": "P5"
+    },
+    "four": {
+      "P2": "P2",
+      "P3": "P3",
+      "P4": "P3",
+      "P5": "P5"
+    },
+    "three_four": {
+      "P2": "P2",
+      "P3": "P2",
+      "P4": "P3",
+      "P5": "P5"
+    }
+  },
+  "regions": {
+    "train": {
+      "n": 2378,
+      "counts": {
+        "person": 463,
+        "fire": 635,
+        "unannotated_background": 1280
+      },
+      "signature": "f24213b6e66cd2a25b89d926eb1745df02e07058923032baa31de710d4f688fb"
+    },
+    "val": {
+      "n": 1214,
+      "counts": {
+        "person": 225,
+        "fire": 335,
+        "unannotated_background": 654
+      },
+      "signature": "f7e2d16d939bf12e12e5a7bb7adc43697da6efa496e2ef8d5a6825fdc1941f0d"
+    },
+    "test": {
+      "n": 6242,
+      "counts": {
+        "person": 944,
+        "fire": 1805,
+        "unannotated_background": 3493
+      },
+      "signature": "cb755edc271f5cfd82463b15d0b8f29981c4fa7016d095136e7885afd278b103"
+    }
+  },
+  "target_pairing": "frame/class/order/area verified against detections",
+  "contrast": "target RMS / whole-frame RMS minus median normalized RMS of same-frame unannotated ROIs"
+}

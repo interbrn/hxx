@@ -1,0 +1,19 @@
+{
+  "00_P2到P5小波验证总览.png": "96f9e98216565a880c77c3d8259e57a74094a67acc207d666b6c24f3f9ddb3bf",
+  "audit.json": "a03c6c38de6222c296e28b99adda7f569766b57a03110df6fa0712aef6cba843",
+  "candidate_check.json": "2b7dfc9b85de319adae83cc809d28c6af9b4ec237511d6ff049500facce65544",
+  "candidate_replacement_check.csv": "a511afda664e252073f068af71ff0c2935b4d26554649cbce326f585e82a6c75",
+  "checks.csv": "e4e29ac0e8d7687fa1922faafa32799100141d08b880b2bc4fa6314870069b0a",
+  "cohort_summary.csv": "d4977ff261ba4ab2d80a8fe3ca525afc11d32dd7318cc91c1376683070f92ef8",
+  "control_checks.csv": "5ab2fcfab332749aec4abec513423a6a4f5bb1afd87814fb8e42e6dc6c3dbb13",
+  "controlled_cases.csv": "88fa9a997e233e815b6608f5d4dbaf562c739e597652b3cf97ff5eae3ace86a6",
+  "frame_effects.csv": "7d99c30aec3b2046b200a1367be25e64511fa5965a6c036c6829f0e645cf3509",
+  "layer_comparison.csv": "93c004a9e474d7d2d65478dc83abb5326faafc9b3508899bd1898141598449d7",
+  "selection.json": "1843dbdf1e3ab007abca0f2cc1576c872418dc280edd91cb1a1fb8d9b8e0dbc6",
+  "selection_coverage.csv": "bc7c33ded72305bd7ba39b7f6dfb8f065481cfec6c933296625d2c9be1f509f6",
+  "stratified_effects.csv": "5c83e81b9d69eecf65ade70df3157b0f13784aa9ca9edc319a7a839b186e8359",
+  "summary.json": "87e702d6e37b4336c997cdcb2c5b92aba72332eee8ea0f3d28a7bdde27d8c10a",
+  "target_effects.csv": "69a66858f9f524721deaefd3cc8d55c680cfa77082ea6df1f3c98c61ce3ad763",
+  "实验记录.md": "f63ca20c7ba46b88f4b4d24102634c30c380dab574e3b2916298533eb73dcc63",
+  "本轮结论.md": "58bea5649154b6c898c2cccbcf707c9144e43ad1c1472b44de9ec8fe39f67fa5"
+}

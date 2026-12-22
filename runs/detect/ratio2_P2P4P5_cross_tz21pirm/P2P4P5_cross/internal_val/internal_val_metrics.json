@@ -1,0 +1,18 @@
+{
+  "split": "internal_val",
+  "images": 1200,
+  "mAP50-95": 0.3785849213876382,
+  "mAP75": 0.30125420267584047,
+  "fire_AP75": 0.26292906985709,
+  "small_fire_area_px2_lt": 1024,
+  "error_confidence_min": 0.25,
+  "error_match_iou_min": 0.5,
+  "small_fire_boxes": 894,
+  "small_fire_missed": 341,
+  "small_fire_recall": 0.6185682326621924,
+  "fire_false_positive_candidates": 201,
+  "inference_ms_per_image": 22.27177957693736,
+  "small_fire_evaluator": "COCOeval",
+  "small_fire_AP75": 0.21973173232084844,
+  "small_fire_AP50-95": 0.2879424797998192
+}

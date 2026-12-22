@@ -1,0 +1,36 @@
+{
+  "groups": {
+    "P2P4_E": "ratio2_cross_layer_p24_mul"
+  },
+  "baseline": "P2P4_cross",
+  "reference_run": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k",
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "allow_shared_gpu": false,
+  "training": {
+    "epochs": 100,
+    "batch": 16,
+    "nbs": 64,
+    "workers": 4,
+    "seed": 0,
+    "cls": 0.5,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.0
+  },
+  "box": 7.5,
+  "dfl": 1.5,
+  "coco_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "train_list_sha256": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+  "val_list_sha256": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed",
+  "initialization_file_sha256": "1bec68d5b9a99172989e920a2d2c6863f12fb7eaec8e053b1a23ed13e5753880",
+  "reference_initialization_file_sha256": "ec786b00476e473d8173d4dbaee000c3102972fd0093bf766e4900ffd04da14d",
+  "shared_init_sha256": "4758c87d131bc0028dd95a18690f6df40e4c62ea30463fb72370fdd0e4a93a7f",
+  "shared_init_includes_projection": true,
+  "git_head": "8229368c475aadc7eb91d95fb76d555e35f14d57",
+  "git_status": " M tests/test_ratio2_extensions.py\n M tools/experiment_registry.py\n M tools/ratio2_ab_diagnostics.py\n M tools/run_ratio2_complements.py\n M tools/run_ratio2_extensions.py\n M ultralytics/nn/tasks.py\n?? configs/yolov8n_dual_cross_layer_p24_mul_ratio2.yaml\n?? tools/ratio2_budget_validation.py\n",
+  "evaluation_split": "internal_val"
+}

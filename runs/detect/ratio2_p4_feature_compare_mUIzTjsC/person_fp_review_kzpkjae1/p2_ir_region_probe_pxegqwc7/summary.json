@@ -1,0 +1,20 @@
+{
+  "split": "official_test",
+  "smoke_test": false,
+  "frames": 235,
+  "candidates": 245,
+  "candidate_review": "All regions are low-overlap candidates, annotation status remains unreviewed.",
+  "intervention": "Fixed A, only IR argument at P2 fusion scaled by 0.5 inside the candidate region or an equal-size control.",
+  "control_selection": "Annotation/candidate-excluding proposals, closest mean IR RMS energy from 96 deterministic positions",
+  "weights_sha256": {
+    "R1": "546526e802ac96a30b56ac4c72d6e01272f0c6ea68432d2726f34e86bd031a48",
+    "A": "db529ed3495c11b158bac4d5eebcfbac28e1719ecde031e38801b23b155c7470"
+  },
+  "median_ir_percentile_A_minus_R1": -0.002116650342941284,
+  "candidate_ir_percentile_higher_in_A": 118,
+  "median_same_anchor_score_change_after_candidate_ir_half": -0.05158466100692749,
+  "same_anchor_score_decreased": 221,
+  "candidate_region_no_longer_output": 31,
+  "matched_control_cases": 245,
+  "median_candidate_minus_control_score_effect": -0.05158466100692749
+}

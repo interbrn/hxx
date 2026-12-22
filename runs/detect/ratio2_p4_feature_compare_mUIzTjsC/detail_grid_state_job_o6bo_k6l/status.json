@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "pid": 394817,
+  "started": "2026-12-15T09:40:15.500129+08:00",
+  "args": [
+    "/home/huangxinxin/undergraduate/.venv/bin/python",
+    "-u",
+    "/home/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/separate_detail_grid_state.py",
+    "--gpu",
+    "0",
+    "--allow-shared-gpu",
+    "--batch",
+    "8"
+  ],
+  "returncode": 0,
+  "finished": "2026-12-15T09:47:18.373932+08:00"
+}

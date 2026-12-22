@@ -1,0 +1,384 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_modal_bmobg0xv",
+  "weights": {
+    "P2P4_cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_P2P4_cross_xtqc279k/P2P4_cross/weights/best.pt",
+      "weights_sha256": "500c0d61ee68ba82bfd074989dae1a151379826ee2fd9592885b139088f221db",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    },
+    "K_P2cross": {
+      "config": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross_data.yaml",
+      "weights": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_K_P2cross_iu29wwj2/K_P2cross/weights/best.pt",
+      "weights_sha256": "634057b4ed896dabeaa00d7d0abc395cc89c26f8830841b8eb638b9d39f7b1e9",
+      "split_sha256": {
+        "train": "a5d3390452a7c8a1603be6252dec98f3ed453f2a45f75677a4df04e83284a78b",
+        "val": "21de8ffb0cc8e5d327e65eb420e932dcacdb136e9cb0aac045c70d5f92eeb5ed"
+      }
+    }
+  },
+  "script_sha256": "d916ca81c861fceef8028dadeb1fa3b67064edb7d89d84b7d99df5b39d97f5bb",
+  "gpu_uuid": "GPU-2c456894-3b76-a7d6-6ed8-f72306b472b8",
+  "pid": 3146285,
+  "examples": [
+    {
+      "image": "01_video2_frame_00484_target0.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video2_frame_00484.jpg",
+      "target_index": 0,
+      "gt_xyxy": [
+        286.00030517578125,
+        165.000244140625,
+        320.00030517578125,
+        196.00009155273438
+      ],
+      "crop_xyxy": [
+        223,
+        120,
+        383,
+        240
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 7435,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.6601152420043945,
+          "iou": 0.5496341586112976
+        },
+        "coarse": {
+          "score": 0.3171752691268921,
+          "iou": 0.48193079233169556
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.3787157222628593,
+          0.6190356492996216
+        ],
+        "native_ir": [
+          0.9293843567371368,
+          1.4777235865592957
+        ],
+        "coarse_ir": [
+          0.9293843567371368,
+          1.4777235865592957
+        ],
+        "parent_fused": [
+          0.5243333339691162,
+          1.1903530001640321
+        ],
+        "native_fused": [
+          0.44836253225803374,
+          1.1500331997871398
+        ],
+        "coarse_fused": [
+          0.44836253225803374,
+          1.1500331997871398
+        ]
+      }
+    },
+    {
+      "image": "02_video3_frame_01111_target0.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video3_frame_01111.jpg",
+      "target_index": 0,
+      "gt_xyxy": [
+        316.0003356933594,
+        282.9998474121094,
+        326.0003356933594,
+        294.9998474121094
+      ],
+      "crop_xyxy": [
+        241,
+        228,
+        401,
+        348
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 11760,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.3367961347103119,
+          "iou": 0.6190618276596069
+        },
+        "coarse": {
+          "score": 0.2218818962574005,
+          "iou": 0.7644466161727905
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.4027264893054962,
+          0.6064316898584367
+        ],
+        "native_ir": [
+          0.9719551831483841,
+          1.4184574484825132
+        ],
+        "coarse_ir": [
+          0.9719551831483841,
+          1.4184574484825132
+        ],
+        "parent_fused": [
+          0.45231099277734754,
+          1.1204577624797827
+        ],
+        "native_fused": [
+          0.47771469354629514,
+          1.1004541814327238
+        ],
+        "coarse_fused": [
+          0.47771469354629514,
+          1.1004541814327238
+        ]
+      }
+    },
+    {
+      "image": "03_video5_frame_00792_target0.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video5_frame_00792.jpg",
+      "target_index": 0,
+      "gt_xyxy": [
+        269.00030517578125,
+        142.0000762939453,
+        313.00030517578125,
+        157.9999237060547
+      ],
+      "crop_xyxy": [
+        211,
+        90,
+        371,
+        210
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 6313,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.5233473181724548,
+          "iou": 0.5013798475265503
+        },
+        "coarse": {
+          "score": 0.492014616727829,
+          "iou": 0.49949654936790466
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.35233061760663986,
+          0.5602586746215821
+        ],
+        "native_ir": [
+          0.8720862716436386,
+          1.1848021030426024
+        ],
+        "coarse_ir": [
+          0.8720862716436386,
+          1.1848021030426024
+        ],
+        "parent_fused": [
+          0.4068777784705162,
+          1.0585981607437134
+        ],
+        "native_fused": [
+          0.38565267324447633,
+          0.9413592338562009
+        ],
+        "coarse_fused": [
+          0.38565267324447633,
+          0.9413592338562009
+        ]
+      }
+    },
+    {
+      "image": "04_video5_frame_00984_target1.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video5_frame_00984.jpg",
+      "target_index": 1,
+      "gt_xyxy": [
+        411.99969482421875,
+        367.0000915527344,
+        433.9996643066406,
+        387.000244140625
+      ],
+      "crop_xyxy": [
+        342,
+        317,
+        502,
+        437
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 14986,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.7793615460395813,
+          "iou": 0.5092832446098328
+        },
+        "coarse": {
+          "score": 0.7126633524894714,
+          "iou": 0.4925498962402344
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.3451287031173706,
+          0.5258597195148468
+        ],
+        "native_ir": [
+          0.8756715953350067,
+          1.1517046511173248
+        ],
+        "coarse_ir": [
+          0.8756715953350067,
+          1.1517046511173248
+        ],
+        "parent_fused": [
+          0.3855079784989357,
+          1.0039576828479768
+        ],
+        "native_fused": [
+          0.35484239608049395,
+          0.9211463779211043
+        ],
+        "coarse_fused": [
+          0.35484239608049395,
+          0.9211463779211043
+        ]
+      }
+    },
+    {
+      "image": "05_video5_frame_01560_target0.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video5_frame_01560.jpg",
+      "target_index": 0,
+      "gt_xyxy": [
+        308.00030517578125,
+        151.0000762939453,
+        331.0000305175781,
+        160.9999237060547
+      ],
+      "crop_xyxy": [
+        239,
+        96,
+        399,
+        216
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 6159,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.4090810716152191,
+          "iou": 0.6201227903366089
+        },
+        "coarse": {
+          "score": 0.0062977634370327,
+          "iou": 0.6974391341209412
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.4419344425201416,
+          0.6058437079191208
+        ],
+        "native_ir": [
+          1.0203625202178954,
+          1.481357437372207
+        ],
+        "coarse_ir": [
+          1.0203625202178954,
+          1.481357437372207
+        ],
+        "parent_fused": [
+          0.47309702783823016,
+          1.0034239590168
+        ],
+        "native_fused": [
+          0.4878338500857353,
+          1.0348211169242854
+        ],
+        "coarse_fused": [
+          0.4878338500857353,
+          1.0348211169242854
+        ]
+      }
+    },
+    {
+      "image": "06_video9_frame_00450_target2.png",
+      "rgb": "/mnt/data/home_data/huangxinxin/undergraduate/RGBT-3M/RGB/val/video9_frame_00450.jpg",
+      "target_index": 2,
+      "gt_xyxy": [
+        287.9996337890625,
+        178.9999237060547,
+        308.9999694824219,
+        236.999755859375
+      ],
+      "crop_xyxy": [
+        178,
+        117,
+        418,
+        297
+      ],
+      "hits": {
+        "parent": false,
+        "native": true,
+        "coarse": false
+      },
+      "native_anchor": 8394,
+      "native_and_coarse": {
+        "native": {
+          "score": 0.6388306617736816,
+          "iou": 0.5203421115875244
+        },
+        "coarse": {
+          "score": 0.3871835768222809,
+          "iou": 0.4071413278579712
+        }
+      },
+      "display_limits": {
+        "parent_ir": [
+          0.35554347932338715,
+          0.5611366301774979
+        ],
+        "native_ir": [
+          0.8923040747642517,
+          1.1592031240463256
+        ],
+        "coarse_ir": [
+          0.8923040747642517,
+          1.1592031240463256
+        ],
+        "parent_fused": [
+          0.398755644261837,
+          0.9548935860395432
+        ],
+        "native_fused": [
+          0.32373118549585345,
+          0.8947362869977947
+        ],
+        "coarse_fused": [
+          0.32373118549585345,
+          0.8947362869977947
+        ]
+      }
+    }
+  ],
+  "display": "Channel RMS. Per full feature map 5-95 percentiles; native/coarse in one model share scale. Nearest-neighbor grid display. Green GT box and common crop.",
+  "scope": "Six R1-hit/A-miss fires newly recovered by adding P3 to P2+P4, then missed after fixed-model P3 IR coarsening. Visual inspection alone is not a causal decomposition."
+}

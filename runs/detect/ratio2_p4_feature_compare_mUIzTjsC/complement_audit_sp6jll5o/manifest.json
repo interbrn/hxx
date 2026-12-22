@@ -1,0 +1,48 @@
+{
+  "source": "/mnt/data/home_data/huangxinxin/undergraduate-github/runs/detect/ratio2_p4_feature_compare_mUIzTjsC/cross_modal_bmobg0xv",
+  "code_sha256": "f48e9ec16dfba7458a5d55743af04e0a411900242b06c6d8882d1beae408fe6a",
+  "training": "No new training, no GPU inference.",
+  "prediction_sha256": {
+    "A_raw": "1a3b0bb1553bb4e44496e1a624aee6d6efb36cb9a8eb2eea29aae4ce416cf86f",
+    "A_matched_dim": "a18aa0ffb05c7a6638499b0af29d44715655bf136a1b46d1379035730a5c32ca",
+    "A_P2cross_raw": "d9338983365ab800982298e783eef7a9f2352076cfca413794216420b002d5b4",
+    "A_P2cross_matched_dim": "5fffdabb2756db4471566085f0fcd90a245900dc19e52f707cec11fdf26a5634",
+    "B_raw": "02bc96a440f017bb7942491df20a4f5024787b5cdfe6927e0972f678c1923861",
+    "B_matched_dim": "17e0e290ec396d044503701f3ffe284aa12e148ff16141baf4c8a0e747597c67",
+    "P2P4_cross_raw": "ffd5e1d4c03d5ed1433f8f6449b498ebabbaf9c7d31a4815380c90c9079c15f0",
+    "P2P4_cross_matched_dim": "d1cb22c986aac6254e0512026463702bdeabf5b63dc1d1f3044488d64040b9cf",
+    "P2P5_cross_raw": "3bd904a901fb7df1e39f183fbe9904790ba6232825240fe22b8ef5811037daa6",
+    "P2P5_cross_matched_dim": "faab843af522c9e90dcea515f7bad5ab317d61874cc0d4a2560a872476565766",
+    "K_P2cross_raw": "4511e96b0ba8d1a3c68196d78bdd014eddaa3a4d93537845c0b960fb571f9119",
+    "K_P2cross_matched_dim": "8b879c85201efe3018ccc77a1ae1e1668981eb84a123c75f9dfd33ec2ba95cf0",
+    "J_P2cross_raw": "dc0832a9b2c645c0b63b74f7820bc1345da10696e1f16bfc4386dccd1162df7d",
+    "J_P2cross_matched_dim": "d556cb429952169551f478d28106caec43c878e8ba0c9c6f15fc60fc44e0fc69"
+  },
+  "test_regions_sha256": "acc30198da5ba26af2e3d3e3374e758f688b635d17268d87fb1c54aea815b587",
+  "primary": [
+    [
+      "P2P4_cross",
+      "P4",
+      "fire_background"
+    ],
+    [
+      "P2P5_cross",
+      "P5",
+      "fire_background"
+    ]
+  ],
+  "bootstrap": "5000 paired task-video block resamples, seed314; same resamples across checkpoints, modalities and error exchanges.",
+  "definitions": {
+    "potential": "RGB correct where IR wrong and vice versa; does not prove learned fusion uses that branch.",
+    "increment": "Change versus direct parent of joint/fused BA minus single-route BA; also best-single descriptive reference.",
+    "stability": "Current TEST-video uncertainty and leave-one-video-out; not detector training-seed replication."
+  },
+  "limits": [
+    "Given-GT-position pooled-ROI linear classification, not full-image detection AP.",
+    "Background disjoint from annotated GT, not separately human-labeled.",
+    "Independent checkpoint training and architecture changes remain confounded.",
+    "Both-sign error exchanges are reported; selected recovery positives are not balanced TEST samples.",
+    "Best-single maximum is a descriptive comparator recomputed per bootstrap, not TEST hyperparameter selection.",
+    "Intervals are descriptive current-model/current-TEST evidence; primary questions declared before this audit."
+  ]
+}

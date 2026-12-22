@@ -1,0 +1,40 @@
+{
+  "common_images": 517,
+  "common_labels": {
+    "1": 543,
+    "2": 279
+  },
+  "max_bbox_difference_pixels": 0.00022103515625815362,
+  "common_disjoint_old_new_train_val": true,
+  "nearest_training_frame_gaps": {
+    "old_full": {
+      "n": 3366,
+      "min": 1,
+      "median": 2.0,
+      "le2": 2512,
+      "le5": 2837
+    },
+    "old_common": {
+      "n": 517,
+      "min": 1,
+      "median": 2.0,
+      "le2": 399,
+      "le5": 445
+    },
+    "new_full": {
+      "n": 1713,
+      "min": 6,
+      "median": 40.0,
+      "le2": 0,
+      "le5": 0
+    },
+    "new_common": {
+      "n": 517,
+      "min": 6,
+      "median": 42.0,
+      "le2": 0,
+      "le5": 0
+    }
+  },
+  "note": "Only saved predictions were used. Old multi-layout evaluation batch may differ; both protocols use same common GT and COCOeval."
+}
